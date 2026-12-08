@@ -12,7 +12,7 @@ class RiwayatController extends Controller
     // Halaman cek resi resmi tiap kurir (belum ada yang nerima resi lewat URL, jadi resi disalin dulu di view)
     private const LACAK  = [
         'jne'     => 'https://www.jne.co.id/tracking-package',
-        'sicepat' => 'https://www.sicepat.com/checkAwb',
+        'sicepat' => 'https://www.sicepat.com/', // /checkAwb sekarang redirect ke beranda
         'jt'      => 'https://jet.co.id/track',
         'pos'     => 'https://www.posindonesia.co.id/id/tracking',
     ];
