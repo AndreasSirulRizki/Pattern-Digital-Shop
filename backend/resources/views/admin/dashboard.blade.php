@@ -209,70 +209,6 @@
 @endsection
 
 @section('content')
-@php
-$stats = [
-    [
-        'title'   => 'Total Pesanan Hari Ini',
-        'value'   => '48',
-        'sub'     => 'Pesanan',
-        'icon'    => 'fa-shopping-bag',
-        'color'   => '#333333',
-        'bg'      => 'rgba(51,51,51,0.07)',
-        'border'  => 'rgba(51,51,51,0.15)',
-        'trend'   => '+10%',
-        'trend_type' => 'up',
-        'desc'    => '42 Digital Instan + 6 Pola Fisik',
-    ],
-    [
-        'title'   => 'Pendapatan Hari Ini',
-        'value'   => 'Rp 6.840.000',
-        'sub'     => '',
-        'icon'    => 'fa-coins',
-        'color'   => '#16a34a',
-        'bg'      => 'rgba(22,163,74,0.1)',
-        'border'  => 'rgba(22,163,74,0.2)',
-        'trend'   => '+18.4%',
-        'trend_type' => 'up',
-        'desc'    => 'Bertambah QRIS &amp; VA Otomatis',
-    ],
-    [
-        'title'   => 'Produk Stok Menipis',
-        'value'   => '3 SKU',
-        'sub'     => '',
-        'icon'    => 'fa-exclamation-triangle',
-        'color'   => '#d97706',
-        'bg'      => 'rgba(234,179,8,0.1)',
-        'border'  => 'rgba(234,179,8,0.2)',
-        'trend'   => 'Perlu Restock',
-        'trend_type' => 'warn',
-        'desc'    => 'Kraft 100gsm stok 2 roll, Hartbase 2 roll',
-    ],
-    [
-        'title'   => 'Total Pelanggan',
-        'value'   => '3.542',
-        'sub'     => '',
-        'icon'    => 'fa-users',
-        'color'   => '#3b82f6',
-        'bg'      => 'rgba(59,130,246,0.1)',
-        'border'  => 'rgba(59,130,246,0.2)',
-        'trend'   => '+24 bulan ini',
-        'trend_type' => 'up',
-        'desc'    => '98% Konversi Pelanggan Tinggi',
-    ],
-];
-
-$chartDays   = ['Sen (29 Sept)', 'Sel (31 Sept)', 'Rab (22 Sept)', 'Kam (23 Sept)', 'Jum (24 Sept)', 'Sab (28 Sept)', 'Min (26 Sept)'];
-$chartSales  = [4200000, 3800000, 5100000, 4600000, 6200000, 8240000, 5920000];
-$chartTarget = [5000000, 5000000, 5000000, 5000000, 5000000, 5000000, 5000000];
-
-$pesananTerbaru = [
-    ['no'=>'FORD-20260928-047','customer'=>'Rian Pratama','workshop'=>'Atelier Riau, Garment, Bandung','tipe'=>'digital','tipe_label'=>'Digital CAD','metode'=>'Rp 95.000','metode_sub'=>'QRIS · Transfer · Lunas','status'=>'selesai','status_label'=>'Selesai (Terkirim)'],
-    ['no'=>'FORD-20260928-046','customer'=>'CV Sinar Busana Mandiri','workshop'=>'Surabaya Workshop','tipe'=>'fisik','tipe_label'=>'Cetak Fisik Kraft 100gsm (5 Roll)','metode'=>'Rp 310.000','metode_sub'=>'Account · Lunas','status'=>'diproses','status_label'=>'Sedang Cetak di Mesin Plotter #2'],
-    ['no'=>'FORD-20260928-045','customer'=>'Budi Anggraini','workshop'=>'Jakarta Selatan','tipe'=>'combo','tipe_label'=>'Combo (Digital + Fisik Tabung)','metode'=>'Rp 368.000','metode_sub'=>'QRIS Instan','status'=>'diproses','status_label'=>'Packing Hard-Tube Silinder'],
-    ['no'=>'FORD-20260928-045','customer'=>'Hendra Wijaya Taller','workshop'=>'Jakarta Selatan, Ciputro Atelier','tipe'=>'digital','tipe_label'=>'Digital CAD (32,000 Pixel)','metode'=>'Rp 120.000','metode_sub'=>'Nomor VA','status'=>'selesai','status_label'=>'Selesai (Terkirim)'],
-    ['no'=>'FORD-20260925-044','customer'=>'Koperasi Maju Jaya','workshop'=>'Solo Surakarta','tipe'=>'fisik','tipe_label'=>'Cetak Fisik Kraft 100gsm (33 Pola Bayi Anak)','metode'=>'Rp 1.060.000','metode_sub'=>'Transfer Bank · Verifikasi','status'=>'dikirim','status_label'=>'Siap Kirim JNE Tracking'],
-];
-@endphp
 
 {{-- ── Welcome Banner ── --}}
 <div class="flex items-center justify-between mb-6 flex-wrap gap-3">
@@ -283,7 +219,10 @@ $pesananTerbaru = [
         </div>
         <p class="text-sm" style="color:#6b7280;">
             Selamat datang, <strong style="color:#1a1a1a;">{{ Auth::user()->name ?? 'Admin' }}</strong>.
-            Hari ini ada <span style="color:#1a1a1a; font-weight:600;">{{ collect($pesananTerbaru)->count() }}</span> pesanan masuk yang perlu diproses.
+            Hari ini ada <span style="color:#1a1a1a; font-weight:600;">{{ $hari['pesanan'] }}</span> pesanan masuk
+            @if($menungguVerif > 0)
+                · <a href="{{ route('admin.pembayaran', ['status' => 'pending']) }}" style="color:#d97706; font-weight:600;">{{ $menungguVerif }} pembayaran menunggu verifikasi</a>
+            @endif.
         </p>
     </div>
     <div class="flex items-center gap-2">
@@ -322,7 +261,7 @@ $pesananTerbaru = [
                 {{ $s['trend'] }}
             </span>
         </div>
-        <div class="text-xs mt-1.5 leading-relaxed" style="color:#6b7280;">{!! $s['desc'] !!}</div>
+        <div class="text-xs mt-1.5 leading-relaxed" style="color:#6b7280;">{{ $s['desc'] }}</div>
     </div>
     @endforeach
 </div>
@@ -336,18 +275,13 @@ $pesananTerbaru = [
             <div>
                 <h2 class="font-montserrat font-bold text-[#1a1a1a] text-base">Tren Penjualan 7 Hari Terakhir</h2>
                 <p class="text-xs mt-0.5" style="color:#6b7280;">
-                    <i class="fas fa-bolt mr-1" style="color:#d97706; font-size:9px;"></i>
-                    CAD &amp; Plotter Real-Time
+                    Pesanan terverifikasi &amp; COD, per hari (WIB)
                 </p>
             </div>
             <div class="flex items-center gap-2 flex-wrap">
-                <div class="flex items-center gap-1.5 text-xs" style="color:#6b7280;">
-                    <span style="width:20px; height:2px; background:#333333; display:inline-block;"></span> Total Penjualan
-                    <span style="width:20px; height:1px; border-top:1px dashed #9ca3af; display:inline-block; margin-left:8px;"></span> Target Harian
-                </div>
                 <div class="page-tabs" x-data="{ tab: 'nominal' }">
-                    <button class="page-tab" :class="tab === 'volume' ? 'active':''" @click="tab='volume'">Volume Pola</button>
-                    <button class="page-tab active" :class="tab === 'nominal' ? 'active':''" @click="tab='nominal'">Nominal Rupiah (Aktif)</button>
+                    <button class="page-tab" :class="tab === 'volume' ? 'active':''" @click="tab='volume'; window.setSalesMode('volume')">Jumlah Pesanan</button>
+                    <button class="page-tab" :class="tab === 'nominal' ? 'active':''" @click="tab='nominal'; window.setSalesMode('nominal')">Nominal Rupiah</button>
                 </div>
             </div>
         </div>
@@ -362,55 +296,43 @@ $pesananTerbaru = [
     <div style="width:280px; flex-shrink:0;">
         <div class="chart-card" style="margin-bottom:10px;">
             <div style="padding:16px;">
-                <div class="text-xs font-semibold uppercase tracking-widest mb-3" style="color:#6b7280;">Data-Data Harian</div>
-                <div class="font-montserrat font-bold" style="font-size:1.6rem; color:#1a1a1a;">Rp 5.920.000</div>
-                <div class="stat-trend trend-up mt-1.5" style="font-size:10px;">
-                    <i class="fas fa-arrow-up" style="font-size:8px;"></i> Melampaui Target (+10.2%)
-                </div>
+                <div class="text-xs font-semibold uppercase tracking-widest mb-3" style="color:#6b7280;">Ringkasan Hari Ini</div>
+                <div class="font-montserrat font-bold" style="font-size:1.6rem; color:#1a1a1a;">Rp {{ number_format($hari['pendapatan'], 0, ',', '.') }}</div>
                 <div class="metric-row mt-4">
                     <span style="color:#6b7280;">Pesanan Masuk</span>
-                    <span class="font-semibold" style="color:#1a1a1a;">48</span>
+                    <span class="font-semibold" style="color:#1a1a1a;">{{ $hari['pesanan'] }}</span>
                 </div>
                 <div class="metric-row">
                     <span style="color:#6b7280;">Digital Terjual</span>
-                    <span style="color:#333333; font-weight:600;">32 File</span>
+                    <span style="color:#333333; font-weight:600;">{{ $hari['digital'] }} File</span>
                 </div>
                 <div class="metric-row">
-                    <span style="color:#6b7280;">Fisik Tercetak</span>
-                    <span style="color:#7c3aed; font-weight:600;">16 Pola</span>
+                    <span style="color:#6b7280;">Fisik Terjual</span>
+                    <span style="color:#7c3aed; font-weight:600;">{{ $hari['fisik'] }} Pola</span>
                 </div>
                 <div class="metric-row">
-                    <span style="color:#6b7280;">Avg. Order</span>
-                    <span style="color:#6b7280; font-weight:600;">Rp 142.500</span>
+                    <span style="color:#6b7280;">Rata-rata Order</span>
+                    <span style="color:#6b7280; font-weight:600;">Rp {{ number_format($hari['rata2'], 0, ',', '.') }}</span>
                 </div>
             </div>
         </div>
 
         <div class="chart-card">
             <div style="padding:16px;">
-                <div class="text-xs font-semibold uppercase tracking-widest mb-3" style="color:#6b7280;">Pola Terlaris Menderu Di:</div>
-                <div class="flex items-start gap-3 mb-3">
+                <div class="text-xs font-semibold uppercase tracking-widest mb-3" style="color:#6b7280;">Pola Terlaris</div>
+                @forelse($terlaris as $t)
+                <div class="flex items-start gap-3 mb-3 last:mb-0">
                     <div style="width:36px; height:36px; border-radius:8px; background:#f5f5f5; border:1px solid #e5e7eb; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
-                        <i class="fas fa-file-pdf" style="color:#333333; font-size:14px;"></i>
+                        <i class="fas {{ $t->produk?->tipe === 'digital' ? 'fa-file-pdf' : 'fa-box' }}" style="color:#333333; font-size:14px;"></i>
                     </div>
                     <div>
-                        <div class="text-sm font-semibold text-[#1a1a1a] leading-snug">Blazer Pria Slim-Fit Notch Lapel</div>
-                        <div class="text-xs mt-0.5" style="color:#6b7280;">142 unduhan Atelire— CAD</div>
+                        <div class="text-sm font-semibold text-[#1a1a1a] leading-snug">{{ $t->produk?->nama_produk ?? 'Produk dihapus' }}</div>
+                        <div class="text-xs mt-0.5" style="color:#6b7280;">{{ $t->terjual }} terjual</div>
                     </div>
                 </div>
-                <div class="metric-row">
-                    <span style="color:#6b7280;">Kapasitas Mesin Plotter</span>
-                </div>
-                <div class="flex items-center gap-2 mt-2">
-                    <div style="flex:1; height:4px; background:#e5e7eb; border-radius:2px; overflow:hidden;">
-                        <div style="width:72%; height:100%; background:#1a1a1a; border-radius:2px;"></div>
-                    </div>
-                    <span class="text-xs" style="color:#6b7280;">72%</span>
-                </div>
-                <div class="flex justify-between text-xs mt-1" style="color:#6b7280;">
-                    <span>Sedang: 3/4/V</span>
-                    <span>Queue: 3/4 Rol</span>
-                </div>
+                @empty
+                <p class="text-xs" style="color:#6b7280;">Belum ada penjualan.</p>
+                @endforelse
             </div>
         </div>
     </div>
@@ -419,21 +341,11 @@ $pesananTerbaru = [
 
 {{-- ── Tabel Pesanan Terbaru ── --}}
 <div class="chart-card">
-    <div style="padding:16px 20px; border-bottom:1px solid #e5e7eb; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; background:#faf8f5;"
-         x-data="{ tab: 'semua' }">
+    <div style="padding:16px 20px; border-bottom:1px solid #e5e7eb; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; background:#faf8f5;">
         <div class="flex items-center gap-4 flex-wrap">
             <h2 class="font-montserrat font-bold text-[#1a1a1a] text-sm">Pesanan Terbaru</h2>
-            <span class="text-xs px-2 py-1 rounded-md" style="background:rgba(22,163,74,0.08); border:1px solid rgba(22,163,74,0.2); color:#15803d;">Antrian Real-time</span>
-            <div class="page-tabs">
-                <button class="page-tab active" @click="tab='semua'">Semua</button>
-                <button class="page-tab" @click="tab='menunggu'">Menunggu Potter</button>
-                <button class="page-tab" @click="tab='digital'">Digital Selesai</button>
-            </div>
         </div>
         <div class="flex items-center gap-2">
-            <button class="btn-admin-outline gap-1.5" style="font-size:11px; padding:6px 12px;">
-                <i class="fas fa-download" style="font-size:10px;"></i> Ekspor Data (CSV/Excel)
-            </button>
             <a href="{{ route('admin.pesanan') }}" class="btn-admin-primary gap-1.5" style="font-size:11px; padding:6px 12px;">
                 <i class="fas fa-list" style="font-size:10px;"></i> Lihat Semua
             </a>
@@ -445,7 +357,7 @@ $pesananTerbaru = [
             <thead>
                 <tr>
                     <th>NO. ORDER</th>
-                    <th>CUSTOMER &amp; WORKSHOP</th>
+                    <th>CUSTOMER</th>
                     <th>TIPE PRODUK</th>
                     <th>METODE &amp; TOTAL</th>
                     <th>STATUS PESANAN</th>
@@ -453,63 +365,57 @@ $pesananTerbaru = [
                 </tr>
             </thead>
             <tbody>
-                @foreach($pesananTerbaru as $p)
+                @php
+                    $statusLabel = ['pending' => 'Menunggu Verifikasi', 'diproses' => 'Diproses', 'dikirim' => 'Dikirim', 'selesai' => 'Selesai', 'dibatalkan' => 'Dibatalkan'];
+                    $bayarLabel  = ['pending' => 'Menunggu Verifikasi', 'berhasil' => 'Lunas', 'gagal' => 'Ditolak'];
+                @endphp
+                @forelse($pesananTerbaru as $p)
                 <tr>
                     <td>
-                        <div class="font-montserrat font-bold text-[#1a1a1a]" style="font-size:11px; letter-spacing:0.04em;">{{ $p['no'] }}</div>
+                        <div class="font-montserrat font-bold text-[#1a1a1a]" style="font-size:11px; letter-spacing:0.04em;">{{ $p->no_order }}</div>
+                        <div class="text-xs mt-0.5" style="color:#6b7280;">{{ $p->tgl_order->timezone('Asia/Jakarta')->format('d/m H:i') }}</div>
                     </td>
                     <td>
-                        <div class="font-semibold text-[#1a1a1a] text-xs">{{ $p['customer'] }}</div>
-                        <div class="text-xs mt-0.5" style="color:#6b7280;">{{ $p['workshop'] }}</div>
+                        <div class="font-semibold text-[#1a1a1a] text-xs">{{ $p->user?->name ?? '-' }}</div>
+                        <div class="text-xs mt-0.5" style="color:#6b7280;">{{ $p->user?->email }}</div>
                     </td>
                     <td>
-                        <span class="badge {{ $p['tipe'] === 'digital' ? 'badge-digital' : ($p['tipe'] === 'combo' ? 'badge-combo' : 'badge-fisik') }}">
-                            <i class="fas {{ $p['tipe'] === 'digital' ? 'fa-file-pdf' : ($p['tipe'] === 'combo' ? 'fa-layer-group' : 'fa-print') }}" style="font-size:8px; margin-right:3px;"></i>
-                            {{ $p['tipe_label'] }}
+                        <span class="badge {{ $p->tipe_pesanan === 'digital' ? 'badge-digital' : 'badge-fisik' }}">
+                            <i class="fas {{ $p->tipe_pesanan === 'digital' ? 'fa-file-pdf' : 'fa-box' }}" style="font-size:8px; margin-right:3px;"></i>
+                            {{ $p->tipe_pesanan === 'digital' ? 'Digital' : 'Fisik' }}
                         </span>
                     </td>
                     <td>
-                        <div class="font-montserrat font-bold" style="color:#1a1a1a; font-size:13px;">{{ $p['metode'] }}</div>
-                        <div class="text-xs mt-0.5" style="color:#6b7280;">{{ $p['metode_sub'] }}</div>
+                        <div class="font-montserrat font-bold" style="color:#1a1a1a; font-size:13px;">Rp {{ number_format($p->total, 0, ',', '.') }}</div>
+                        <div class="text-xs mt-0.5" style="color:#6b7280;">
+                            @if($p->pembayaran)
+                                {{ strtoupper($p->pembayaran->metode) }} · {{ $p->pembayaran->metode === 'cod' ? 'Bayar di Tempat' : ($bayarLabel[$p->pembayaran->status] ?? $p->pembayaran->status) }}
+                            @else
+                                -
+                            @endif
+                        </div>
                     </td>
                     <td>
-                        <span class="badge badge-{{ $p['status'] }}">{{ $p['status_label'] }}</span>
+                        <span class="badge badge-{{ $p->status }}">{{ $statusLabel[$p->status] ?? $p->status }}</span>
                     </td>
                     <td>
                         <div class="flex items-center gap-1.5">
-                            @if($p['status'] === 'diproses')
-                            <button class="tbl-btn tbl-btn-update">
-                                <i class="fas fa-edit" style="font-size:9px;"></i> Update Resi JNE
-                            </button>
-                            @elseif($p['status'] === 'dikirim')
-                            <button class="tbl-btn tbl-btn-update">
-                                <i class="fas fa-truck" style="font-size:9px;"></i> Lacak Resi
-                            </button>
+                            @if($p->status === 'pending' && $p->pembayaran)
+                            <a href="{{ route('admin.pembayaran', ['status' => 'pending']) }}" class="tbl-btn tbl-btn-update">
+                                <i class="fas fa-check" style="font-size:9px;"></i> Verifikasi
+                            </a>
                             @endif
-                            <a href="{{ route('admin.pesanan') }}" class="tbl-btn tbl-btn-outline">
+                            <a href="{{ route('admin.pesanan', ['search' => $p->no_order]) }}" class="tbl-btn tbl-btn-outline">
                                 <i class="fas fa-eye" style="font-size:9px;"></i> Detail
                             </a>
                         </div>
                     </td>
                 </tr>
-                @endforeach
+                @empty
+                <tr><td colspan="6" class="text-xs text-center" style="color:#6b7280; padding:24px;">Belum ada pesanan.</td></tr>
+                @endforelse
             </tbody>
         </table>
-    </div>
-
-    <div style="padding:12px 20px; border-top:1px solid #e5e7eb; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; background:#faf8f5;">
-        <span class="text-xs" style="color:#6b7280;">Menampilkan 5 dari 48 pesanan hari ini.</span>
-        <div class="flex items-center gap-1">
-            <button class="tbl-btn tbl-btn-outline" style="padding:4px 10px;">
-                <i class="fas fa-chevron-left" style="font-size:9px;"></i>
-            </button>
-            @foreach([1,2,3] as $pg)
-            <button class="tbl-btn {{ $pg === 1 ? 'tbl-btn-update' : 'tbl-btn-outline' }}" style="padding:4px 9px;">{{ $pg }}</button>
-            @endforeach
-            <button class="tbl-btn tbl-btn-outline" style="padding:4px 10px;">
-                <i class="fas fa-chevron-right" style="font-size:9px;"></i>
-            </button>
-        </div>
     </div>
 </div>
 
@@ -521,16 +427,17 @@ document.addEventListener('DOMContentLoaded', function () {
     const ctx = document.getElementById('salesChart');
     if (!ctx) return;
 
-    const labels  = @json($chartDays);
-    const sales   = @json($chartSales);
-    const targets = @json($chartTarget);
+    const labels = @json($chartDays);
+    const sales  = @json($chartSales);
+    const volume = @json($chartVolume);
+    let mode = 'nominal';
 
     const gradient = ctx.getContext('2d').createLinearGradient(0, 0, 0, 260);
     gradient.addColorStop(0,   'rgba(26,26,26,0.12)');
     gradient.addColorStop(0.6, 'rgba(26,26,26,0.04)');
     gradient.addColorStop(1,   'rgba(26,26,26,0)');
 
-    new Chart(ctx, {
+    const chart = new Chart(ctx, {
         type: 'line',
         data: {
             labels,
@@ -548,16 +455,6 @@ document.addEventListener('DOMContentLoaded', function () {
                     fill: true,
                     backgroundColor: gradient,
                     tension: 0.4,
-                },
-                {
-                    label: 'Target Harian',
-                    data: targets,
-                    borderColor: '#d1d5db',
-                    borderWidth: 1.5,
-                    borderDash: [6, 4],
-                    pointRadius: 0,
-                    fill: false,
-                    tension: 0,
                 }
             ]
         },
@@ -577,7 +474,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     callbacks: {
                         label: ctx => {
                             const v = ctx.parsed.y;
-                            return ' Rp ' + v.toLocaleString('id-ID');
+                            return mode === 'nominal' ? ' Rp ' + v.toLocaleString('id-ID') : ' ' + v + ' pesanan';
                         }
                     }
                 }
@@ -592,12 +489,21 @@ document.addEventListener('DOMContentLoaded', function () {
                     ticks: {
                         color: '#6b7280',
                         font: { size: 10, family: 'Inter' },
-                        callback: v => 'Rp ' + (v/1000000).toFixed(1) + 'M'
-                    }
+                        precision: 0,
+                        callback: v => mode === 'nominal' ? 'Rp ' + (v/1000000).toFixed(1) + 'jt' : v
+                    },
+                    beginAtZero: true
                 }
             }
         }
     });
+
+    window.setSalesMode = function (m) {
+        mode = m;
+        chart.data.datasets[0].data = m === 'nominal' ? sales : volume;
+        chart.data.datasets[0].label = m === 'nominal' ? 'Total Penjualan' : 'Jumlah Pesanan';
+        chart.update();
+    };
 });
 </script>
 @endsection
