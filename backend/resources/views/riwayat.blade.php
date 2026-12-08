@@ -130,6 +130,13 @@
     }
     .status-dibatalkan::before { background: #ef4444; }
 
+    .status-pending {
+        background: #f5f5f5;
+        border: 1px solid #e5e7eb;
+        color: #4b5563;
+    }
+    .status-pending::before { background: #9ca3af; }
+
     /* Product row in card */
     .prod-row {
         display: flex;
@@ -286,85 +293,17 @@
 
 @section('content')
 @php
-// ── Data statis pesanan ──
-$pesanan = [
-    [
-        'id'       => 1,
-        'no_order' => 'ORD-20260928-001',
-        'tanggal'  => '28 Sep 2026 · 10:05 WIB',
-        'status'   => 'dikirim',
-        'tipe'     => 'fisik',
-        'kurir'    => 'JNE Reguler',
-        'no_resi'  => 'JNE123456789',
-        'items'    => [
-            ['nama' => 'Pola Kemeja Pria Slim Fit',      'tipe' => 'fisik',   'qty' => 1, 'harga' => 75000],
-            ['nama' => 'Pola Gaun Pesta Malam',          'tipe' => 'fisik',   'qty' => 2, 'harga' => 150000],
-        ],
-        'subtotal' => 375000,
-        'ongkir'   => 15000,
-        'total'    => 390000,
-        'metode'   => 'QRIS',
-    ],
-    [
-        'id'       => 2,
-        'no_order' => 'ORD-20260928-002',
-        'tanggal'  => '28 Sep 2026 · 11:30 WIB',
-        'status'   => 'selesai',
-        'tipe'     => 'digital',
-        'kurir'    => null,
-        'no_resi'  => null,
-        'items'    => [
-            ['nama' => 'Pola Celana Chino Tapered Fit',  'tipe' => 'digital', 'qty' => 1, 'harga' => 55000],
-            ['nama' => 'Pola Kemeja Flannel Slim Oxford', 'tipe' => 'digital', 'qty' => 1, 'harga' => 65000],
-        ],
-        'subtotal' => 120000,
-        'ongkir'   => 0,
-        'total'    => 120000,
-        'metode'   => 'QRIS',
-    ],
-    [
-        'id'       => 3,
-        'no_order' => 'ORD-20260927-014',
-        'tanggal'  => '27 Sep 2026 · 09:15 WIB',
-        'status'   => 'diproses',
-        'tipe'     => 'fisik',
-        'kurir'    => 'SiCepat BEST',
-        'no_resi'  => null,
-        'items'    => [
-            ['nama' => 'Pola Gaun Pesta A-Line Merah',   'tipe' => 'fisik',   'qty' => 1, 'harga' => 85000],
-        ],
-        'subtotal' => 85000,
-        'ongkir'   => 28000,
-        'total'    => 113000,
-        'metode'   => 'Transfer Bank',
-    ],
-    [
-        'id'       => 4,
-        'no_order' => 'ORD-20260926-033',
-        'tanggal'  => '26 Sep 2026 · 16:44 WIB',
-        'status'   => 'dibatalkan',
-        'tipe'     => 'digital',
-        'kurir'    => null,
-        'no_resi'  => null,
-        'items'    => [
-            ['nama' => 'Pola Kemeja Pria Slim Fit Oxford','tipe' => 'digital', 'qty' => 1, 'harga' => 75000],
-        ],
-        'subtotal' => 75000,
-        'ongkir'   => 0,
-        'total'    => 75000,
-        'metode'   => 'QRIS',
-    ],
-];
-
+// $pesanan dari RiwayatController
 $counts = [
     'semua'       => count($pesanan),
+    'pending'     => collect($pesanan)->where('status','pending')->count(),
     'diproses'    => collect($pesanan)->where('status','diproses')->count(),
     'dikirim'     => collect($pesanan)->where('status','dikirim')->count(),
     'selesai'     => collect($pesanan)->where('status','selesai')->count(),
     'dibatalkan'  => collect($pesanan)->where('status','dibatalkan')->count(),
 ];
 
-$isEmpty = false;
+$isEmpty = $counts['semua'] === 0;
 @endphp
 
 <div class="min-h-screen" style="background:#faf8f5;"
@@ -441,6 +380,7 @@ $isEmpty = false;
         <div class="tab-nav">
             @foreach([
                 ['key' => 'semua',      'label' => 'Semua'],
+                ['key' => 'pending',    'label' => 'Menunggu Verifikasi'],
                 ['key' => 'diproses',   'label' => 'Diproses'],
                 ['key' => 'dikirim',    'label' => 'Dikirim'],
                 ['key' => 'selesai',    'label' => 'Selesai'],
@@ -506,6 +446,7 @@ $isEmpty = false;
                         <div class="flex items-center gap-2">
                             <span class="status-badge status-{{ $p['status'] }}">
                                 @switch($p['status'])
+                                    @case('pending')    <i class="fas fa-hourglass-half" style="font-size:9px;"></i> Menunggu Verifikasi @break
                                     @case('diproses')   <i class="fas fa-clock" style="font-size:9px;"></i> Diproses @break
                                     @case('dikirim')    <i class="fas fa-truck" style="font-size:9px;"></i> Dikirim @break
                                     @case('selesai')    <i class="fas fa-check-circle" style="font-size:9px;"></i> Selesai @break
@@ -531,12 +472,20 @@ $isEmpty = false;
                         </div>
                         @endif
 
-                        @if($p['status'] === 'selesai' && $p['tipe'] === 'digital')
+                        @if($p['tipe'] === 'digital' && $p['bisa_download'])
                         <div class="mb-3 p-3 rounded-lg flex items-start gap-2.5"
                              style="background:rgba(22,163,74,0.05); border:1px solid rgba(22,163,74,0.15);">
                             <i class="fas fa-check-circle mt-0.5 shrink-0" style="color:#16a34a; font-size:11px;"></i>
                             <p class="text-xs" style="color:#15803d;">
-                                File PDF sudah tersedia. Download ulang tersedia kapan saja dari halaman akun.
+                                Pembayaran terverifikasi. File PDF bisa didownload kapan saja dari halaman ini.
+                            </p>
+                        </div>
+                        @elseif($p['status'] === 'pending')
+                        <div class="mb-3 p-3 rounded-lg flex items-start gap-2.5"
+                             style="background:#f5f5f5; border:1px solid #e5e7eb;">
+                            <i class="fas fa-hourglass-half mt-0.5 shrink-0" style="color:#6b7280; font-size:11px;"></i>
+                            <p class="text-xs" style="color:#4b5563;">
+                                Bukti pembayaran sedang diperiksa admin.
                             </p>
                         </div>
                         @endif
@@ -544,9 +493,9 @@ $isEmpty = false;
                         @foreach($p['items'] as $item)
                         <div class="prod-row">
                             <div class="prod-thumb">
-                                <img src="https://via.placeholder.com/52x52/f5f5f5/6b7280?text=P"
+                                <img src="{{ $item['gambar'] ? asset('storage/'.$item['gambar']) : 'https://placehold.co/52x52/f5f5f5/6b7280?text=P' }}"
                                      alt="{{ $item['nama'] }}"
-                                     onerror="this.src='https://via.placeholder.com/52x52/f5f5f5/6b7280?text=P'">
+                                     onerror="this.src='https://placehold.co/52x52/f5f5f5/6b7280?text=P'">
                             </div>
                             <div class="flex-1 min-w-0">
                                 <p class="text-sm font-semibold text-[#1a1a1a] leading-snug truncate">{{ $item['nama'] }}</p>
@@ -557,11 +506,11 @@ $isEmpty = false;
                                         {{ $item['tipe'] === 'digital' ? 'PDF' : 'Fisik' }}
                                     </span>
                                 </div>
-                                @if($p['tipe'] === 'digital' && $p['status'] === 'selesai')
-                                <div class="download-bar mt-1.5">
+                                @if($item['tipe'] === 'digital' && $p['bisa_download'] && $item['slug'])
+                                <a href="{{ route('download', $item['slug']) }}" class="download-bar mt-1.5">
                                     <i class="fas fa-download" style="font-size:9px;"></i>
-                                    Download Ulang File PDF
-                                </div>
+                                    Download File PDF
+                                </a>
                                 @endif
                             </div>
                             <div class="shrink-0 text-right">
@@ -622,7 +571,7 @@ $isEmpty = false;
                 </div>
                 @endforeach
 
-                <div x-show="activeTab !== 'semua' && {{ json_encode($pesanan) }}.filter(p => p.status === activeTab).length === 0"
+                <div x-show="activeTab !== 'semua' && {{ json_encode($counts) }}[activeTab] === 0"
                      class="flex flex-col items-center justify-center py-16 text-center"
                      style="background:#ffffff; border:1px solid #e5e7eb; border-radius:12px;">
                     <div class="empty-icon-wrap">

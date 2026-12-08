@@ -31,6 +31,9 @@ Route::middleware('auth')->group(function () {
     // Pembayaran manual
     Route::post('/payment/upload-bukti/{pesananId}', [\App\Http\Controllers\PaymentController::class, 'uploadBukti'])->name('payment.uploadBukti');
     Route::post('/payment/cod/{pesananId}',          [\App\Http\Controllers\PaymentController::class, 'konfirmasiCOD'])->name('payment.cod');
+
+    // Download PDF produk digital (cek pembelian di DownloadController)
+    Route::get('/download/{produk:slug}', [\App\Http\Controllers\DownloadController::class, 'show'])->name('download');
 });
 
 
@@ -39,13 +42,8 @@ Route::get('/sukses', function () {
     return view('sukses');
 })->name('sukses')->middleware('auth');
 
-Route::get('/riwayat', function () {
-    return view('riwayat');
-})->name('riwayat')->middleware('auth');
-
-Route::get('/riwayat/{id}', function ($id) {
-    return view('riwayat-detail', compact('id'));
-})->name('riwayat.detail')->middleware('auth');
+Route::get('/riwayat', [\App\Http\Controllers\RiwayatController::class, 'index'])->name('riwayat')->middleware('auth');
+Route::get('/riwayat/{id}', [\App\Http\Controllers\RiwayatController::class, 'show'])->name('riwayat.detail')->middleware('auth');
 
 Route::get('/kontak', function () {
     return view('kontak');
@@ -86,9 +84,7 @@ Route::middleware(['auth', 'role:admin'])
     ->group(function () {
 
         // Dashboard
-        Route::get('/dashboard', function () {
-            return view('admin.dashboard');
-        })->name('dashboard');
+        Route::get('/dashboard', [\App\Http\Controllers\Admin\DashboardController::class, 'index'])->name('dashboard');
 
         // Kelola Produk (CRUD)
         Route::get('/produk', [\App\Http\Controllers\Admin\ProdukController::class, 'index'])->name('produk');
@@ -114,9 +110,7 @@ Route::middleware(['auth', 'role:admin'])
         Route::delete('/kategori/{id}', [\App\Http\Controllers\Admin\KategoriController::class, 'destroy'])->name('kategori.destroy');
 
         // Laporan & Analitik
-        Route::get('/laporan', function () {
-            return view('admin.laporan');
-        })->name('laporan');
+        Route::get('/laporan', [\App\Http\Controllers\Admin\LaporanController::class, 'index'])->name('laporan');
 
         // Verifikasi Pembayaran
         Route::get('/pembayaran', [\App\Http\Controllers\Admin\PembayaranController::class, 'index'])->name('pembayaran');

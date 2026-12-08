@@ -72,6 +72,18 @@
     .status-diproses::before { background: #d97706; }
     .status-lunas    { background: rgba(22,163,74,0.1);   border:1px solid rgba(22,163,74,0.3);   color: #15803d; }
     .status-lunas::before    { background: #16a34a; }
+    .status-pending  { background: #f5f5f5;               border:1px solid #e5e7eb;               color: #4b5563; }
+    .status-pending::before  { background: #9ca3af; }
+    .status-dibatalkan { background: rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.3);   color: #dc2626; }
+    .status-dibatalkan::before { background: #ef4444; }
+
+    .download-bar {
+        display: inline-flex; align-items: center; gap: 6px;
+        padding: 4px 10px; border-radius: 6px; margin-top: 6px;
+        background: rgba(22,163,74,0.06); border: 1px solid rgba(22,163,74,0.15);
+        font-size: 11px; color: #16a34a; transition: background 0.2s;
+    }
+    .download-bar:hover { background: rgba(22,163,74,0.12); }
 
     /* Info label-value */
     .info-row {
@@ -236,41 +248,6 @@
 @endsection
 
 @section('content')
-@php
-$pesanan = [
-    'no_order'  => 'ORD-20260928-001',
-    'tanggal'   => '28 Sep 2026 · 10:05 WIB',
-    'status'    => 'dikirim',
-    'tipe'      => 'fisik',
-    'kurir'     => 'JNE Reguler',
-    'no_resi'   => 'JNE123456789',
-    'metode'    => 'QRIS',
-    'pembayaran'=> 'Lunas',
-    'items'     => [
-        ['nama' => 'Pola Kemeja Pria Slim Fit', 'tipe' => 'fisik', 'qty' => 1, 'harga' => 75000,  'gambar' => ''],
-        ['nama' => 'Pola Gaun Pesta Malam',     'tipe' => 'fisik', 'qty' => 2, 'harga' => 150000, 'gambar' => ''],
-    ],
-    'alamat'    => [
-        'nama'   => 'Budi Santoso — Atelier Taller',
-        'hp'     => '+62 812-3456-7890',
-        'detail' => 'Jl. Kebun Jaya Raya No. 42B, RT 03 / RW 03, Workshop Taller LL 2',
-        'kota'   => 'Jakarta Selatan — Kebun Jeruk',
-        'kodepos'=> '11510',
-    ],
-    'subtotal'  => 375000,
-    'ongkir'    => 15000,
-    'diskon'    => 0,
-    'total'     => 390000,
-];
-
-$timeline = [
-    ['time' => '28 Sep · 10:00', 'label' => 'Pesanan Dibuat',          'desc' => 'Pesanan #ORD-20260928-001 berhasil dibuat.',      'done' => true,  'active' => false],
-    ['time' => '28 Sep · 10:05', 'label' => 'Pembayaran Dikonfirmasi', 'desc' => 'Pembayaran via QRIS berhasil diverifikasi.',     'done' => true,  'active' => false],
-    ['time' => '28 Sep · 14:00', 'label' => 'Pesanan Diproses',        'desc' => 'Tim sedang mempersiapkan & mengemas pola kamu.', 'done' => true,  'active' => false],
-    ['time' => '29 Sep · 08:00', 'label' => 'Pesanan Dikirim',         'desc' => 'Paket diserahkan ke JNE Reguler. Resi: JNE123456789', 'done' => false, 'active' => true ],
-    ['time' => '—',              'label' => 'Pesanan Tiba / Selesai',  'desc' => 'Menunggu konfirmasi penerimaan.',                'done' => false, 'active' => false],
-];
-@endphp
 
 <div class="min-h-screen" style="background:#faf8f5;">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
@@ -300,6 +277,8 @@ $timeline = [
                             @case('dikirim')  <i class="fas fa-truck" style="font-size:9px;"></i> Dikirim   @break
                             @case('selesai')  <i class="fas fa-check-circle" style="font-size:9px;"></i> Selesai  @break
                             @case('diproses') <i class="fas fa-clock" style="font-size:9px;"></i> Diproses @break
+                            @case('pending')  <i class="fas fa-hourglass-half" style="font-size:9px;"></i> Menunggu Verifikasi @break
+                            @case('dibatalkan') <i class="fas fa-times-circle" style="font-size:9px;"></i> Dibatalkan @break
                         @endswitch
                     </span>
                 </div>
@@ -333,9 +312,9 @@ $timeline = [
                         @foreach($pesanan['items'] as $item)
                         <div class="item-row">
                             <div class="item-thumb">
-                                <img src="https://via.placeholder.com/64x64/f5f5f5/6b7280?text=P"
+                                <img src="{{ $item['gambar'] ? asset('storage/'.$item['gambar']) : 'https://placehold.co/64x64/f5f5f5/6b7280?text=P' }}"
                                      alt="{{ $item['nama'] }}"
-                                     onerror="this.src='https://via.placeholder.com/64x64/f5f5f5/6b7280?text=P'">
+                                     onerror="this.src='https://placehold.co/64x64/f5f5f5/6b7280?text=P'">
                             </div>
                             <div class="flex-1 min-w-0">
                                 <p class="font-montserrat font-semibold text-[#1a1a1a] text-sm leading-snug">{{ $item['nama'] }}</p>
@@ -349,6 +328,12 @@ $timeline = [
                                 <p class="text-xs mt-1" style="color:#6b7280;">
                                     Rp {{ number_format($item['harga'], 0, ',', '.') }} / pcs
                                 </p>
+                                @if($item['tipe'] === 'digital' && $pesanan['bisa_download'] && $item['slug'])
+                                <a href="{{ route('download', $item['slug']) }}" class="download-bar">
+                                    <i class="fas fa-download" style="font-size:9px;"></i>
+                                    Download File PDF
+                                </a>
+                                @endif
                             </div>
                             <div class="shrink-0 text-right">
                                 <div class="font-montserrat font-bold" style="color:#1a1a1a; font-size:15px;">
@@ -379,23 +364,19 @@ $timeline = [
                     <div class="detail-card-body" style="background:#faf8f5;">
                         <div class="info-row">
                             <span style="color:#6b7280;">Nama Penerima</span>
-                            <span class="font-semibold text-right text-sm" style="color:#1a1a1a;">{{ $pesanan['alamat']['nama'] }}</span>
+                            <span class="font-semibold text-right text-sm" style="color:#1a1a1a;">{{ $pesanan['alamat']['nama'] ?? '-' }}</span>
                         </div>
                         <div class="info-row">
                             <span style="color:#6b7280;">No. HP</span>
-                            <span class="text-sm text-right" style="color:#1a1a1a;">{{ $pesanan['alamat']['hp'] }}</span>
+                            <span class="text-sm text-right" style="color:#1a1a1a;">{{ $pesanan['alamat']['hp'] ?? '-' }}</span>
                         </div>
                         <div class="info-row">
                             <span style="color:#6b7280; flex-shrink:0;">Alamat</span>
-                            <span class="text-sm text-right leading-relaxed" style="color:#333333;">{{ $pesanan['alamat']['detail'] }}</span>
-                        </div>
-                        <div class="info-row">
-                            <span style="color:#6b7280;">Kota / Kecamatan</span>
-                            <span class="text-sm text-right" style="color:#1a1a1a;">{{ $pesanan['alamat']['kota'] }}</span>
+                            <span class="text-sm text-right leading-relaxed" style="color:#333333;">{{ $pesanan['alamat']['detail'] ?? '-' }}</span>
                         </div>
                         <div class="info-row">
                             <span style="color:#6b7280;">Kode Pos</span>
-                            <span class="text-sm" style="color:#1a1a1a;">{{ $pesanan['alamat']['kodepos'] }}</span>
+                            <span class="text-sm" style="color:#1a1a1a;">{{ $pesanan['alamat']['kodepos'] ?? '-' }}</span>
                         </div>
                     </div>
                 </div>
@@ -407,9 +388,11 @@ $timeline = [
                             <span class="card-icon-num"><i class="fas fa-truck" style="font-size:9px;"></i></span>
                             <span class="font-montserrat font-semibold text-[#1a1a1a] text-sm">Info Pengiriman</span>
                         </div>
+                        @if($pesanan['status'] === 'dikirim')
                         <span class="status-badge status-dikirim" style="font-size:10px;">
                             <i class="fas fa-truck" style="font-size:8px;"></i> Dalam Perjalanan
                         </span>
+                        @endif
                     </div>
                     <div class="detail-card-body">
                         <div class="info-row">
@@ -442,7 +425,7 @@ $timeline = [
                         <div class="mt-4">
                             <a href="#" class="btn-primary-sm gap-2" style="width:fit-content;">
                                 <i class="fas fa-map-marker-alt" style="font-size:11px;"></i>
-                                Lacak Paket di JNE
+                                Lacak Paket di {{ $pesanan['kurir'] }}
                                 <i class="fas fa-external-link-alt" style="font-size:10px; opacity:0.7;"></i>
                             </a>
                         </div>
@@ -466,9 +449,17 @@ $timeline = [
                                 <h3 class="font-montserrat font-bold text-[#1a1a1a] text-sm uppercase tracking-wide">
                                     Ringkasan Pembayaran
                                 </h3>
+                                @if($pesanan['status_bayar'] === 'berhasil')
                                 <span class="status-badge status-lunas" style="font-size:10px;">
                                     <i class="fas fa-check" style="font-size:8px;"></i> Lunas
                                 </span>
+                                @elseif($pesanan['status_bayar'] === 'gagal')
+                                <span class="status-badge status-dibatalkan" style="font-size:10px;">Ditolak</span>
+                                @elseif($pesanan['metode'] === 'COD')
+                                <span class="status-badge status-pending" style="font-size:10px;">Bayar di Tempat</span>
+                                @else
+                                <span class="status-badge status-pending" style="font-size:10px;">Menunggu Verifikasi</span>
+                                @endif
                             </div>
                         </div>
                         <div class="summary-card-body">
@@ -484,12 +475,6 @@ $timeline = [
                                     <span class="font-medium" style="color:#1a1a1a;">Rp {{ number_format($pesanan['ongkir'], 0, ',', '.') }}</span>
                                 @endif
                             </div>
-                            @if($pesanan['diskon'] > 0)
-                            <div class="sum-row">
-                                <span style="color:#6b7280;">Diskon</span>
-                                <span style="color:#16a34a; font-weight:600;">−Rp {{ number_format($pesanan['diskon'], 0, ',', '.') }}</span>
-                            </div>
-                            @endif
                             <div class="sum-row">
                                 <span style="color:#6b7280;">Metode Pembayaran</span>
                                 <span class="text-sm flex items-center gap-1.5" style="color:#1a1a1a;">
@@ -532,7 +517,7 @@ $timeline = [
                             <div class="timeline-item">
                                 <div class="timeline-dot {{ $tl['active'] ? 'active' : ($tl['done'] ? 'done' : '') }}">
                                     @if($tl['active'])
-                                        <i class="fas fa-truck" style="font-size:10px; color:#ffffff;"></i>
+                                        <i class="fas fa-clock" style="font-size:10px; color:#ffffff;"></i>
                                     @elseif($tl['done'])
                                         <i class="fas fa-check" style="font-size:9px; color:#6b7280;"></i>
                                     @else
