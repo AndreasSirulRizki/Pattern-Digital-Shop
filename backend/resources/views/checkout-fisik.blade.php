@@ -269,15 +269,12 @@
     /* Breadcrumb */
     .breadcrumb-sep { color: #d1d5db; margin: 0 6px; font-size: 9px; }
 </style>
-</div>{{-- end min-h --}}
-</form>
 @endsection
 
 @section('content')
 {{-- Data dinamis dari KeranjangController/CheckoutController --}}
 @php
-    $ongkir = $ongkir ?? 15000;
-    $total  = $total  ?? ($subtotal + $ongkir);
+    $namaKurir = ['jne' => 'JNE Reguler', 'sicepat' => 'SiCepat BEST', 'jt' => 'J&T Express', 'pos' => 'POS Kilat Khusus'];
 @endphp
 
 <form action="{{ route('checkout.store') }}" method="POST" id="checkout-form" enctype="multipart/form-data">
@@ -285,7 +282,10 @@
 <input type="hidden" name="tipe_pesanan" value="fisik">
 <div class="min-h-screen" style="background:#faf8f5;"
      x-data="{
-        kurir: 'jne',
+        kurir: @js(old('kurir', 'jne')),
+        tarif: @js($tarif),
+        nama: @js($namaKurir),
+        rp(n) { return 'Rp ' + n.toLocaleString('id-ID'); },
         payment: 'qris',
         simpanAlamat: false,
      }">
@@ -446,7 +446,7 @@
                                         <div class="text-xs mt-0.5" style="color:#6b7280;">Tarif 2 hari: 1 kg</div>
                                     </div>
                                     <div class="text-right shrink-0">
-                                        <div class="font-montserrat font-bold" style="color:#1a1a1a;">Rp 24.000</div>
+                                        <div class="font-montserrat font-bold" style="color:#1a1a1a;">Rp {{ number_format($tarif['jne'], 0, ',', '.') }}</div>
                                         <div class="w-4 h-4 rounded-full border-2 mt-1 ml-auto transition-all"
                                              :style="kurir === 'jne' ? 'border-color:#1a1a1a; background:#1a1a1a;' : 'border-color:#e5e7eb;'"></div>
                                     </div>
@@ -466,7 +466,7 @@
                                         <div class="text-xs mt-0.5" style="color:#6b7280;">Tarif 2 hari: 1 kg</div>
                                     </div>
                                     <div class="text-right shrink-0">
-                                        <div class="font-montserrat font-bold" style="color:#1a1a1a;">Rp 28.000</div>
+                                        <div class="font-montserrat font-bold" style="color:#1a1a1a;">Rp {{ number_format($tarif['sicepat'], 0, ',', '.') }}</div>
                                         <div class="w-4 h-4 rounded-full border-2 mt-1 ml-auto transition-all"
                                              :style="kurir === 'sicepat' ? 'border-color:#1a1a1a; background:#1a1a1a;' : 'border-color:#e5e7eb;'"></div>
                                     </div>
@@ -485,7 +485,7 @@
                                         <div class="text-xs mt-0.5" style="color:#6b7280;">Tarif 2 hari: 1 kg</div>
                                     </div>
                                     <div class="text-right shrink-0">
-                                        <div class="font-montserrat font-bold" style="color:#1a1a1a;">Rp 22.000</div>
+                                        <div class="font-montserrat font-bold" style="color:#1a1a1a;">Rp {{ number_format($tarif['jt'], 0, ',', '.') }}</div>
                                         <div class="w-4 h-4 rounded-full border-2 mt-1 ml-auto transition-all"
                                              :style="kurir === 'jt' ? 'border-color:#1a1a1a; background:#1a1a1a;' : 'border-color:#e5e7eb;'"></div>
                                     </div>
@@ -505,7 +505,7 @@
                                         <div class="text-xs mt-0.5" style="color:#6b7280;">Tarif Ekonomis</div>
                                     </div>
                                     <div class="text-right shrink-0">
-                                        <div class="font-montserrat font-bold" style="color:#1a1a1a;">Rp 19.000</div>
+                                        <div class="font-montserrat font-bold" style="color:#1a1a1a;">Rp {{ number_format($tarif['pos'], 0, ',', '.') }}</div>
                                         <div class="w-4 h-4 rounded-full border-2 mt-1 ml-auto transition-all"
                                              :style="kurir === 'pos' ? 'border-color:#1a1a1a; background:#1a1a1a;' : 'border-color:#e5e7eb;'"></div>
                                     </div>
@@ -584,9 +584,11 @@
                                 <label class="form-label">
                                     Upload Bukti Pembayaran <span>*</span>
                                 </label>
+                                {{-- disabled saat metode lain dipilih: tidak divalidasi & tidak ikut terkirim --}}
                                 <input type="file" name="bukti" accept="image/jpeg,image/png,image/jpg"
                                        class="w-full text-sm"
                                        style="color:#6b7280; cursor:pointer;"
+                                       x-bind:disabled="payment !== 'qris'"
                                        required>
                                 <p class="text-xs mt-1" style="color:#9ca3af;">Format: JPG, PNG. Maks 2MB.</p>
                             </div>
@@ -654,6 +656,7 @@
                                 <input type="file" name="bukti" accept="image/jpeg,image/png,image/jpg"
                                        class="w-full text-sm"
                                        style="color:#6b7280; cursor:pointer;"
+                                       x-bind:disabled="payment !== 'transfer'"
                                        required>
                                 <p class="text-xs mt-1" style="color:#9ca3af;">Format: JPG, PNG. Maks 2MB.</p>
                             </div>
@@ -751,8 +754,8 @@
                             <span style="color:#16a34a; font-weight:600; font-size:12px;">Rp 0</span>
                         </div>
                         <div class="summary-row" x-show="kurir !== ''">
-                            <span style="color:#6b7280;">Ongkir JNE Reguler</span>
-                            <span class="font-medium" style="color:#1a1a1a;">Rp {{ number_format($ongkir, 0, ',', '.') }}</span>
+                            <span style="color:#6b7280;" x-text="'Ongkir ' + nama[kurir]">Ongkir JNE Reguler</span>
+                            <span class="font-medium" style="color:#1a1a1a;" x-text="rp(tarif[kurir])">Rp {{ number_format($ongkir, 0, ',', '.') }}</span>
                         </div>
                         <div class="summary-row">
                             <span style="color:#6b7280;">Biaya Proteksi Packing Hard Tube</span>
@@ -767,16 +770,16 @@
                             <div class="text-xs mb-1" style="color:#6b7280;">Total Tagihan Bersih</div>
                             <div class="text-xs" style="color:#6b7280;">Sudah termasuk PPN 11%</div>
                         </div>
-                        <div class="font-montserrat font-bold text-3xl" style="color:#1a1a1a;">
+                        <div class="font-montserrat font-bold text-3xl" style="color:#1a1a1a;" x-text="rp({{ (int) $subtotal }} + tarif[kurir])">
                             Rp {{ number_format($total, 0, ',', '.') }}
                         </div>
                     </div>
 
                     {{-- CTA --}}
                     <div class="mt-6">
-                        @if(session('error'))
+                        @if(session('error') || $errors->any())
                         <div class="mb-3 p-3 rounded-lg text-xs" style="background:#fef2f2; border:1px solid #fecaca; color:#dc2626;">
-                            <i class="fas fa-exclamation-circle mr-1.5"></i>{{ session('error') }}
+                            <i class="fas fa-exclamation-circle mr-1.5"></i>{{ session('error') ?? $errors->first() }}
                         </div>
                         @endif
                         <button type="submit" form="checkout-form" class="btn-bayar"
@@ -790,8 +793,7 @@
                     {{-- Trust --}}
                     <div class="trust-badge">
                         <i class="fas fa-shield-alt" style="color:#333333; font-size:12px;"></i>
-                        <span class="text-xs" style="color:#6b7280;">Pembayaran aman via</span>
-                        <span class="text-xs font-semibold" style="color:#1a1a1a;">Midtrans</span>
+                        <span class="text-xs" style="color:#6b7280;">Bukti bayar dicek manual oleh admin</span>
                     </div>
 
                     {{-- Back to cart --}}
@@ -808,6 +810,7 @@
 
     </div>
 </div>
+</form>
 
 <script>
     function copyNorek(elId) {

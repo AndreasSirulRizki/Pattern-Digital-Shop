@@ -71,25 +71,30 @@ class PesananController extends Controller
             ],
         ]);
 
-        DB::transaction(function () use ($pesanan, $validated) {
-            $updateData = ['status' => $validated['status']];
+        try {
+            DB::transaction(function () use ($pesanan, $validated) {
+                $updateData = ['status' => $validated['status']];
 
-            // Update no_resi hanya jika diisi
-            if (!empty($validated['no_resi'])) {
-                $updateData['no_resi'] = $validated['no_resi'];
-            }
-
-            // Kembalikan stok jika dibatalkan
-            if ($validated['status'] === 'dibatalkan' && $pesanan->status !== 'dibatalkan') {
-                foreach ($pesanan->detailPesanans as $detail) {
-                    if ($detail->produk && $detail->produk->tipe === 'fisik') {
-                        $detail->produk->increment('stok', $detail->jumlah);
-                    }
+                // Dibatalkan -> status lain: stok yang dulu dikembalikan harus dipotong lagi
+                if ($pesanan->status === 'dibatalkan' && $validated['status'] !== 'dibatalkan') {
+                    $pesanan->potongStokLagi();
                 }
-            }
 
-            $pesanan->update($updateData);
-        });
+                // Update no_resi hanya jika diisi
+                if (!empty($validated['no_resi'])) {
+                    $updateData['no_resi'] = $validated['no_resi'];
+                }
+
+                // Kembalikan stok jika dibatalkan
+                if ($validated['status'] === 'dibatalkan') {
+                    $pesanan->batalkan();
+                }
+
+                $pesanan->update($updateData);
+            });
+        } catch (\RuntimeException $e) {
+            return redirect()->back()->withErrors(['status' => $e->getMessage()]);
+        }
 
         return redirect()->back()
             ->with('success', 'Status pesanan #' . $pesanan->no_order . ' berhasil diupdate ke "' . $validated['status'] . '".');

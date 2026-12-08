@@ -61,9 +61,7 @@ class ProdukController extends Controller
         ]);
 
         DB::transaction(function () use ($request, $validated) {
-            $slug  = Str::slug($validated['nama_produk']);
-            $count = Produk::where('slug', 'like', $slug . '%')->count();
-            $validated['slug'] = $count > 0 ? $slug . '-' . ($count + 1) : $slug;
+            $validated['slug'] = $this->slugUnik($validated['nama_produk']);
 
             if ($validated['tipe'] === 'digital') {
                 $validated['stok'] = 0;
@@ -75,8 +73,9 @@ class ProdukController extends Controller
                 $validated['gambar'] = $request->file('gambar')->store('produk', 'public');
             }
 
+            // PDF disimpan di disk private; hanya bisa diambil lewat route download.
             if ($request->hasFile('file_pdf')) {
-                $validated['file_pdf'] = $request->file('file_pdf')->store('pdf', 'public');
+                $validated['file_pdf'] = $request->file('file_pdf')->store('pdf', 'local');
             }
 
             Produk::create($validated);
@@ -108,11 +107,7 @@ class ProdukController extends Controller
 
         DB::transaction(function () use ($request, $validated, $produk) {
             if ($produk->nama_produk !== $validated['nama_produk']) {
-                $slug  = Str::slug($validated['nama_produk']);
-                $count = Produk::where('slug', 'like', $slug . '%')
-                               ->where('id', '!=', $produk->id)
-                               ->count();
-                $validated['slug'] = $count > 0 ? $slug . '-' . ($count + 1) : $slug;
+                $validated['slug'] = $this->slugUnik($validated['nama_produk'], $produk->id);
             }
 
             if ($validated['tipe'] === 'digital') {
@@ -129,10 +124,10 @@ class ProdukController extends Controller
             }
 
             if ($request->hasFile('file_pdf')) {
-                if ($produk->file_pdf && Storage::disk('public')->exists($produk->file_pdf)) {
-                    Storage::disk('public')->delete($produk->file_pdf);
+                if ($produk->file_pdf && Storage::disk('local')->exists($produk->file_pdf)) {
+                    Storage::disk('local')->delete($produk->file_pdf);
                 }
-                $validated['file_pdf'] = $request->file('file_pdf')->store('pdf', 'public');
+                $validated['file_pdf'] = $request->file('file_pdf')->store('pdf', 'local');
             }
 
             $produk->update($validated);
@@ -155,8 +150,8 @@ class ProdukController extends Controller
                 Storage::disk('public')->delete($produk->gambar);
             }
 
-            if ($produk->file_pdf && Storage::disk('public')->exists($produk->file_pdf)) {
-                Storage::disk('public')->delete($produk->file_pdf);
+            if ($produk->file_pdf && Storage::disk('local')->exists($produk->file_pdf)) {
+                Storage::disk('local')->delete($produk->file_pdf);
             }
 
             $produk->delete();
@@ -164,5 +159,16 @@ class ProdukController extends Controller
 
         return redirect()->route('admin.produk')
             ->with('success', 'Produk "' . $nama . '" berhasil dihapus.');
+    }
+
+    /** Slug dari nama; tambah -2, -3, ... sampai belum dipakai produk lain. */
+    private function slugUnik(string $nama, ?int $kecualiId = null): string
+    {
+        $dasar = Str::slug($nama) ?: 'produk';
+        $slug  = $dasar;
+        for ($i = 2; Produk::where('slug', $slug)->when($kecualiId, fn ($q) => $q->where('id', '!=', $kecualiId))->exists(); $i++) {
+            $slug = $dasar . '-' . $i;
+        }
+        return $slug;
     }
 }

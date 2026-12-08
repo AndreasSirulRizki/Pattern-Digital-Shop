@@ -221,8 +221,6 @@
     /* Breadcrumb */
     .breadcrumb-sep { color: #d1d5db; margin: 0 6px; font-size: 9px; }
 </style>
-</div>{{-- end min-h --}}
-</form>
 @endsection
 
 @section('content')
@@ -232,10 +230,9 @@
     $total  = $total  ?? $subtotal;
 @endphp
 
-<form action="{{ route('checkout.store') }}" method="POST" id="checkout-digital-form">
+<form action="{{ route('checkout.store') }}" method="POST" id="checkout-digital-form" enctype="multipart/form-data">
 @csrf
 <input type="hidden" name="tipe_pesanan" value="digital">
-<input type="hidden" name="metode_pembayaran" x-bind:value="payment">
 <div class="min-h-screen" style="background:#faf8f5;"
      x-data="{ payment: 'qris' }">
     <div class="max-w-2xl mx-auto px-4 sm:px-6 py-10">
@@ -277,11 +274,9 @@
                 Pembayaran Produk Digital
             </h1>
             <p class="text-sm mt-2" style="color:#6b7280;">
-                File PDF &amp; CAD otomatis dikirim setelah bayar dan akan siap dalam hitungan detik
+                File PDF bisa didownload dari Riwayat Pesanan setelah pembayaran kamu diverifikasi admin
             </p>
             <div class="flex items-center justify-center gap-4 mt-3">
-                <span class="badge-encrypted"><i class="fas fa-lock" style="font-size:9px;"></i> SSL 256-bit Encrypted</span>
-                <span class="text-xs" style="color:#6b7280;">+62 821-XXXX-XXXX</span>
             </div>
         </div>
 
@@ -304,12 +299,12 @@
                         <div class="text-sm font-semibold text-[#1a1a1a]">{{ Auth::user()->name }}</div>
                     </div>
                     <div>
-                        <div class="text-xs mb-1" style="color:#6b7280;">Email Penerima File Download</div>
+                        <div class="text-xs mb-1" style="color:#6b7280;">Email Akun</div>
                         <div class="text-sm font-semibold" style="color:#333333;">{{ Auth::user()->email }}</div>
                     </div>
                 </div>
                 <p class="text-xs mt-3 leading-relaxed" style="color:#6b7280;">
-                    File PDF akan otomatis dikirimkan ke email akun kamu setelah pembayaran terverifikasi. Kamu juga bisa download langsung melalui halaman akun kamu kapan saja.
+                    Setelah pembayaran terverifikasi, file PDF bisa kamu download kapan saja dari halaman Riwayat Pesanan.
                 </p>
             </div>
         </div>
@@ -347,7 +342,6 @@
                                 </p>
                                 <div class="flex items-center gap-2 mt-2">
                                     <span class="badge-pdf"><i class="fas fa-file-pdf" style="font-size:8px;"></i> PDF</span>
-                                    <span class="badge-instant"><i class="fas fa-bolt" style="font-size:8px;"></i> Instant</span>
                                 </div>
                             </div>
                             <div class="shrink-0 text-right">
@@ -375,14 +369,14 @@
             <div class="co-card-header">
                 <div class="flex items-center">
                     <span class="card-num">2</span>
-                    <span class="font-montserrat font-semibold text-[#1a1a1a] text-sm">Pilih Metode Pembayaran Instan</span>
+                    <span class="font-montserrat font-semibold text-[#1a1a1a] text-sm">Pilih Metode Pembayaran</span>
                 </div>
                 <span class="text-xs" style="color:#6b7280;">Semua metode 100% aman</span>
             </div>
             <div class="co-card-body">
 
                 <label class="payment-opt" :class="payment === 'qris' ? 'selected' : ''" @click="payment='qris'">
-                    <input type="radio" name="metode_pembayaran" value="qris">
+                    <input type="radio" name="metode_pembayaran" value="qris" x-bind:checked="payment === 'qris'">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center gap-3">
                             <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
@@ -402,8 +396,8 @@
                     </div>
                 </label>
 
-                <label class="payment-opt" :class="payment === 'va' ? 'selected' : ''" @click="payment='va'">
-                    <input type="radio" name="metode_pembayaran" value="transfer">
+                <label class="payment-opt" :class="payment === 'transfer' ? 'selected' : ''" @click="payment='transfer'">
+                    <input type="radio" name="metode_pembayaran" value="transfer" x-bind:checked="payment === 'transfer'">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center gap-3">
                             <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
@@ -411,17 +405,17 @@
                                 <i class="fas fa-university" style="color:#6b7280; font-size:14px;"></i>
                             </div>
                             <div>
-                                <span class="font-semibold text-[#1a1a1a] text-sm">Virtual Account Otomatis</span>
-                                <p class="text-xs mt-0.5" style="color:#6b7280;">BCA VA, Mandiri, BRI, BNI, CIMB</p>
+                                <span class="font-semibold text-[#1a1a1a] text-sm">Transfer Bank</span>
+                                <p class="text-xs mt-0.5" style="color:#6b7280;">SeaBank · 901339829925 a/n Saepudin</p>
                             </div>
                         </div>
                         <div class="w-5 h-5 rounded-full border-2 shrink-0 ml-3 transition-all"
-                             :style="payment === 'va' ? 'border-color:#1a1a1a; background:#1a1a1a;' : 'border-color:#e5e7eb;'"></div>
+                             :style="payment === 'transfer' ? 'border-color:#1a1a1a; background:#1a1a1a;' : 'border-color:#e5e7eb;'"></div>
                     </div>
                 </label>
 
-                {{-- Info Rekening Transfer (muncul saat pilih VA) --}}
-                <div x-show="payment === 'va'"
+                {{-- Info Rekening Transfer + upload bukti --}}
+                <div x-show="payment === 'transfer'"
                      x-transition:enter="transition ease-out duration-200"
                      x-transition:enter-start="opacity-0 translate-y-2"
                      x-transition:enter-end="opacity-100 translate-y-0"
@@ -451,34 +445,17 @@
                         <span style="font-size:13px; color:#6b7280;">Atas Nama</span>
                         <span style="font-size:13px; font-weight:600; color:#1a1a1a;">Saepudin</span>
                     </div>
-                    <div style="margin-top:10px; padding:10px 12px; background:rgba(234,179,8,0.07); border:1px solid rgba(234,179,8,0.25); border-radius:8px; display:flex; align-items:flex-start; gap:8px;">
-                        <i class="fas fa-info-circle" style="color:#d97706; font-size:12px; margin-top:1px; flex-shrink:0;"></i>
-                        <p style="font-size:12px; color:#92400e; line-height:1.5;">
-                            Setelah transfer, kirim bukti pembayaran ke WhatsApp
-                            <a href="https://wa.me/6288296783577" target="_blank" rel="noopener noreferrer"
-                               style="font-weight:600; color:#1a1a1a;">+62 882-9678-3577</a>
-                            untuk aktivasi download file.
-                        </p>
+                    <div style="border-top:1px solid #e5e7eb; margin-top:8px; padding-top:14px;">
+                        <label style="display:block; font-size:12px; font-weight:600; color:#1a1a1a; margin-bottom:6px;">
+                            Upload Bukti Transfer <span style="color:#dc2626;">*</span>
+                        </label>
+                        {{-- disabled saat metode lain dipilih: tidak divalidasi & tidak ikut terkirim --}}
+                        <input type="file" name="bukti" accept="image/jpeg,image/png,image/jpg"
+                               class="w-full text-sm" style="color:#6b7280; cursor:pointer;"
+                               x-bind:disabled="payment !== 'transfer'" required>
+                        <p class="text-xs mt-1" style="color:#9ca3af;">Format: JPG, PNG. Maks 2MB. File bisa didownload setelah admin memverifikasi pembayaran.</p>
                     </div>
                 </div>
-
-                <label class="payment-opt" :class="payment === 'cc' ? 'selected' : ''" @click="payment='cc'">
-                    <input type="radio" name="metode_pembayaran" value="qris">
-                    <div class="flex items-center justify-between">
-                        <div class="flex items-center gap-3">
-                            <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
-                                 style="background:#ffffff; border:1px solid #e5e7eb;">
-                                <i class="fas fa-credit-card" style="color:#6b7280; font-size:14px;"></i>
-                            </div>
-                            <div>
-                                <span class="font-semibold text-[#1a1a1a] text-sm">Kartu Kredit / Debit Online</span>
-                                <p class="text-xs mt-0.5" style="color:#6b7280;">Visa, Mastercard, JCB — 3D Secure</p>
-                            </div>
-                        </div>
-                        <div class="w-5 h-5 rounded-full border-2 shrink-0 ml-3 transition-all"
-                             :style="payment === 'cc' ? 'border-color:#1a1a1a; background:#1a1a1a;' : 'border-color:#e5e7eb;'"></div>
-                    </div>
-                </label>
 
             </div>
         </div>
@@ -528,36 +505,42 @@
                     <span class="text-xs font-semibold" style="color:#6b7280; letter-spacing:0.05em; text-transform:uppercase;">QRIS Siap Dibayar — Rp {{ number_format($total, 0, ',', '.') }}</span>
                 </div>
                 <div class="qris-img-wrap">
-                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=PATTERNDIGITAL-DIGITAL-ORDER-{{ now()->format('YmdHis') }}&color=000000&bgcolor=ffffff"
-                         alt="QRIS Code"
-                         class="w-40 h-40 rounded"
-                         onerror="this.src='https://via.placeholder.com/160x160/ffffff/000000?text=QRIS'">
+                    {{-- QR statis yang sama dengan checkout fisik --}}
+                    <img src="{{ asset('images/qris-dana.png') }}"
+                         alt="QRIS DANA"
+                         class="w-40 h-40 rounded" style="object-fit:contain;"
+                         onerror="this.src='https://placehold.co/200x200/ffffff/1a1a1a?text=QRIS+DANA'">
                 </div>
                 <p class="text-xs text-center leading-relaxed" style="color:#6b7280; max-width:260px;">
-                    Scan menggunakan aplikasi m-Banking kamu &amp; bayar sebelum timer habis. Konfirmasi otomatis dalam 3-5 detik.
+                    Scan pakai DANA, GoPay, OVO, ShopeePay, atau m-Banking, lalu upload bukti pembayarannya di bawah.
                 </p>
-                <div class="flex items-center gap-1 text-xs" style="color:#6b7280;">
-                    <i class="fas fa-shield-alt" style="font-size:10px;"></i>
-                    <span>PCI DSS Level 1 · Midtrans · SSL</span>
+                <div style="width:100%; border-top:1px solid #e5e7eb; padding-top:14px;">
+                    <label style="display:block; font-size:12px; font-weight:600; color:#1a1a1a; margin-bottom:6px;">
+                        Upload Bukti Pembayaran <span style="color:#dc2626;">*</span>
+                    </label>
+                    <input type="file" name="bukti" accept="image/jpeg,image/png,image/jpg"
+                           class="w-full text-sm" style="color:#6b7280; cursor:pointer;"
+                           x-bind:disabled="payment !== 'qris'" required>
+                    <p class="text-xs mt-1" style="color:#9ca3af;">Format: JPG, PNG. Maks 2MB. File bisa didownload setelah admin memverifikasi pembayaran.</p>
                 </div>
             </div>
 
             {{-- CTA --}}
             <div class="mt-5">
-                @if(session('error'))
+                @if(session('error') || $errors->any())
                 <div class="mb-3 p-3 rounded-lg text-xs" style="background:#fef2f2; border:1px solid #fecaca; color:#dc2626;">
-                    <i class="fas fa-exclamation-circle mr-1.5"></i>{{ session('error') }}
+                    <i class="fas fa-exclamation-circle mr-1.5"></i>{{ session('error') ?? $errors->first() }}
                 </div>
                 @endif
                 <button type="submit" form="checkout-digital-form" class="btn-bayar-lg">
                     <i class="fas fa-lock" style="font-size:12px; opacity:0.8;"></i>
-                    Bayar Sekarang (Konfirmasi Otomatis)
+                    Bayar Sekarang
                     <i class="fas fa-arrow-right" style="font-size:11px; opacity:0.7;"></i>
                 </button>
             </div>
 
             <div class="flex items-center justify-center gap-4 mt-4">
-                <span class="text-xs" style="color:#6b7280;"><i class="fas fa-shield-alt mr-1"></i>Pembayaran Aman Midtrans</span>
+                <span class="text-xs" style="color:#6b7280;"><i class="fas fa-shield-alt mr-1"></i>Bukti bayar dicek manual oleh admin</span>
                 <span class="text-xs" style="color:#d1d5db;">·</span>
                 <a href="{{ route('keranjang') }}" class="text-xs hover:text-[#1a1a1a] transition-colors" style="color:#6b7280;">
                     <i class="fas fa-arrow-left mr-1" style="font-size:9px;"></i> Kembali
@@ -569,15 +552,16 @@
         <div class="mt-5 p-4 rounded-xl flex gap-3" style="background:#f5f5f5; border:1px solid #e5e7eb;">
             <i class="fas fa-download mt-0.5 shrink-0" style="color:#16a34a; font-size:14px;"></i>
             <div>
-                <p class="text-sm font-semibold text-[#1a1a1a] mb-1">Pengiriman File Otomatis Tanpa Menunggu</p>
+                <p class="text-sm font-semibold text-[#1a1a1a] mb-1">Download Ulang Tanpa Batas</p>
                 <p class="text-xs leading-relaxed" style="color:#6b7280;">
-                    File PDF &amp; CAD akan dikirim ke email kamu dalam hitungan detik setelah pembayaran berhasil. Tersedia download ulang tanpa batas dari halaman akun kamu.
+                    Begitu pembayaran diverifikasi admin, tombol download muncul di Riwayat Pesanan. File bisa diunduh ulang kapan saja.
                 </p>
             </div>
         </div>
 
     </div>
 </div>
+</form>
 
 <script>
     function copyNorekDigital() {

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Pembayaran;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class PembayaranController extends Controller
 {
@@ -48,15 +49,18 @@ class PembayaranController extends Controller
             'status' => 'required|in:berhasil,gagal',
         ]);
 
-        $pembayaran = Pembayaran::with('pesanan')->findOrFail($id);
-        $pembayaran->update(['status' => $request->status]);
+        $pembayaran = Pembayaran::with('pesanan.detailPesanans.produk')->findOrFail($id);
 
-        // Update status pesanan berdasarkan hasil verifikasi
-        if ($request->status === 'berhasil') {
-            $pembayaran->pesanan->update(['status' => 'diproses']);
-        } else {
-            $pembayaran->pesanan->update(['status' => 'dibatalkan']);
-        }
+        DB::transaction(function () use ($pembayaran, $request) {
+            $pembayaran->update(['status' => $request->status]);
+
+            // Update status pesanan berdasarkan hasil verifikasi
+            if ($request->status === 'berhasil') {
+                $pembayaran->pesanan->update(['status' => 'diproses']);
+            } else {
+                $pembayaran->pesanan->batalkan(); // + kembalikan stok fisik
+            }
+        });
 
         $label = $request->status === 'berhasil' ? 'diverifikasi ✓' : 'ditolak ✗';
 

@@ -472,7 +472,7 @@
                         @if($produk->tipe === 'digital')
                             <p class="text-xs mt-1.5 flex items-center gap-1.5" style="color:#6b7280;">
                                 <i class="fas fa-truck-fast" style="font-size:10px; color:#6b7280;"></i>
-                                Tidak ada ongkir · File dikirim via email setelah pembayaran
+                                Tidak ada ongkir · Download dari Riwayat Pesanan setelah pembayaran diverifikasi
                             </p>
                         @else
                             <p class="text-xs mt-1.5 flex items-center gap-1.5" style="color:#6b7280;">
@@ -568,8 +568,7 @@
                             <div>
                                 <p class="text-sm font-semibold text-[#1a1a1a] mb-1">File PDF Digital</p>
                                 <p class="text-xs leading-relaxed" style="color:#6b7280;">
-                                    Langsung didownload setelah pembayaran dikonfirmasi.
-                                    File dikirim ke email kamu secara otomatis.
+                                    Bisa didownload dari Riwayat Pesanan setelah pembayaran dikonfirmasi.
                                 </p>
                             </div>
                         </div>
@@ -834,8 +833,8 @@
                             $langkah = $produk->tipe === 'digital'
                                 ? [
                                     ['fas fa-credit-card',  'Lakukan Pembayaran',       'Pilih metode pembayaran dan selesaikan transaksi.'],
-                                    ['fas fa-envelope',     'Cek Email',                 'File PDF akan dikirim otomatis ke email kamu dalam 5 menit.'],
-                                    ['fas fa-download',     'Download File PDF',          'Buka link download di email, simpan file ke perangkat.'],
+                                    ['fas fa-circle-check', 'Tunggu Verifikasi',         'Admin mengecek bukti pembayaran kamu.'],
+                                    ['fas fa-download',     'Download File PDF',          'Buka Riwayat Pesanan, klik Download, simpan file ke perangkat.'],
                                     ['fas fa-print',        'Print & Potong',            'Cetak di kertas A4 sesuai skala. Gunting mengikuti garis pola.'],
                                     ['fas fa-cut',          'Gunting Kain',              'Tempelkan pola ke kain, tandai dan gunting dengan presisi.'],
                                     ['fas fa-sewing-needle','Jahit & Selesai',           'Ikuti petunjuk jahit yang tersedia di halaman terakhir PDF.'],

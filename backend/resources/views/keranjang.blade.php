@@ -353,18 +353,10 @@
                     <div class="mt-4 flex items-center justify-center gap-2 py-3 rounded-lg"
                          style="background:#f5f5f5; border:1px solid #e5e7eb;">
                         <i class="fas fa-shield-alt" style="color:#333333; font-size:12px;"></i>
-                        <span class="text-xs" style="color:#6b7280;">Pembayaran aman via</span>
-                        <span class="text-xs font-semibold" style="color:#1a1a1a;">Midtrans</span>
+                        <span class="text-xs" style="color:#6b7280;">Bayar via</span>
+                        <span class="text-xs font-semibold" style="color:#1a1a1a;">QRIS, Transfer Bank, atau COD</span>
                     </div>
 
-                    <div class="mt-3 flex items-center justify-center gap-2 flex-wrap">
-                        @foreach(['VISA','MC','BCA','Mandiri','GoPay','OVO'] as $pm)
-                        <span class="px-2 py-1 rounded text-xs font-medium"
-                              style="background:#f5f5f5; border:1px solid #e5e7eb; color:#6b7280; font-size:9px; letter-spacing:0.04em;">
-                            {{ $pm }}
-                        </span>
-                        @endforeach
-                    </div>
                 </div>
             </div>
 

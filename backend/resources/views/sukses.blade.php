@@ -197,7 +197,7 @@
             </h1>
             <p class="text-sm leading-relaxed" style="color:#6b7280; max-width:320px; margin:0 auto;">
                 @if($tipe === 'digital')
-                    File PDF kamu sudah siap. Cek email untuk link download atau unduh langsung dari halaman akun.
+                    Setelah pembayaran diverifikasi admin, file PDF bisa kamu download dari Riwayat Pesanan.
                 @elseif($metode === 'cod')
                     Pesanan COD berhasil dibuat. Siapkan uang pas saat kurir datang mengantarkan pesanan.
                 @elseif($metode === 'transfer')
@@ -263,7 +263,7 @@
                 </div>
                 <div class="order-detail-row">
                     <span style="color:#6b7280;">No. Resi</span>
-                    <span class="text-sm" style="color:#6b7280;">Akan dikirim via WhatsApp & Email</span>
+                    <span class="text-sm" style="color:#6b7280;">Muncul di Riwayat Pesanan setelah dikirim</span>
                 </div>
                 @else
                 <div class="order-detail-row">
@@ -335,9 +335,9 @@
                 <div class="step-next">
                     <div class="step-next-num">1</div>
                     <div>
-                        <p class="text-sm font-semibold text-[#1a1a1a]">Cek email kamu</p>
+                        <p class="text-sm font-semibold text-[#1a1a1a]">Tunggu verifikasi pembayaran</p>
                         <p class="text-xs mt-0.5 leading-relaxed" style="color:#6b7280;">
-                            Link download file PDF dikirim ke <span style="color:#333333;">budi.atelier@garmentpro.com</span> dalam 30 detik.
+                            Admin mengecek bukti pembayaran kamu. Status bisa dipantau di Riwayat Pesanan.
                         </p>
                     </div>
                 </div>
@@ -346,7 +346,7 @@
                     <div>
                         <p class="text-sm font-semibold text-[#1a1a1a]">Download file PDF / CAD</p>
                         <p class="text-xs mt-0.5 leading-relaxed" style="color:#6b7280;">
-                            Bisa diunduh berulang kali dari halaman akun · tidak ada batas download.
+                            Klik Download di Riwayat Pesanan · bisa diunduh berulang kali.
                         </p>
                     </div>
                 </div>
@@ -374,7 +374,7 @@
                     <div>
                         <p class="text-sm font-semibold text-[#1a1a1a]">Nomor resi dikirim ke kamu</p>
                         <p class="text-xs mt-0.5 leading-relaxed" style="color:#6b7280;">
-                            No. resi JNE akan dikirim via WhatsApp &amp; email dalam 1×24 jam setelah packing selesai.
+                            No. resi muncul di Riwayat Pesanan setelah paket dikirim.
                         </p>
                     </div>
                 </div>

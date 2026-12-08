@@ -20,9 +20,9 @@ class KeranjangController extends Controller
             return ($item->produk->harga ?? 0) * $item->jumlah;
         });
 
-        // Ongkir: gratis kalau semua digital, 15.000 kalau ada fisik
+        // Ongkir: gratis kalau semua digital; kalau ada fisik, estimasi pakai JNE (kurir default di checkout)
         $adaFisik = $keranjang->contains(fn($i) => optional($i->produk)->tipe === 'fisik');
-        $ongkir   = ($subtotal > 0 && $adaFisik) ? 15000 : 0;
+        $ongkir   = ($subtotal > 0 && $adaFisik) ? \App\Models\Pesanan::ONGKIR['jne'] : 0;
         $total    = $subtotal + $ongkir;
 
         return view('keranjang', compact('keranjang', 'subtotal', 'ongkir', 'total', 'adaFisik'));

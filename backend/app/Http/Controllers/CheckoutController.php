@@ -27,11 +27,12 @@ class CheckoutController extends Controller
 
         $subtotal = $keranjang->sum(fn($i) => ($i->produk->harga ?? 0) * $i->jumlah);
         $adaFisik = $keranjang->contains(fn($i) => optional($i->produk)->tipe === 'fisik');
-        $ongkir   = $adaFisik ? 15000 : 0;
+        $ongkir   = $adaFisik ? Pesanan::ONGKIR['jne'] : 0; // jne = pilihan default di form
         $total    = $subtotal + $ongkir;
+        $tarif    = Pesanan::ONGKIR;
 
         if ($adaFisik) {
-            return view('checkout-fisik', compact('keranjang', 'subtotal', 'ongkir', 'total', 'adaFisik'));
+            return view('checkout-fisik', compact('keranjang', 'subtotal', 'ongkir', 'total', 'adaFisik', 'tarif'));
         } else {
             return view('checkout-digital', compact('keranjang', 'subtotal', 'ongkir', 'total', 'adaFisik'));
         }
@@ -49,7 +50,8 @@ class CheckoutController extends Controller
             'nama_penerima'     => $adaFisik ? 'required|string|max:100' : 'nullable',
             'no_hp'             => $adaFisik ? 'required|string|max:20' : 'nullable',
             'alamat'            => $adaFisik ? 'required|string' : 'nullable',
-            'kurir'             => $adaFisik ? 'required|string|max:50' : 'nullable',
+            'kurir'             => $adaFisik ? 'required|in:' . implode(',', array_keys(Pesanan::ONGKIR)) : 'nullable',
+            'kode_pos'          => 'nullable|string|max:10',
             'metode_pembayaran' => 'required|in:qris,transfer,cod',
             'bukti'             => in_array($request->metode_pembayaran, ['qris', 'transfer'])
                                    ? 'required|image|mimes:jpeg,png,jpg|max:2048'
@@ -71,7 +73,7 @@ class CheckoutController extends Controller
             }
 
             $subtotal = $keranjang->sum(fn($i) => ($i->produk->harga ?? 0) * $i->jumlah);
-            $ongkir   = $adaFisik ? 15000 : 0;
+            $ongkir   = $adaFisik ? Pesanan::ONGKIR[$request->kurir] : 0;
             $total    = $subtotal + $ongkir;
 
             // Generate no_order unik
@@ -87,7 +89,10 @@ class CheckoutController extends Controller
                 'total'         => $total,
                 'status'        => 'pending',
                 'tipe_pesanan'  => $request->tipe_pesanan,
+                'nama_penerima' => $request->nama_penerima,
+                'no_hp'         => $request->no_hp,
                 'alamat'        => $request->alamat,
+                'kode_pos'      => $request->kode_pos,
                 'kurir'         => $request->kurir,
                 'ongkir'        => $ongkir,
             ]);
