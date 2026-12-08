@@ -44,6 +44,7 @@ Route::get('/sukses', function () {
 
 Route::get('/riwayat', [\App\Http\Controllers\RiwayatController::class, 'index'])->name('riwayat')->middleware('auth');
 Route::get('/riwayat/{id}', [\App\Http\Controllers\RiwayatController::class, 'show'])->name('riwayat.detail')->middleware('auth');
+Route::get('/riwayat/{id}/invoice', [\App\Http\Controllers\RiwayatController::class, 'invoice'])->name('riwayat.invoice')->middleware('auth');
 
 Route::get('/kontak', function () {
     return view('kontak');

@@ -9,6 +9,13 @@ class RiwayatController extends Controller
 {
     private const KURIR  = ['jne' => 'JNE', 'sicepat' => 'SiCepat', 'jt' => 'J&T Express', 'pos' => 'POS Indonesia'];
     private const METODE = ['qris' => 'QRIS', 'transfer' => 'Transfer Bank', 'cod' => 'COD'];
+    // Halaman cek resi resmi tiap kurir (belum ada yang nerima resi lewat URL, jadi resi disalin dulu di view)
+    private const LACAK  = [
+        'jne'     => 'https://www.jne.co.id/tracking-package',
+        'sicepat' => 'https://www.sicepat.com/checkAwb',
+        'jt'      => 'https://jet.co.id/track',
+        'pos'     => 'https://www.posindonesia.co.id/id/tracking',
+    ];
 
     public function index()
     {
@@ -24,22 +31,40 @@ class RiwayatController extends Controller
 
     public function show($id)
     {
-        // Scope ke user login: pesanan orang lain → 404
-        $p = Pesanan::with(['detailPesanans.produk', 'pembayaran'])
+        $p        = $this->milikUser($id);
+        $pesanan  = $this->detail($p);
+        $timeline = $this->timeline($p, $pesanan);
+
+        return view('riwayat-detail', compact('pesanan', 'timeline'));
+    }
+
+    public function invoice($id)
+    {
+        $pesanan = $this->detail($this->milikUser($id));
+
+        return view('invoice', compact('pesanan'));
+    }
+
+    /** Scope ke user login: pesanan orang lain → 404. */
+    private function milikUser($id): Pesanan
+    {
+        return Pesanan::with(['detailPesanans.produk', 'pembayaran', 'user'])
             ->where('user_id', Auth::id())
             ->findOrFail($id);
+    }
 
-        $pesanan = $this->format($p) + [
-            'alamat' => [
+    private function detail(Pesanan $p): array
+    {
+        return $this->format($p) + [
+            'pembeli' => $p->user?->name,
+            'email'   => $p->user?->email,
+            'alamat'  => [
                 'nama'    => $p->nama_penerima,
                 'hp'      => $p->no_hp,
                 'detail'  => $p->alamat,
                 'kodepos' => $p->kode_pos,
             ],
         ];
-        $timeline = $this->timeline($p, $pesanan);
-
-        return view('riwayat-detail', compact('pesanan', 'timeline'));
     }
 
     /** Ubah model Pesanan ke array yang dipakai view riwayat & riwayat-detail. */
@@ -55,6 +80,7 @@ class RiwayatController extends Controller
             'tipe'          => $p->tipe_pesanan,
             'kurir'         => self::KURIR[$p->kurir] ?? $p->kurir,
             'no_resi'       => $p->no_resi,
+            'lacak_url'     => $p->no_resi ? (self::LACAK[$p->kurir] ?? null) : null,
             'metode'        => self::METODE[$bayar?->metode] ?? '-',
             'status_bayar'  => $bayar?->status,
             'bisa_download' => $bayar?->status === 'berhasil' && $p->status !== 'dibatalkan',

@@ -90,4 +90,27 @@ class RiwayatTest extends TestCase
             ->assertSee('Jl. Melati 5')
             ->assertSee('JNE');
     }
+
+    public function test_invoice_hanya_untuk_pemilik(): void
+    {
+        $user = User::factory()->create();
+        $p = $this->pesanan($user, 'berhasil');
+
+        $this->actingAs($user)->get('/riwayat/' . $p->id . '/invoice')->assertOk()
+            ->assertSee($p->no_order)
+            ->assertSee('LUNAS');
+
+        $this->actingAs(User::factory()->create())->get('/riwayat/' . $p->id . '/invoice')->assertNotFound();
+    }
+
+    public function test_tombol_lacak_muncul_setelah_ada_resi(): void
+    {
+        $user = User::factory()->create();
+        $attr = ['tipe_pesanan' => 'fisik', 'status' => 'dikirim', 'kurir' => 'jne', 'alamat' => 'Jl. Melati 5'];
+        $belum = $this->pesanan($user, 'berhasil', $attr);
+        $sudah = $this->pesanan($user, 'berhasil', $attr + ['no_resi' => 'JNE123']);
+
+        $this->actingAs($user)->get('/riwayat/' . $belum->id)->assertDontSee('jne.co.id/tracking');
+        $this->actingAs($user)->get('/riwayat/' . $sudah->id)->assertSee('jne.co.id/tracking')->assertSee('JNE123');
+    }
 }

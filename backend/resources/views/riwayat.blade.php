@@ -307,7 +307,7 @@ $isEmpty = $counts['semua'] === 0;
 @endphp
 
 <div class="min-h-screen" style="background:#faf8f5;"
-     x-data="{ activeTab: 'semua' }">
+     x-data="{ activeTab: 'semua', q: '' }">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
 
         {{-- ── Breadcrumb ── --}}
@@ -328,7 +328,7 @@ $isEmpty = $counts['semua'] === 0;
             </div>
             <div class="relative shrink-0">
                 <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2" style="color:#6b7280; font-size:11px;"></i>
-                <input type="text" placeholder="Cari no. order / produk..." class="search-order">
+                <input type="search" x-model="q" placeholder="Cari no. order / produk..." class="search-order" aria-label="Cari pesanan">
             </div>
         </div>
 
@@ -420,7 +420,8 @@ $isEmpty = $counts['semua'] === 0;
                 @else
 
                 @foreach($pesanan as $p)
-                <div x-show="activeTab === 'semua' || activeTab === '{{ $p['status'] }}'"
+                <div x-show="(activeTab === 'semua' || activeTab === '{{ $p['status'] }}') && $el.dataset.cari.includes(q.trim().toLowerCase())"
+                     data-cari="{{ Str::lower($p['no_order'] . ' ' . collect($p['items'])->pluck('nama')->join(' ')) }}"
                      x-transition:enter="transition ease-out duration-150"
                      x-transition:enter-start="opacity-0 translate-y-1"
                      x-transition:enter-end="opacity-100 translate-y-0"
@@ -553,7 +554,7 @@ $isEmpty = $counts['semua'] === 0;
                         </div>
                         <div class="flex items-center gap-2 flex-wrap justify-end">
                             @if($p['status'] === 'dikirim')
-                            <a href="#" class="btn-sm-blue">
+                            <a href="{{ route('riwayat.detail', $p['id']) }}" class="btn-sm-blue">
                                 <i class="fas fa-map-marker-alt" style="font-size:10px;"></i> Lacak Pesanan
                             </a>
                             @endif
@@ -625,11 +626,11 @@ $isEmpty = $counts['semua'] === 0;
                             Tim support kami siap membantu kamu setiap hari Senin–Sabtu, pukul 08.00–20.00 WIB.
                         </p>
                         <div class="flex flex-col gap-2">
-                            <a href="#" class="btn-sm-outline w-full justify-center gap-2" style="border-color:rgba(34,197,94,0.3); color:#16a34a; background:#f0fdf4;">
+                            <a href="https://wa.me/6288296783577" target="_blank" rel="noopener noreferrer" class="btn-sm-outline w-full justify-center gap-2" style="border-color:rgba(34,197,94,0.3); color:#16a34a; background:#f0fdf4;">
                                 <i class="fab fa-whatsapp" style="color:#22c55e; font-size:13px;"></i>
                                 Chat via WhatsApp
                             </a>
-                            <a href="#" class="btn-sm-outline w-full justify-center gap-2">
+                            <a href="mailto:hello@patternshop.id" class="btn-sm-outline w-full justify-center gap-2">
                                 <i class="fas fa-envelope" style="font-size:11px;"></i>
                                 Email Support
                             </a>

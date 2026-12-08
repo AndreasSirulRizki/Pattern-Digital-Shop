@@ -421,9 +421,9 @@
                             <span class="text-sm" style="color:#333333;">Hard Tube Silinder · Tahan Air</span>
                         </div>
 
-                        @if($pesanan['no_resi'])
+                        @if($pesanan['lacak_url'])
                         <div class="mt-4">
-                            <a href="#" class="btn-primary-sm gap-2" style="width:fit-content;">
+                            <a href="{{ $pesanan['lacak_url'] }}" target="_blank" rel="noopener noreferrer" x-data @click="navigator.clipboard?.writeText('{{ $pesanan['no_resi'] }}')" title="No. resi disalin otomatis, tinggal tempel di halaman kurir" class="btn-primary-sm gap-2" style="width:fit-content;">
                                 <i class="fas fa-map-marker-alt" style="font-size:11px;"></i>
                                 Lacak Paket di {{ $pesanan['kurir'] }}
                                 <i class="fas fa-external-link-alt" style="font-size:10px; opacity:0.7;"></i>
@@ -492,13 +492,9 @@
                             </div>
 
                             <div class="mt-5 flex gap-2">
-                                <a href="#" class="btn-outline-sm flex-1 justify-center">
+                                <a href="{{ route('riwayat.invoice', $pesanan['id']) }}" target="_blank" class="btn-outline-sm flex-1 justify-center">
                                     <i class="fas fa-file-invoice" style="font-size:11px;"></i>
-                                    Download Invoice
-                                </a>
-                                <a href="#" class="btn-outline-sm flex-1 justify-center">
-                                    <i class="fas fa-share-alt" style="font-size:11px;"></i>
-                                    Bagikan
+                                    Lihat / Cetak Invoice
                                 </a>
                             </div>
                         </div>
@@ -547,8 +543,8 @@
 
                     {{-- ─ Aksi ─ --}}
                     <div class="flex flex-col gap-2">
-                        @if($pesanan['status'] === 'dikirim')
-                        <a href="#" class="btn-primary-sm w-full justify-center" style="padding:11px 24px;">
+                        @if($pesanan['status'] === 'dikirim' && $pesanan['lacak_url'])
+                        <a href="{{ $pesanan['lacak_url'] }}" target="_blank" rel="noopener noreferrer" x-data @click="navigator.clipboard?.writeText('{{ $pesanan['no_resi'] }}')" title="No. resi disalin otomatis, tinggal tempel di halaman kurir" class="btn-primary-sm w-full justify-center" style="padding:11px 24px;">
                             <i class="fas fa-map-marker-alt" style="font-size:11px;"></i>
                             Lacak Pesanan
                         </a>
