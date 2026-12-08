@@ -24,3 +24,8 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* iOS Safari auto-zoom kalau font input < 16px. !important karena tiap halaman set font-size input lewat class */
+@media (max-width: 640px) {
+    input:not([type=checkbox]):not([type=radio]):not([type=file]), select, textarea { font-size: 16px !important; }
+}
