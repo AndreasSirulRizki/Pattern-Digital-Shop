@@ -19,14 +19,7 @@ class LaporanController extends Controller
 
     public function index(Request $request)
     {
-        $request->validate([
-            'periode' => 'nullable|in:' . implode(',', array_keys(self::PERIODE)),
-            'dari'    => 'required_if:periode,custom|nullable|date',
-            'sampai'  => 'required_if:periode,custom|nullable|date|after_or_equal:dari',
-        ]);
-
-        $periode = $request->input('periode', '30');
-        [$mulai, $akhir] = $this->rentang($periode, $request->dari, $request->sampai);
+        [$periode, $mulai, $akhir] = $this->filter($request);
 
         // Periode pembanding: panjang sama, tepat sebelum periode ini
         $hari       = (int) $mulai->diffInDays($akhir) + 1; // Carbon 3 mengembalikan float
@@ -116,6 +109,59 @@ class LaporanController extends Controller
             'bulanan'        => array_values($bulanan),
             'pesananTerbaru' => $pesananTerbaru,
         ]);
+    }
+
+    /** CSV satu baris per pesanan terjual, filter periode sama dengan halaman laporan. Jumlah kolom Total = Pendapatan. */
+    public function export(Request $request)
+    {
+        [, $mulai, $akhir] = $this->filter($request);
+        $pesanan = $this->terjual($mulai, $akhir)->load(['user:id,name', 'pembayaran'])->sortBy('tgl_order');
+        $nama    = 'laporan-penjualan_' . $mulai->format('Y-m-d') . '_' . $akhir->format('Y-m-d') . '.csv';
+
+        return response()->streamDownload(function () use ($pesanan) {
+            $out = fopen('php://output', 'w');
+            fwrite($out, "\xEF\xBB\xBF"); // BOM: biar Excel baca UTF-8
+            // Pemisah ';' karena Excel dengan format regional Indonesia memakai ';' sebagai pemisah daftar
+            fputcsv($out, ['Tanggal (WIB)', 'No. Order', 'Customer', 'Status', 'Tipe', 'Metode Bayar', 'Kurir',
+                'Produk', 'Jumlah Item', 'Subtotal', 'Ongkir', 'Total'], ';');
+            foreach ($pesanan as $p) {
+                fputcsv($out, array_map([$this, 'selAman'], [
+                    $p->tgl_order->timezone(self::TZ)->format('Y-m-d H:i'),
+                    $p->no_order,
+                    $p->user?->name ?? '',
+                    $p->status,
+                    $p->tipe_pesanan,
+                    $p->pembayaran?->metode ?? '',
+                    $p->kurir ?? '',
+                    $p->detailPesanans->map(fn ($d) => ($d->produk?->nama_produk ?? 'Produk dihapus') . ' x' . $d->jumlah)->join('; '),
+                    (int) $p->detailPesanans->sum('jumlah'),
+                    (int) ($p->total - $p->ongkir),
+                    (int) $p->ongkir,
+                    (int) $p->total,
+                ]), ';');
+            }
+            fclose($out);
+        }, $nama, ['Content-Type' => 'text/csv; charset=UTF-8']);
+    }
+
+    /** Cegah CSV/formula injection: sel teks yang diawali = + - @ dibuka Excel sebagai rumus. */
+    private function selAman($v)
+    {
+        return is_string($v) && $v !== '' && str_contains("=+-@\t\r", $v[0]) ? "'" . $v : $v;
+    }
+
+    /** @return array{0: string, 1: Carbon, 2: Carbon} periode + awal & akhir dalam WIB */
+    private function filter(Request $request): array
+    {
+        $request->validate([
+            'periode' => 'nullable|in:' . implode(',', array_keys(self::PERIODE)),
+            'dari'    => 'required_if:periode,custom|nullable|date',
+            'sampai'  => 'required_if:periode,custom|nullable|date|after_or_equal:dari',
+        ]);
+
+        $periode = $request->input('periode', '30');
+
+        return [$periode, ...$this->rentang($periode, $request->dari, $request->sampai)];
     }
 
     /** @return array{0: Carbon, 1: Carbon} awal & akhir periode dalam WIB */

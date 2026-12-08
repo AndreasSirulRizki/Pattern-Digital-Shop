@@ -85,4 +85,30 @@ class AdminLaporanTest extends TestCase
         $this->actingAs($this->admin)->get('/admin/laporan')->assertOk()
             ->assertSee('Belum ada penjualan di periode ini.');
     }
+
+    public function test_export_csv_sesuai_filter_dan_aman_dari_formula(): void
+    {
+        $this->admin->update(['name' => '=HYPERLINK("http://jahat")']);
+        $this->pesanan('selesai', now()->subDays(2), $this->fisik, 3);   // 150.000, masuk
+        $this->pesanan('pending', now(), $this->fisik, 5);               // bukan penjualan
+        $this->pesanan('selesai', now()->subDays(40), $this->fisik, 2);  // di luar 30 hari
+
+        $res = $this->actingAs($this->admin)->get('/admin/laporan/export?periode=30')->assertOk();
+        $this->assertStringContainsString('text/csv', $res->headers->get('Content-Type'));
+        $this->assertStringContainsString('attachment', $res->headers->get('Content-Disposition'));
+
+        $csv = $res->streamedContent();
+        $this->assertStringStartsWith("\xEF\xBB\xBF", $csv);
+        $baris = array_map(fn ($l) => str_getcsv($l, ';'), array_filter(explode("\n", substr($csv, 3))));
+        $this->assertCount(2, $baris); // header + 1 pesanan
+        $this->assertSame('Total', end($baris[0]));
+        $this->assertSame('150000', end($baris[1]));
+        $this->assertSame('Pola Kemeja x3', $baris[1][7]);
+        $this->assertSame("'=HYPERLINK(\"http://jahat\")", $baris[1][2]);
+    }
+
+    public function test_export_csv_hanya_admin(): void
+    {
+        $this->actingAs(User::factory()->create())->get('/admin/laporan/export')->assertStatus(403);
+    }
 }

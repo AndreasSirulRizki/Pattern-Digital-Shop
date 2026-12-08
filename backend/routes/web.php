@@ -112,6 +112,7 @@ Route::middleware(['auth', 'role:admin'])
 
         // Laporan & Analitik
         Route::get('/laporan', [\App\Http\Controllers\Admin\LaporanController::class, 'index'])->name('laporan');
+        Route::get('/laporan/export', [\App\Http\Controllers\Admin\LaporanController::class, 'export'])->name('laporan.export');
 
         // Verifikasi Pembayaran
         Route::get('/pembayaran', [\App\Http\Controllers\Admin\PembayaranController::class, 'index'])->name('pembayaran');

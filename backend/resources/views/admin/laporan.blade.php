@@ -213,10 +213,10 @@
             <i class="fas fa-file-pdf" style="font-size:10px;"></i>
             Export PDF
         </button>
-        <button class="btn-admin-outline" onclick="alert('Fitur export CSV akan segera tersedia.')">
+        <a href="{{ route('admin.laporan.export', request()->query()) }}" class="btn-admin-outline">
             <i class="fas fa-file-csv" style="font-size:10px;"></i>
             Export CSV
-        </button>
+        </a>
     </div>
 </div>
 
