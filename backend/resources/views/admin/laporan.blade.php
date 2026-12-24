@@ -171,6 +171,18 @@
     .donut-legend-dot {
         width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0;
     }
+
+    /* Export PDF = cetak halaman (Simpan sebagai PDF di dialog print browser) */
+    .print-only { display: none; }
+    @media print {
+        @page { size: A4; margin: 12mm; }
+        .sidebar, .sidebar-overlay, .admin-topbar, .no-print { display: none !important; }
+        .admin-main { margin-left: 0 !important; }
+        .admin-content { padding: 0 !important; }
+        .print-only { display: block; }
+        body { -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #fff !important; }
+        canvas { max-width: 100% !important; }
+    }
 </style>
 @endsection
 
@@ -207,9 +219,12 @@
             <i class="fas fa-chart-line mr-1"></i>
             Penjualan dihitung dari pesanan terverifikasi &amp; COD (status diproses, dikirim, selesai)
         </p>
+        <p class="print-only text-xs mt-1" style="color:#1a1a1a;">
+            Periode: <strong>{{ $labelPeriode }}</strong> · dicetak {{ now('Asia/Jakarta')->locale('id')->translatedFormat('d M Y H:i') }} WIB
+        </p>
     </div>
-    <div class="flex items-center gap-2">
-        <button class="btn-admin-primary" onclick="alert('Fitur export PDF akan segera tersedia.')">
+    <div class="flex items-center gap-2 no-print">
+        <button type="button" class="btn-admin-primary" onclick="window.print()">
             <i class="fas fa-file-pdf" style="font-size:10px;"></i>
             Export PDF
         </button>
@@ -223,7 +238,7 @@
 {{-- ════════════════════════════════════════ --}}
 {{-- FILTER PERIODE                           --}}
 {{-- ════════════════════════════════════════ --}}
-<form method="GET" action="{{ route('admin.laporan') }}"
+<form method="GET" action="{{ route('admin.laporan') }}" class="no-print"
       x-data="{ showCustom: {{ $periode === 'custom' ? 'true' : 'false' }} }"
       style="background:#f5f5f5;border:1px solid #e5e7eb;border-radius:12px;padding:14px 18px;margin-bottom:20px;">
     <div class="flex flex-wrap gap-3 items-end">
