@@ -214,14 +214,14 @@
 <div class="flex items-center justify-between mb-6 flex-wrap gap-3">
     <div>
         <div class="flex items-center gap-2 mb-1">
-            <div style="width:6px; height:6px; border-radius:50%; background:#16a34a;"></div>
-            <span class="text-xs" style="color:#16a34a; font-weight:600; letter-spacing:0.06em;">ONLINE · ATELIER PARTNER</span>
+            <div style="width:6px; height:6px; border-radius:50%; background:var(--color-success);"></div>
+            <span class="text-xs" style="color:var(--color-success); font-weight:600; letter-spacing:0.06em;">ONLINE · ATELIER PARTNER</span>
         </div>
-        <p class="text-sm" style="color:#6b7280;">
-            Selamat datang, <strong style="color:#1a1a1a;">{{ Auth::user()->name ?? 'Admin' }}</strong>.
-            Hari ini ada <span style="color:#1a1a1a; font-weight:600;">{{ $hari['pesanan'] }}</span> pesanan masuk
+        <p class="text-sm" style="color:var(--color-muted);">
+            Selamat datang, <strong style="color:var(--color-ink);">{{ Auth::user()->name ?? 'Admin' }}</strong>.
+            Hari ini ada <span style="color:var(--color-ink); font-weight:600;">{{ $hari['pesanan'] }}</span> pesanan masuk
             @if($menungguVerif > 0)
-                · <a href="{{ route('admin.pembayaran', ['status' => 'pending']) }}" style="color:#d97706; font-weight:600;">{{ $menungguVerif }} pembayaran menunggu verifikasi</a>
+                · <a href="{{ route('admin.pembayaran', ['status' => 'pending']) }}" style="color:var(--color-warning); font-weight:600;">{{ $menungguVerif }} pembayaran menunggu verifikasi</a>
             @endif.
         </p>
     </div>
@@ -245,13 +245,13 @@
             <div class="stat-icon" style="background:{{ $s['bg'] }}; border:1px solid {{ $s['border'] }};">
                 <i class="fas {{ $s['icon'] }}" style="color:{{ $s['color'] }};"></i>
             </div>
-            <span class="text-xs" style="color:#9ca3af; letter-spacing:0.05em; text-transform:uppercase;">
+            <span class="text-xs" style="color:var(--color-subtle); letter-spacing:0.05em; text-transform:uppercase;">
                 {{ now()->format('d/m') }}
             </span>
         </div>
 
         <div class="stat-value">{{ $s['value'] }}
-            @if($s['sub'])<span class="text-sm font-normal" style="color:#6b7280; margin-left:4px;">{{ $s['sub'] }}</span>@endif
+            @if($s['sub'])<span class="text-sm font-normal" style="color:var(--color-muted); margin-left:4px;">{{ $s['sub'] }}</span>@endif
         </div>
         <div class="stat-label">{{ $s['title'] }}</div>
 
@@ -261,7 +261,7 @@
                 {{ $s['trend'] }}
             </span>
         </div>
-        <div class="text-xs mt-1.5 leading-relaxed" style="color:#6b7280;">{{ $s['desc'] }}</div>
+        <div class="text-xs mt-1.5 leading-relaxed" style="color:var(--color-muted);">{{ $s['desc'] }}</div>
     </div>
     @endforeach
 </div>
@@ -273,8 +273,8 @@
     <div class="chart-card" style="flex:1; min-width:0;">
         <div class="chart-card-header">
             <div>
-                <h2 class="font-montserrat font-bold text-[#1a1a1a] text-base">Tren Penjualan 7 Hari Terakhir</h2>
-                <p class="text-xs mt-0.5" style="color:#6b7280;">
+                <h2 class="font-montserrat font-bold text-ink text-base">Tren Penjualan 7 Hari Terakhir</h2>
+                <p class="text-xs mt-0.5" style="color:var(--color-muted);">
                     Pesanan terverifikasi &amp; COD, per hari (WIB)
                 </p>
             </div>
@@ -296,42 +296,42 @@
     <div style="width:280px; flex-shrink:0;">
         <div class="chart-card" style="margin-bottom:10px;">
             <div style="padding:16px;">
-                <div class="text-xs font-semibold uppercase tracking-widest mb-3" style="color:#6b7280;">Ringkasan Hari Ini</div>
-                <div class="font-montserrat font-bold" style="font-size:1.6rem; color:#1a1a1a;">Rp {{ number_format($hari['pendapatan'], 0, ',', '.') }}</div>
+                <div class="text-xs font-semibold uppercase tracking-widest mb-3" style="color:var(--color-muted);">Ringkasan Hari Ini</div>
+                <div class="font-montserrat font-bold" style="font-size:1.6rem; color:var(--color-ink);">Rp {{ number_format($hari['pendapatan'], 0, ',', '.') }}</div>
                 <div class="metric-row mt-4">
-                    <span style="color:#6b7280;">Pesanan Masuk</span>
-                    <span class="font-semibold" style="color:#1a1a1a;">{{ $hari['pesanan'] }}</span>
+                    <span style="color:var(--color-muted);">Pesanan Masuk</span>
+                    <span class="font-semibold" style="color:var(--color-ink);">{{ $hari['pesanan'] }}</span>
                 </div>
                 <div class="metric-row">
-                    <span style="color:#6b7280;">Digital Terjual</span>
-                    <span style="color:#333333; font-weight:600;">{{ $hari['digital'] }} File</span>
+                    <span style="color:var(--color-muted);">Digital Terjual</span>
+                    <span style="color:var(--color-ink-soft); font-weight:600;">{{ $hari['digital'] }} File</span>
                 </div>
                 <div class="metric-row">
-                    <span style="color:#6b7280;">Fisik Terjual</span>
+                    <span style="color:var(--color-muted);">Fisik Terjual</span>
                     <span style="color:#7c3aed; font-weight:600;">{{ $hari['fisik'] }} Pola</span>
                 </div>
                 <div class="metric-row">
-                    <span style="color:#6b7280;">Rata-rata Order</span>
-                    <span style="color:#6b7280; font-weight:600;">Rp {{ number_format($hari['rata2'], 0, ',', '.') }}</span>
+                    <span style="color:var(--color-muted);">Rata-rata Order</span>
+                    <span style="color:var(--color-muted); font-weight:600;">Rp {{ number_format($hari['rata2'], 0, ',', '.') }}</span>
                 </div>
             </div>
         </div>
 
         <div class="chart-card">
             <div style="padding:16px;">
-                <div class="text-xs font-semibold uppercase tracking-widest mb-3" style="color:#6b7280;">Pola Terlaris</div>
+                <div class="text-xs font-semibold uppercase tracking-widest mb-3" style="color:var(--color-muted);">Pola Terlaris</div>
                 @forelse($terlaris as $t)
                 <div class="flex items-start gap-3 mb-3 last:mb-0">
-                    <div style="width:36px; height:36px; border-radius:8px; background:#f5f5f5; border:1px solid #e5e7eb; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
-                        <i class="fas {{ $t->produk?->tipe === 'digital' ? 'fa-file-pdf' : 'fa-box' }}" style="color:#333333; font-size:14px;"></i>
+                    <div style="width:36px; height:36px; border-radius:8px; background:var(--color-surface-muted); border:1px solid var(--color-line); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                        <i class="fas {{ $t->produk?->tipe === 'digital' ? 'fa-file-pdf' : 'fa-box' }}" style="color:var(--color-ink-soft); font-size:14px;"></i>
                     </div>
                     <div>
-                        <div class="text-sm font-semibold text-[#1a1a1a] leading-snug">{{ $t->produk?->nama_produk ?? 'Produk dihapus' }}</div>
-                        <div class="text-xs mt-0.5" style="color:#6b7280;">{{ $t->terjual }} terjual</div>
+                        <div class="text-sm font-semibold text-ink leading-snug">{{ $t->produk?->nama_produk ?? 'Produk dihapus' }}</div>
+                        <div class="text-xs mt-0.5" style="color:var(--color-muted);">{{ $t->terjual }} terjual</div>
                     </div>
                 </div>
                 @empty
-                <p class="text-xs" style="color:#6b7280;">Belum ada penjualan.</p>
+                <p class="text-xs" style="color:var(--color-muted);">Belum ada penjualan.</p>
                 @endforelse
             </div>
         </div>
@@ -341,9 +341,9 @@
 
 {{-- ── Tabel Pesanan Terbaru ── --}}
 <div class="chart-card">
-    <div style="padding:16px 20px; border-bottom:1px solid #e5e7eb; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; background:#faf8f5;">
+    <div style="padding:16px 20px; border-bottom:1px solid var(--color-line); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; background:var(--color-canvas);">
         <div class="flex items-center gap-4 flex-wrap">
-            <h2 class="font-montserrat font-bold text-[#1a1a1a] text-sm">Pesanan Terbaru</h2>
+            <h2 class="font-montserrat font-bold text-ink text-sm">Pesanan Terbaru</h2>
         </div>
         <div class="flex items-center gap-2">
             <a href="{{ route('admin.pesanan') }}" class="btn-admin-primary gap-1.5" style="font-size:11px; padding:6px 12px;">
@@ -372,12 +372,12 @@
                 @forelse($pesananTerbaru as $p)
                 <tr>
                     <td>
-                        <div class="font-montserrat font-bold text-[#1a1a1a]" style="font-size:11px; letter-spacing:0.04em;">{{ $p->no_order }}</div>
-                        <div class="text-xs mt-0.5" style="color:#6b7280;">{{ $p->tgl_order->timezone('Asia/Jakarta')->format('d/m H:i') }}</div>
+                        <div class="font-montserrat font-bold text-ink" style="font-size:11px; letter-spacing:0.04em;">{{ $p->no_order }}</div>
+                        <div class="text-xs mt-0.5" style="color:var(--color-muted);">{{ $p->tgl_order->timezone('Asia/Jakarta')->format('d/m H:i') }}</div>
                     </td>
                     <td>
-                        <div class="font-semibold text-[#1a1a1a] text-xs">{{ $p->user?->name ?? '-' }}</div>
-                        <div class="text-xs mt-0.5" style="color:#6b7280;">{{ $p->user?->email }}</div>
+                        <div class="font-semibold text-ink text-xs">{{ $p->user?->name ?? '-' }}</div>
+                        <div class="text-xs mt-0.5" style="color:var(--color-muted);">{{ $p->user?->email }}</div>
                     </td>
                     <td>
                         <span class="badge {{ $p->tipe_pesanan === 'digital' ? 'badge-digital' : 'badge-fisik' }}">
@@ -386,8 +386,8 @@
                         </span>
                     </td>
                     <td>
-                        <div class="font-montserrat font-bold" style="color:#1a1a1a; font-size:13px;">Rp {{ number_format($p->total, 0, ',', '.') }}</div>
-                        <div class="text-xs mt-0.5" style="color:#6b7280;">
+                        <div class="font-montserrat font-bold" style="color:var(--color-ink); font-size:13px;">Rp {{ number_format($p->total, 0, ',', '.') }}</div>
+                        <div class="text-xs mt-0.5" style="color:var(--color-muted);">
                             @if($p->pembayaran)
                                 {{ strtoupper($p->pembayaran->metode) }} · {{ $p->pembayaran->metode === 'cod' ? 'Bayar di Tempat' : ($bayarLabel[$p->pembayaran->status] ?? $p->pembayaran->status) }}
                             @else
@@ -412,7 +412,7 @@
                     </td>
                 </tr>
                 @empty
-                <tr><td colspan="6" class="text-xs text-center" style="color:#6b7280; padding:24px;">Belum ada pesanan.</td></tr>
+                <tr><td colspan="6" class="text-xs text-center" style="color:var(--color-muted); padding:24px;">Belum ada pesanan.</td></tr>
                 @endforelse
             </tbody>
         </table>

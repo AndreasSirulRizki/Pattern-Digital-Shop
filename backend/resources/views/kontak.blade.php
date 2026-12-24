@@ -211,7 +211,7 @@
 @endsection
 
 @section('content')
-<div style="background:#faf8f5;">
+<div style="background:var(--color-canvas);">
 
     {{-- ══════════════════════════════════════ --}}
     {{-- HERO                                   --}}
@@ -220,10 +220,10 @@
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
             {{-- Breadcrumb --}}
-            <div class="flex items-center justify-center gap-2 text-xs mb-8" style="color:#6b7280;">
-                <a href="{{ route('home') }}" class="hover:text-[#1a1a1a] transition-colors">Beranda</a>
+            <div class="flex items-center justify-center gap-2 text-xs mb-8" style="color:var(--color-muted);">
+                <a href="{{ route('home') }}" class="hover:text-ink transition-colors">Beranda</a>
                 <i class="fas fa-chevron-right" style="font-size:8px;"></i>
-                <span style="color:#1a1a1a;">Tentang Kami</span>
+                <span style="color:var(--color-ink);">Tentang Kami</span>
             </div>
 
             <div class="hero-label">
@@ -231,12 +231,12 @@
                 Pattern Digital Shop — Since 2020
             </div>
 
-            <h1 class="font-montserrat font-bold text-[#1a1a1a] mb-4"
+            <h1 class="font-montserrat font-bold text-ink mb-4"
                 style="font-size:clamp(2rem,5vw,3rem); line-height:1.15; letter-spacing:-0.02em;">
                 Tentang Pattern<br>
-                <span style="color:#333333;">Digital Shop</span>
+                <span style="color:var(--color-ink-soft);">Digital Shop</span>
             </h1>
-            <p class="text-sm leading-relaxed mx-auto mb-10" style="color:#6b7280; max-width:520px;">
+            <p class="text-sm leading-relaxed mx-auto mb-10" style="color:var(--color-muted); max-width:520px;">
                 Partner terpercaya untuk kebutuhan pola jahit Anda — dari pola fisik premium hingga file CAD digital resolusi tinggi.
             </p>
 
@@ -249,8 +249,8 @@
                 ] as $s)
                 <div class="stat-hero-card">
                     <div class="stat-num">{{ $s['num'] }}</div>
-                    <div class="text-sm font-semibold text-[#1a1a1a] mt-2">{{ $s['label'] }}</div>
-                    <div class="text-xs mt-1" style="color:#6b7280;">{{ $s['sub'] }}</div>
+                    <div class="text-sm font-semibold text-ink mt-2">{{ $s['label'] }}</div>
+                    <div class="text-xs mt-1" style="color:var(--color-muted);">{{ $s['sub'] }}</div>
                 </div>
                 @endforeach
             </div>
@@ -268,14 +268,14 @@
                 {{-- KIRI: Teks --}}
                 <div class="w-full lg:w-[55%]">
                     <div class="section-label">
-                        <i class="fas fa-star" style="font-size:9px; color:#333333;"></i>
+                        <i class="fas fa-star" style="font-size:9px; color:var(--color-ink-soft);"></i>
                         Cerita Kami
                     </div>
-                    <h2 class="font-montserrat font-bold text-[#1a1a1a] text-3xl leading-tight mb-6">
+                    <h2 class="font-montserrat font-bold text-ink text-3xl leading-tight mb-6">
                         Menjembatani Visi Desainer Busana dengan Ketepatan Produksi Garmen Massal
                     </h2>
 
-                    <div class="space-y-4 text-sm leading-relaxed" style="color:#6b7280;">
+                    <div class="space-y-4 text-sm leading-relaxed" style="color:var(--color-muted);">
                         <p>
                             Pattern Digital Shop lahir dari kegelisahan seorang pattern maker profesional yang melihat kesenjangan antara desain busana yang indah dengan implementasi produksi yang presisi. Sejak 2020, kami telah menjadi jembatan antara kreativitas desainer dan realita produksi garmen skala massal.
                         </p>
@@ -283,7 +283,7 @@
                             Kami menyediakan pola jahit berkualitas tinggi — baik dalam format fisik yang dicetak pada kertas kraft premium maupun file digital CAD yang siap digunakan langsung di mesin plotter. Setiap pola dikerjakan oleh tim pattern maker berpengalaman dengan standar industri garmen internasional.
                         </p>
                         <p>
-                            Visi kami sederhana: <strong style="color:#1a1a1a;">membuat pola berkualitas profesional dapat diakses oleh siapapun</strong> — mulai dari penjahit rumahan, studio fashion, hingga pabrik garmen skala besar.
+                            Visi kami sederhana: <strong style="color:var(--color-ink);">membuat pola berkualitas profesional dapat diakses oleh siapapun</strong> — mulai dari penjahit rumahan, studio fashion, hingga pabrik garmen skala besar.
                         </p>
                         <p>
                             Bergabunglah dengan lebih dari 3.500 customer aktif yang telah mempercayakan kebutuhan pola mereka kepada kami. Kualitas premium, harga terjangkau, dan layanan yang responsif adalah komitmen kami setiap hari.
@@ -291,19 +291,19 @@
                     </div>
 
                     <div class="founder-quote">
-                        <p class="text-sm leading-relaxed italic" style="color:#6b7280;">
+                        <p class="text-sm leading-relaxed italic" style="color:var(--color-muted);">
                             "Kami percaya bahwa pola yang baik adalah fondasi dari busana yang sempurna. Setiap garis dan kurva yang kami buat membawa tanggung jawab terhadap kualitas akhir produk yang dikenakan."
                         </p>
                         <div class="flex items-center gap-3 mt-3">
-                            <div style="width:32px; height:32px; border-radius:50%; background:#e5e7eb; border:1px solid #d1d5db; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
-                                <i class="fas fa-user" style="color:#6b7280; font-size:12px;"></i>
+                            <div style="width:32px; height:32px; border-radius:50%; background:var(--color-line); border:1px solid var(--color-line-strong); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                                <i class="fas fa-user" style="color:var(--color-muted); font-size:12px;"></i>
                             </div>
                             <div>
-                                <div class="text-xs font-semibold text-[#1a1a1a]">Budi Setiawan</div>
-                                <div class="text-xs" style="color:#6b7280;">Founder & Head Pattern Maker</div>
+                                <div class="text-xs font-semibold text-ink">Budi Setiawan</div>
+                                <div class="text-xs" style="color:var(--color-muted);">Founder & Head Pattern Maker</div>
                             </div>
-                            <div style="width:30px; height:1px; background:linear-gradient(90deg,#333333,transparent); margin-left:4px;"></div>
-                            <span class="text-xs" style="color:#6b7280;">Pattern Digital Shop</span>
+                            <div style="width:30px; height:1px; background:linear-gradient(90deg,var(--color-ink-soft),transparent); margin-left:4px;"></div>
+                            <span class="text-xs" style="color:var(--color-muted);">Pattern Digital Shop</span>
                         </div>
                     </div>
                 </div>
@@ -329,8 +329,8 @@
                                 <i class="fas {{ $t['icon'] }}" style="color:{{ $t['color'] }}; font-size:12px;"></i>
                             </div>
                             <div>
-                                <div class="text-xs font-semibold text-[#1a1a1a]">{{ $t['label'] }}</div>
-                                <div class="text-xs mt-0.5" style="color:#6b7280;">{{ $t['sub'] }}</div>
+                                <div class="text-xs font-semibold text-ink">{{ $t['label'] }}</div>
+                                <div class="text-xs mt-0.5" style="color:var(--color-muted);">{{ $t['sub'] }}</div>
                             </div>
                         </div>
                         @endforeach
@@ -348,11 +348,11 @@
         <section class="py-4 pb-16">
             <div class="text-center mb-10">
                 <div class="section-label justify-center">
-                    <i class="fas fa-satellite-dish" style="font-size:9px; color:#333333;"></i>
+                    <i class="fas fa-satellite-dish" style="font-size:9px; color:var(--color-ink-soft);"></i>
                     Hubungi Kami
                 </div>
-                <h2 class="font-montserrat font-bold text-[#1a1a1a] text-2xl mt-2">Kanal Komunikasi &amp; Layanan Pelanggan</h2>
-                <p class="text-sm mt-2 mx-auto" style="color:#6b7280; max-width:400px;">
+                <h2 class="font-montserrat font-bold text-ink text-2xl mt-2">Kanal Komunikasi &amp; Layanan Pelanggan</h2>
+                <p class="text-sm mt-2 mx-auto" style="color:var(--color-muted); max-width:400px;">
                     Tim kami siap membantu Anda setiap hari kerja dengan respons cepat dan solusi terbaik.
                 </p>
             </div>
@@ -364,9 +364,9 @@
                     <div class="kontak-icon" style="background:rgba(34,197,94,0.08); border:1px solid rgba(34,197,94,0.2);">
                         <i class="fab fa-whatsapp" style="color:#22c55e;"></i>
                     </div>
-                    <div class="text-xs font-semibold uppercase tracking-widest mb-2" style="color:#6b7280;">WhatsApp Business</div>
-                    <div class="font-montserrat font-bold text-[#1a1a1a] text-lg mb-1">+62 882-9678-3577</div>
-                    <div class="text-xs mb-4" style="color:#6b7280;">Senin–Sabtu, 08.00–20.00 WIB</div>
+                    <div class="text-xs font-semibold uppercase tracking-widest mb-2" style="color:var(--color-muted);">WhatsApp Business</div>
+                    <div class="font-montserrat font-bold text-ink text-lg mb-1">+62 882-9678-3577</div>
+                    <div class="text-xs mb-4" style="color:var(--color-muted);">Senin–Sabtu, 08.00–20.00 WIB</div>
                     <a href="https://wa.me/6288296783577" target="_blank" rel="noopener noreferrer"
                        class="btn-outline px-5 py-2 text-sm gap-2 w-full justify-center">
                         <i class="fab fa-whatsapp" style="font-size:12px; color:#22c55e;"></i>
@@ -377,11 +377,11 @@
                 {{-- Email --}}
                 <div class="kontak-card">
                     <div class="kontak-icon" style="background:rgba(51,51,51,0.07); border:1px solid rgba(51,51,51,0.15);">
-                        <i class="fas fa-envelope" style="color:#333333;"></i>
+                        <i class="fas fa-envelope" style="color:var(--color-ink-soft);"></i>
                     </div>
-                    <div class="text-xs font-semibold uppercase tracking-widest mb-2" style="color:#6b7280;">Email Support</div>
-                    <div class="font-montserrat font-bold text-[#1a1a1a] text-base mb-1">hello@patternshop.id</div>
-                    <div class="text-xs mb-4" style="color:#6b7280;">Balasan dalam 1×24 jam kerja</div>
+                    <div class="text-xs font-semibold uppercase tracking-widest mb-2" style="color:var(--color-muted);">Email Support</div>
+                    <div class="font-montserrat font-bold text-ink text-base mb-1">hello@patternshop.id</div>
+                    <div class="text-xs mb-4" style="color:var(--color-muted);">Balasan dalam 1×24 jam kerja</div>
                     <a href="mailto:hello@patternshop.id"
                        class="btn-outline px-5 py-2 text-sm gap-2 w-full justify-center">
                         <i class="fas fa-paper-plane" style="font-size:11px;"></i>
@@ -392,11 +392,11 @@
                 {{-- Alamat --}}
                 <div class="kontak-card">
                     <div class="kontak-icon" style="background:rgba(59,130,246,0.08); border:1px solid rgba(59,130,246,0.2);">
-                        <i class="fas fa-map-marker-alt" style="color:#3b82f6;"></i>
+                        <i class="fas fa-map-marker-alt" style="color:var(--color-info);"></i>
                     </div>
-                    <div class="text-xs font-semibold uppercase tracking-widest mb-2" style="color:#6b7280;">Alamat Workshop</div>
-                    <div class="font-montserrat font-bold text-[#1a1a1a] text-base mb-1">Jl. Merdeka No. 10</div>
-                    <div class="text-xs mb-4" style="color:#6b7280;">Bandung, Jawa Barat 40111</div>
+                    <div class="text-xs font-semibold uppercase tracking-widest mb-2" style="color:var(--color-muted);">Alamat Workshop</div>
+                    <div class="font-montserrat font-bold text-ink text-base mb-1">Jl. Merdeka No. 10</div>
+                    <div class="text-xs mb-4" style="color:var(--color-muted);">Bandung, Jawa Barat 40111</div>
                     <a href="https://maps.google.com" target="_blank"
                        class="btn-outline px-5 py-2 text-sm gap-2 w-full justify-center">
                         <i class="fas fa-directions" style="font-size:11px;"></i>
@@ -417,10 +417,10 @@
                 <div class="w-full lg:w-[40%]">
                     <div class="section-card h-full">
                         <div class="section-card-header">
-                            <div style="width:28px; height:28px; border-radius:7px; background:#f5f5f5; border:1px solid #e5e7eb; display:flex; align-items:center; justify-content:center;">
-                                <i class="fas fa-clock" style="color:#333333; font-size:11px;"></i>
+                            <div style="width:28px; height:28px; border-radius:7px; background:var(--color-surface-muted); border:1px solid var(--color-line); display:flex; align-items:center; justify-content:center;">
+                                <i class="fas fa-clock" style="color:var(--color-ink-soft); font-size:11px;"></i>
                             </div>
-                            <span class="font-montserrat font-bold text-[#1a1a1a] text-sm">Jadwal Operasional Waktu &amp; Studio</span>
+                            <span class="font-montserrat font-bold text-ink text-sm">Jadwal Operasional Waktu &amp; Studio</span>
                         </div>
                         <div class="section-card-body">
                             @foreach([
@@ -431,31 +431,31 @@
                             <div class="jam-row">
                                 <div class="flex items-center gap-2">
                                     <span class="jam-dot"
-                                          style="background:{{ $j['status'] === 'buka' ? '#16a34a' : '#d1d5db' }};"></span>
-                                    <span class="font-medium text-[#1a1a1a] text-sm">{{ $j['hari'] }}</span>
+                                          style="background:{{ $j['status'] === 'buka' ? 'var(--color-success)' : 'var(--color-line-strong)' }};"></span>
+                                    <span class="font-medium text-ink text-sm">{{ $j['hari'] }}</span>
                                 </div>
                                 <div class="text-right">
                                     <div class="text-sm {{ $j['status'] === 'tutup' ? '' : 'font-semibold' }}"
-                                         style="{{ $j['status'] === 'tutup' ? 'color:#9ca3af;' : 'color:#1a1a1a;' }}">
+                                         style="{{ $j['status'] === 'tutup' ? 'color:var(--color-subtle);' : 'color:var(--color-ink);' }}">
                                         {{ $j['jam'] }}
                                     </div>
-                                    <div class="text-xs mt-0.5" style="color:#6b7280;">{{ $j['note'] }}</div>
+                                    <div class="text-xs mt-0.5" style="color:var(--color-muted);">{{ $j['note'] }}</div>
                                 </div>
                             </div>
                             @endforeach
 
-                            <div class="mt-5 p-3 rounded-lg" style="background:#faf8f5; border:1px solid #e5e7eb;">
+                            <div class="mt-5 p-3 rounded-lg" style="background:var(--color-canvas); border:1px solid var(--color-line);">
                                 <div class="flex items-center gap-2 mb-2">
-                                    <i class="fas fa-star" style="color:#d97706; font-size:10px;"></i>
-                                    <span class="text-xs font-semibold text-[#1a1a1a]">Promo Luar Pulau</span>
+                                    <i class="fas fa-star" style="color:var(--color-warning); font-size:10px;"></i>
+                                    <span class="text-xs font-semibold text-ink">Promo Luar Pulau</span>
                                 </div>
-                                <p class="text-xs leading-relaxed" style="color:#6b7280;">
+                                <p class="text-xs leading-relaxed" style="color:var(--color-muted);">
                                     Pengiriman ke luar Jawa tersedia via JNE, J&amp;T, dan POS Indonesia. Estimasi 3–7 hari kerja. Gratis ongkir untuk pembelian di atas Rp 500.000.
                                 </p>
                             </div>
 
                             <div class="mt-5">
-                                <div class="text-xs font-semibold uppercase tracking-widest mb-3" style="color:#6b7280;">Ikuti Kami</div>
+                                <div class="text-xs font-semibold uppercase tracking-widest mb-3" style="color:var(--color-muted);">Ikuti Kami</div>
                                 <div class="flex gap-2 flex-wrap">
                                     @foreach([
                                         ['icon'=>'fa-instagram', 'label'=>'Instagram', 'color'=>'#e1306c', 'href'=>'https://www.instagram.com/patterndigitalshop?stkn=MXJhdXJodHhpNGR2dg=='],
@@ -466,7 +466,7 @@
                                     <a href="{{ $sm['href'] }}"
                                        {{ $sm['href'] !== '#' ? 'target="_blank" rel="noopener noreferrer"' : '' }}
                                        class="flex items-center gap-2 px-3 py-2 rounded-lg text-xs transition-all"
-                                       style="background:#f5f5f5; border:1px solid #e5e7eb; color:#6b7280;"
+                                       style="background:var(--color-surface-muted); border:1px solid var(--color-line); color:var(--color-muted);"
                                        onmouseover="this.style.borderColor='{{ $sm['color'] }}40'; this.style.color='{{ $sm['color'] }}';"
                                        onmouseout="this.style.borderColor='#e5e7eb'; this.style.color='#6b7280';">
                                         <i class="fab {{ $sm['icon'] }}"></i>
@@ -483,12 +483,12 @@
                 <div class="w-full lg:w-[60%]">
                     <div class="section-card h-full">
                         <div class="section-card-header">
-                            <div style="width:28px; height:28px; border-radius:7px; background:#f5f5f5; border:1px solid #e5e7eb; display:flex; align-items:center; justify-content:center;">
-                                <i class="fas fa-paper-plane" style="color:#333333; font-size:11px;"></i>
+                            <div style="width:28px; height:28px; border-radius:7px; background:var(--color-surface-muted); border:1px solid var(--color-line); display:flex; align-items:center; justify-content:center;">
+                                <i class="fas fa-paper-plane" style="color:var(--color-ink-soft); font-size:11px;"></i>
                             </div>
                             <div>
-                                <span class="font-montserrat font-bold text-[#1a1a1a] text-sm">Kirim Pesan / Tanya Pattern Maker</span>
-                                <div class="text-xs mt-0.5" style="color:#6b7280;">Kami akan membalas dalam 1×24 jam kerja</div>
+                                <span class="font-montserrat font-bold text-ink text-sm">Kirim Pesan / Tanya Pattern Maker</span>
+                                <div class="text-xs mt-0.5" style="color:var(--color-muted);">Kami akan membalas dalam 1×24 jam kerja</div>
                             </div>
                         </div>
                         <div class="section-card-body">
@@ -529,8 +529,8 @@
                                         <i class="fas fa-paper-plane" style="font-size:11px;"></i>
                                         Kirim Pesan Sekarang
                                     </button>
-                                    <span class="text-xs" style="color:#6b7280;">
-                                        <i class="fas fa-shield-alt mr-1" style="color:#6b7280;"></i>
+                                    <span class="text-xs" style="color:var(--color-muted);">
+                                        <i class="fas fa-shield-alt mr-1" style="color:var(--color-muted);"></i>
                                         Data kamu aman &amp; tidak disebarkan
                                     </span>
                                 </div>
@@ -550,11 +550,11 @@
         <section class="pb-16">
             <div class="text-center mb-8">
                 <div class="section-label justify-center">
-                    <i class="fas fa-map" style="font-size:9px; color:#333333;"></i>
+                    <i class="fas fa-map" style="font-size:9px; color:var(--color-ink-soft);"></i>
                     Lokasi
                 </div>
-                <h2 class="font-montserrat font-bold text-[#1a1a1a] text-2xl mt-2">Lokasi Workshop &amp; Pengambilan Pola</h2>
-                <p class="text-sm mt-2" style="color:#6b7280;">
+                <h2 class="font-montserrat font-bold text-ink text-2xl mt-2">Lokasi Workshop &amp; Pengambilan Pola</h2>
+                <p class="text-sm mt-2" style="color:var(--color-muted);">
                     Kunjungi workshop kami langsung atau gunakan layanan kirim ke seluruh Indonesia.
                 </p>
             </div>
@@ -573,18 +573,18 @@
                     </iframe>
                     <div class="maps-overlay-badge">
                         <div class="flex items-center gap-2 mb-1">
-                            <i class="fas fa-map-marker-alt" style="color:#3b82f6; font-size:12px;"></i>
-                            <span class="text-xs font-bold text-[#1a1a1a]">Pattern Digital Shop — Atelier</span>
+                            <i class="fas fa-map-marker-alt" style="color:var(--color-info); font-size:12px;"></i>
+                            <span class="text-xs font-bold text-ink">Pattern Digital Shop — Atelier</span>
                         </div>
-                        <div class="text-xs" style="color:#6b7280;">Jl. Merdeka No. 10, Bandung</div>
+                        <div class="text-xs" style="color:var(--color-muted);">Jl. Merdeka No. 10, Bandung</div>
                     </div>
                 </div>
 
                 <div style="width:280px; flex-shrink:0;">
                     <div class="section-card">
                         <div class="section-card-header">
-                            <i class="fas fa-info-circle" style="color:#6b7280; font-size:12px;"></i>
-                            <span class="text-xs font-semibold text-[#1a1a1a] uppercase tracking-wide">Info Lokasi</span>
+                            <i class="fas fa-info-circle" style="color:var(--color-muted); font-size:12px;"></i>
+                            <span class="text-xs font-semibold text-ink uppercase tracking-wide">Info Lokasi</span>
                         </div>
                         <div class="section-card-body">
                             @foreach([
@@ -598,8 +598,8 @@
                                     <i class="fas {{ $info['icon'] }}" style="color:{{ $info['color'] }}; font-size:10px;"></i>
                                 </div>
                                 <div>
-                                    <div class="text-xs font-semibold text-[#1a1a1a]">{{ $info['label'] }}</div>
-                                    <div class="text-xs mt-0.5 leading-relaxed" style="color:#6b7280;">{{ $info['val'] }}</div>
+                                    <div class="text-xs font-semibold text-ink">{{ $info['label'] }}</div>
+                                    <div class="text-xs mt-0.5 leading-relaxed" style="color:var(--color-muted);">{{ $info['val'] }}</div>
                                 </div>
                             </div>
                             @endforeach

@@ -331,17 +331,17 @@
                     <i class="fas {{ $f['icon'] }}" style="color:{{ $f['color'] }}; font-size:12px;"></i>
                 </div>
                 <div>
-                    <div style="font-size:12px; font-weight:600; color:#1a1a1a;">{{ $f['title'] }}</div>
-                    <div style="font-size:11px; color:#6b7280; margin-top:1px;">{{ $f['sub'] }}</div>
+                    <div style="font-size:12px; font-weight:600; color:var(--color-ink);">{{ $f['title'] }}</div>
+                    <div style="font-size:11px; color:var(--color-muted); margin-top:1px;">{{ $f['sub'] }}</div>
                 </div>
             </div>
             @endforeach
 
             <div class="brand-quote">
-                <p style="font-size:12px; color:#6b7280; font-style:italic; line-height:1.6;">
+                <p style="font-size:12px; color:var(--color-muted); font-style:italic; line-height:1.6;">
                     "Pola yang tepat adalah fondasi dari busana yang sempurna."
                 </p>
-                <div style="font-size:11px; color:#333333; margin-top:6px; font-weight:600;">— Budi Setiawan, Founder</div>
+                <div style="font-size:11px; color:var(--color-ink-soft); margin-top:6px; font-weight:600;">— Budi Setiawan, Founder</div>
             </div>
 
         </div>
@@ -353,12 +353,12 @@
 
             {{-- Logo mini mobile --}}
             <div class="mobile-brand">
-                <div style="width:36px;height:36px;border-radius:10px;background:#1a1a1a;display:flex;align-items:center;justify-content:center;">
+                <div style="width:36px;height:36px;border-radius:10px;background:var(--color-ink);display:flex;align-items:center;justify-content:center;">
                     <i class="fas fa-scissors" style="color:#ffffff; font-size:14px;"></i>
                 </div>
                 <div>
-                    <div style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:14px;color:#1a1a1a;">Pattern Digital Shop</div>
-                    <div style="font-size:10px;color:#6b7280;letter-spacing:0.1em;text-transform:uppercase;">Your Garment Partner</div>
+                    <div style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:14px;color:var(--color-ink);">Pattern Digital Shop</div>
+                    <div style="font-size:10px;color:var(--color-muted);letter-spacing:0.1em;text-transform:uppercase;">Your Garment Partner</div>
                 </div>
             </div>
 
@@ -399,7 +399,7 @@
                             <label class="input-label" style="margin-bottom:0;" for="password">Password <span style="color:#ef4444;">*</span></label>
                             @if (Route::has('password.request'))
                             <a href="{{ route('password.request') }}"
-                               style="font-size:11px; color:#6b7280; text-decoration:none; transition:color 0.2s;"
+                               style="font-size:11px; color:var(--color-muted); text-decoration:none; transition:color 0.2s;"
                                onmouseover="this.style.color='#1a1a1a'"
                                onmouseout="this.style.color='#6b7280'">
                                 Lupa password?
@@ -425,7 +425,7 @@
                     {{-- Remember me --}}
                     <div class="flex items-center gap-2 mb-6">
                         <input id="remember_me" name="remember" type="checkbox" class="auth-checkbox">
-                        <label for="remember_me" style="font-size:12px; color:#6b7280; cursor:pointer; user-select:none;">
+                        <label for="remember_me" style="font-size:12px; color:var(--color-muted); cursor:pointer; user-select:none;">
                             Ingat saya selama 30 hari
                         </label>
                     </div>
@@ -453,10 +453,10 @@
                     Masuk dengan Google
                 </button>
 
-                <p style="text-align:center; margin-top:20px; font-size:12px; color:#6b7280;">
+                <p style="text-align:center; margin-top:20px; font-size:12px; color:var(--color-muted);">
                     Belum punya akun?
                     <a href="{{ route('register') }}"
-                       style="color:#1a1a1a; text-decoration:none; font-weight:600; transition:color 0.2s;"
+                       style="color:var(--color-ink); text-decoration:none; font-weight:600; transition:color 0.2s;"
                        onmouseover="this.style.color='#333333'"
                        onmouseout="this.style.color='#1a1a1a'">
                         Daftar sekarang

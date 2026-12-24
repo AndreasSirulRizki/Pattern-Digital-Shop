@@ -220,20 +220,20 @@
 
         <div class="flex justify-center mb-5">
             <span class="section-label">
-                <i class="fas fa-book-open" style="font-size:9px; color:#9ca3af;"></i>
+                <i class="fas fa-book-open" style="font-size:9px; color:var(--color-subtle);"></i>
                 Panduan Pembelian
             </span>
         </div>
 
-        <h1 class="text-4xl md:text-5xl font-bold text-[#1a1a1a] mb-4 leading-tight"
+        <h1 class="text-4xl md:text-5xl font-bold text-ink mb-4 leading-tight"
             style="font-family:'Montserrat',sans-serif; letter-spacing:-0.02em;">
             Cara Pesan<br class="hidden md:block">
             <span style="color:#4b5563;">Pola Jahit</span>
         </h1>
 
-        <p class="text-base md:text-lg max-w-xl mx-auto leading-relaxed" style="color:#6b7280;">
-            Panduan lengkap untuk memesan pola jahit <strong style="color:#1a1a1a;">fisik</strong>
-            &amp; <strong style="color:#1a1a1a;">digital</strong> di Pattern Digital Shop —
+        <p class="text-base md:text-lg max-w-xl mx-auto leading-relaxed" style="color:var(--color-muted);">
+            Panduan lengkap untuk memesan pola jahit <strong style="color:var(--color-ink);">fisik</strong>
+            &amp; <strong style="color:var(--color-ink);">digital</strong> di Pattern Digital Shop —
             mudah, cepat, dan aman.
         </p>
 
@@ -252,22 +252,22 @@
 {{-- ══════════════════════════════════════════ --}}
 {{-- STEP-BY-STEP                               --}}
 {{-- ══════════════════════════════════════════ --}}
-<section id="langkah" class="py-16" style="background:#faf8f5;">
+<section id="langkah" class="py-16" style="background:var(--color-canvas);">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {{-- Section header --}}
         <div class="text-center mb-12">
             <div class="flex justify-center mb-4">
                 <span class="section-label">
-                    <i class="fas fa-list-ol" style="font-size:9px; color:#9ca3af;"></i>
+                    <i class="fas fa-list-ol" style="font-size:9px; color:var(--color-subtle);"></i>
                     5 Langkah Mudah
                 </span>
             </div>
-            <h2 class="text-2xl md:text-3xl font-bold text-[#1a1a1a]"
+            <h2 class="text-2xl md:text-3xl font-bold text-ink"
                 style="font-family:'Montserrat',sans-serif;">
                 Begini Cara Pesannya
             </h2>
-            <p class="text-sm mt-2" style="color:#9ca3af;">Ikuti langkah berikut dan pesanan kamu segera diproses</p>
+            <p class="text-sm mt-2" style="color:var(--color-subtle);">Ikuti langkah berikut dan pesanan kamu segera diproses</p>
         </div>
 
         {{-- Steps grid --}}
@@ -276,15 +276,15 @@
             {{-- Step 1 --}}
             <div class="step-card">
                 <div class="step-icon">
-                    <i class="fas fa-search" style="font-size:20px; color:#6b7280;"></i>
+                    <i class="fas fa-search" style="font-size:20px; color:var(--color-muted);"></i>
                 </div>
                 <div class="flex items-center gap-2 mb-3">
                     <div class="step-number">1</div>
-                    <h3 class="font-bold text-[#1a1a1a] text-sm" style="font-family:'Montserrat',sans-serif;">
+                    <h3 class="font-bold text-ink text-sm" style="font-family:'Montserrat',sans-serif;">
                         Pilih Pola Jahit
                     </h3>
                 </div>
-                <p class="text-sm leading-relaxed" style="color:#6b7280;">
+                <p class="text-sm leading-relaxed" style="color:var(--color-muted);">
                     Jelajahi katalog kami dan temukan pola jahit yang Anda butuhkan. Gunakan filter kategori untuk mempermudah pencarian.
                 </p>
             </div>
@@ -292,15 +292,15 @@
             {{-- Step 2 --}}
             <div class="step-card">
                 <div class="step-icon">
-                    <i class="fas fa-shopping-cart" style="font-size:20px; color:#6b7280;"></i>
+                    <i class="fas fa-shopping-cart" style="font-size:20px; color:var(--color-muted);"></i>
                 </div>
                 <div class="flex items-center gap-2 mb-3">
                     <div class="step-number">2</div>
-                    <h3 class="font-bold text-[#1a1a1a] text-sm" style="font-family:'Montserrat',sans-serif;">
+                    <h3 class="font-bold text-ink text-sm" style="font-family:'Montserrat',sans-serif;">
                         Tambah ke Keranjang
                     </h3>
                 </div>
-                <p class="text-sm leading-relaxed" style="color:#6b7280;">
+                <p class="text-sm leading-relaxed" style="color:var(--color-muted);">
                     Klik tombol "Tambah ke Keranjang" pada produk yang ingin dibeli. Anda bisa memilih beberapa pola sekaligus.
                 </p>
             </div>
@@ -308,15 +308,15 @@
             {{-- Step 3 --}}
             <div class="step-card">
                 <div class="step-icon">
-                    <i class="fas fa-map-marker-alt" style="font-size:20px; color:#6b7280;"></i>
+                    <i class="fas fa-map-marker-alt" style="font-size:20px; color:var(--color-muted);"></i>
                 </div>
                 <div class="flex items-center gap-2 mb-3">
                     <div class="step-number">3</div>
-                    <h3 class="font-bold text-[#1a1a1a] text-sm" style="font-family:'Montserrat',sans-serif;">
+                    <h3 class="font-bold text-ink text-sm" style="font-family:'Montserrat',sans-serif;">
                         Isi Data Pengiriman
                     </h3>
                 </div>
-                <p class="text-sm leading-relaxed" style="color:#6b7280;">
+                <p class="text-sm leading-relaxed" style="color:var(--color-muted);">
                     Lengkapi data pengiriman untuk pola fisik. Untuk pola digital, langsung lanjut ke langkah pembayaran.
                 </p>
             </div>
@@ -324,15 +324,15 @@
             {{-- Step 4 --}}
             <div class="step-card">
                 <div class="step-icon">
-                    <i class="fas fa-credit-card" style="font-size:20px; color:#6b7280;"></i>
+                    <i class="fas fa-credit-card" style="font-size:20px; color:var(--color-muted);"></i>
                 </div>
                 <div class="flex items-center gap-2 mb-3">
                     <div class="step-number">4</div>
-                    <h3 class="font-bold text-[#1a1a1a] text-sm" style="font-family:'Montserrat',sans-serif;">
+                    <h3 class="font-bold text-ink text-sm" style="font-family:'Montserrat',sans-serif;">
                         Pilih Pembayaran
                     </h3>
                 </div>
-                <p class="text-sm leading-relaxed" style="color:#6b7280;">
+                <p class="text-sm leading-relaxed" style="color:var(--color-muted);">
                     Pilih metode pembayaran: QRIS, Transfer Bank, atau COD (khusus pola fisik). Pembayaran aman & terenkripsi.
                 </p>
             </div>
@@ -340,15 +340,15 @@
             {{-- Step 5 --}}
             <div class="step-card">
                 <div class="step-icon">
-                    <i class="fas fa-check-circle" style="font-size:20px; color:#6b7280;"></i>
+                    <i class="fas fa-check-circle" style="font-size:20px; color:var(--color-muted);"></i>
                 </div>
                 <div class="flex items-center gap-2 mb-3">
                     <div class="step-number">5</div>
-                    <h3 class="font-bold text-[#1a1a1a] text-sm" style="font-family:'Montserrat',sans-serif;">
+                    <h3 class="font-bold text-ink text-sm" style="font-family:'Montserrat',sans-serif;">
                         Terima Pesanan
                     </h3>
                 </div>
-                <p class="text-sm leading-relaxed" style="color:#6b7280;">
+                <p class="text-sm leading-relaxed" style="color:var(--color-muted);">
                     Pola fisik dikirim ke alamat Anda. Pola digital bisa langsung diunduh setelah pembayaran dikonfirmasi.
                 </p>
             </div>
@@ -358,9 +358,9 @@
         {{-- Progress bar visual --}}
         <div class="hidden md:flex items-center justify-center mt-6 gap-2">
             @foreach([1,2,3,4,5] as $n)
-            <div style="width:32px; height:4px; border-radius:2px; background:{{ $n <= 5 ? '#1a1a1a' : '#e5e7eb' }};"></div>
+            <div style="width:32px; height:4px; border-radius:2px; background:{{ $n <= 5 ? 'var(--color-ink)' : 'var(--color-line)' }};"></div>
             @if($n < 5)
-            <div style="width:64px; height:1px; background:#e5e7eb;"></div>
+            <div style="width:64px; height:1px; background:var(--color-line);"></div>
             @endif
             @endforeach
         </div>
@@ -377,63 +377,63 @@
         <div class="text-center mb-12">
             <div class="flex justify-center mb-4">
                 <span class="section-label">
-                    <i class="fas fa-exchange-alt" style="font-size:9px; color:#9ca3af;"></i>
+                    <i class="fas fa-exchange-alt" style="font-size:9px; color:var(--color-subtle);"></i>
                     Jenis Produk
                 </span>
             </div>
-            <h2 class="text-2xl md:text-3xl font-bold text-[#1a1a1a]"
+            <h2 class="text-2xl md:text-3xl font-bold text-ink"
                 style="font-family:'Montserrat',sans-serif;">
                 Pola Fisik vs Pola Digital
             </h2>
-            <p class="text-sm mt-2" style="color:#9ca3af;">Pilih sesuai kebutuhan kamu</p>
+            <p class="text-sm mt-2" style="color:var(--color-subtle);">Pilih sesuai kebutuhan kamu</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
 
             {{-- Pola Fisik --}}
             <div class="compare-card">
-                <div class="compare-icon" style="background:#f5f5f5; border:1px solid #e5e7eb;">
-                    <i class="fas fa-box" style="font-size:22px; color:#1a1a1a;"></i>
+                <div class="compare-icon" style="background:var(--color-surface-muted); border:1px solid var(--color-line);">
+                    <i class="fas fa-box" style="font-size:22px; color:var(--color-ink);"></i>
                 </div>
-                <h3 class="font-bold text-[#1a1a1a] text-lg mb-1" style="font-family:'Montserrat',sans-serif;">
+                <h3 class="font-bold text-ink text-lg mb-1" style="font-family:'Montserrat',sans-serif;">
                     Pola Fisik
                 </h3>
-                <p class="text-xs mb-5" style="color:#9ca3af;">Dikirim langsung ke alamat Anda</p>
+                <p class="text-xs mb-5" style="color:var(--color-subtle);">Dikirim langsung ke alamat Anda</p>
 
                 <div>
                     <div class="compare-list-item">
-                        <i class="fas fa-truck mt-0.5 shrink-0" style="color:#1a1a1a; font-size:13px; width:16px;"></i>
+                        <i class="fas fa-truck mt-0.5 shrink-0" style="color:var(--color-ink); font-size:13px; width:16px;"></i>
                         <div>
-                            <div class="font-medium text-[#1a1a1a]">Dikirim ke alamat Anda</div>
-                            <div class="text-xs mt-0.5" style="color:#9ca3af;">Via JNE, J&T, SiCepat, dll.</div>
+                            <div class="font-medium text-ink">Dikirim ke alamat Anda</div>
+                            <div class="text-xs mt-0.5" style="color:var(--color-subtle);">Via JNE, J&T, SiCepat, dll.</div>
                         </div>
                     </div>
                     <div class="compare-list-item">
                         <i class="fas fa-money-bill-wave mt-0.5 shrink-0" style="color:#f59e0b; font-size:13px; width:16px;"></i>
                         <div>
-                            <div class="font-medium text-[#1a1a1a]">Ada biaya ongkir</div>
-                            <div class="text-xs mt-0.5" style="color:#9ca3af;">Sesuai kurir & lokasi</div>
+                            <div class="font-medium text-ink">Ada biaya ongkir</div>
+                            <div class="text-xs mt-0.5" style="color:var(--color-subtle);">Sesuai kurir & lokasi</div>
                         </div>
                     </div>
                     <div class="compare-list-item">
-                        <i class="fas fa-clock mt-0.5 shrink-0" style="color:#6b7280; font-size:13px; width:16px;"></i>
+                        <i class="fas fa-clock mt-0.5 shrink-0" style="color:var(--color-muted); font-size:13px; width:16px;"></i>
                         <div>
-                            <div class="font-medium text-[#1a1a1a]">Estimasi 2–5 hari kerja</div>
-                            <div class="text-xs mt-0.5" style="color:#9ca3af;">Tergantung lokasi & kurir</div>
+                            <div class="font-medium text-ink">Estimasi 2–5 hari kerja</div>
+                            <div class="text-xs mt-0.5" style="color:var(--color-subtle);">Tergantung lokasi & kurir</div>
                         </div>
                     </div>
                     <div class="compare-list-item">
-                        <i class="fas fa-wallet mt-0.5 shrink-0" style="color:#1a1a1a; font-size:13px; width:16px;"></i>
+                        <i class="fas fa-wallet mt-0.5 shrink-0" style="color:var(--color-ink); font-size:13px; width:16px;"></i>
                         <div>
-                            <div class="font-medium text-[#1a1a1a]">Metode Pembayaran</div>
+                            <div class="font-medium text-ink">Metode Pembayaran</div>
                             <div class="flex flex-wrap gap-1.5 mt-2">
-                                <span class="payment-badge" style="background:#f0fdf4; border:1px solid #bbf7d0; color:#16a34a;">
+                                <span class="payment-badge" style="background:#f0fdf4; border:1px solid #bbf7d0; color:var(--color-success);">
                                     <i class="fas fa-qrcode" style="font-size:9px;"></i> QRIS
                                 </span>
                                 <span class="payment-badge" style="background:#eff6ff; border:1px solid #bfdbfe; color:#2563eb;">
                                     <i class="fas fa-university" style="font-size:9px;"></i> Transfer
                                 </span>
-                                <span class="payment-badge" style="background:#fef3c7; border:1px solid #fde68a; color:#d97706;">
+                                <span class="payment-badge" style="background:#fef3c7; border:1px solid #fde68a; color:var(--color-warning);">
                                     <i class="fas fa-hand-holding-usd" style="font-size:9px;"></i> COD
                                 </span>
                             </div>
@@ -498,7 +498,7 @@
 {{-- ══════════════════════════════════════════ --}}
 {{-- FAQ                                        --}}
 {{-- ══════════════════════════════════════════ --}}
-<section id="faq" class="py-16" style="background:#faf8f5; scroll-margin-top:72px;">
+<section id="faq" class="py-16" style="background:var(--color-canvas); scroll-margin-top:72px;">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
@@ -507,15 +507,15 @@
             <div class="lg:sticky" style="top: 88px;">
                 <div class="flex mb-5">
                     <span class="section-label">
-                        <i class="fas fa-question-circle" style="font-size:9px; color:#9ca3af;"></i>
+                        <i class="fas fa-question-circle" style="font-size:9px; color:var(--color-subtle);"></i>
                         FAQ
                     </span>
                 </div>
-                <h2 class="text-2xl md:text-3xl font-bold text-[#1a1a1a] mb-4"
+                <h2 class="text-2xl md:text-3xl font-bold text-ink mb-4"
                     style="font-family:'Montserrat',sans-serif; line-height:1.25;">
                     Pertanyaan yang Sering Ditanyakan
                 </h2>
-                <p class="text-sm leading-relaxed mb-6" style="color:#6b7280;">
+                <p class="text-sm leading-relaxed mb-6" style="color:var(--color-muted);">
                     Masih ada pertanyaan? Hubungi tim support kami lewat WhatsApp atau halaman Kontak.
                 </p>
                 <a href="{{ route('kontak') }}" class="btn-outline px-5 py-2.5 text-sm gap-2">
@@ -530,12 +530,12 @@
                     <button class="faq-trigger">
                         <span>Berapa lama pengiriman pola fisik?</span>
                         <div class="faq-icon">
-                            <i class="fas fa-plus" style="font-size:11px; color:#6b7280;"></i>
+                            <i class="fas fa-plus" style="font-size:11px; color:var(--color-muted);"></i>
                         </div>
                     </button>
                     <div class="faq-body">
-                        <p style="font-size:14px; color:#6b7280; line-height:1.65;">
-                            Estimasi pengiriman pola fisik adalah <strong style="color:#1a1a1a;">2–5 hari kerja</strong> tergantung kurir dan lokasi pengiriman. Untuk wilayah Jawa, biasanya 1–3 hari. Luar Jawa 3–5 hari kerja.
+                        <p style="font-size:14px; color:var(--color-muted); line-height:1.65;">
+                            Estimasi pengiriman pola fisik adalah <strong style="color:var(--color-ink);">2–5 hari kerja</strong> tergantung kurir dan lokasi pengiriman. Untuk wilayah Jawa, biasanya 1–3 hari. Luar Jawa 3–5 hari kerja.
                         </p>
                     </div>
                 </div>
@@ -544,12 +544,12 @@
                     <button class="faq-trigger">
                         <span>Apakah pola digital bisa di-refund?</span>
                         <div class="faq-icon">
-                            <i class="fas fa-plus" style="font-size:11px; color:#6b7280;"></i>
+                            <i class="fas fa-plus" style="font-size:11px; color:var(--color-muted);"></i>
                         </div>
                     </button>
                     <div class="faq-body">
-                        <p style="font-size:14px; color:#6b7280; line-height:1.65;">
-                            Maaf, pola digital <strong style="color:#1a1a1a;">tidak bisa di-refund</strong> setelah download berhasil, karena produk digital langsung bisa diakses dan digunakan. Harap pastikan pilihan pola sudah sesuai sebelum melakukan pembelian.
+                        <p style="font-size:14px; color:var(--color-muted); line-height:1.65;">
+                            Maaf, pola digital <strong style="color:var(--color-ink);">tidak bisa di-refund</strong> setelah download berhasil, karena produk digital langsung bisa diakses dan digunakan. Harap pastikan pilihan pola sudah sesuai sebelum melakukan pembelian.
                         </p>
                     </div>
                 </div>
@@ -558,12 +558,12 @@
                     <button class="faq-trigger">
                         <span>Metode pembayaran apa saja yang tersedia?</span>
                         <div class="faq-icon">
-                            <i class="fas fa-plus" style="font-size:11px; color:#6b7280;"></i>
+                            <i class="fas fa-plus" style="font-size:11px; color:var(--color-muted);"></i>
                         </div>
                     </button>
                     <div class="faq-body">
-                        <p style="font-size:14px; color:#6b7280; line-height:1.65;">
-                            Kami menerima pembayaran via <strong style="color:#1a1a1a;">QRIS</strong> dan <strong style="color:#1a1a1a;">Transfer Bank</strong> untuk semua jenis produk. Untuk pola fisik, tersedia juga opsi <strong style="color:#1a1a1a;">COD (Cash on Delivery)</strong> di wilayah tertentu.
+                        <p style="font-size:14px; color:var(--color-muted); line-height:1.65;">
+                            Kami menerima pembayaran via <strong style="color:var(--color-ink);">QRIS</strong> dan <strong style="color:var(--color-ink);">Transfer Bank</strong> untuk semua jenis produk. Untuk pola fisik, tersedia juga opsi <strong style="color:var(--color-ink);">COD (Cash on Delivery)</strong> di wilayah tertentu.
                         </p>
                     </div>
                 </div>
@@ -572,12 +572,12 @@
                     <button class="faq-trigger">
                         <span>Apakah bisa pesan dalam jumlah banyak (grosir)?</span>
                         <div class="faq-icon">
-                            <i class="fas fa-plus" style="font-size:11px; color:#6b7280;"></i>
+                            <i class="fas fa-plus" style="font-size:11px; color:var(--color-muted);"></i>
                         </div>
                     </button>
                     <div class="faq-body">
-                        <p style="font-size:14px; color:#6b7280; line-height:1.65;">
-                            Bisa! Untuk pesanan grosir atau dalam jumlah besar, silakan hubungi kami langsung via <strong style="color:#1a1a1a;">WhatsApp Business</strong>. Kami menyediakan harga khusus dan layanan konsultasi untuk pesanan grosir.
+                        <p style="font-size:14px; color:var(--color-muted); line-height:1.65;">
+                            Bisa! Untuk pesanan grosir atau dalam jumlah besar, silakan hubungi kami langsung via <strong style="color:var(--color-ink);">WhatsApp Business</strong>. Kami menyediakan harga khusus dan layanan konsultasi untuk pesanan grosir.
                         </p>
                     </div>
                 </div>
@@ -586,12 +586,12 @@
                     <button class="faq-trigger">
                         <span>Apakah perlu daftar akun untuk memesan?</span>
                         <div class="faq-icon">
-                            <i class="fas fa-plus" style="font-size:11px; color:#6b7280;"></i>
+                            <i class="fas fa-plus" style="font-size:11px; color:var(--color-muted);"></i>
                         </div>
                     </button>
                     <div class="faq-body">
-                        <p style="font-size:14px; color:#6b7280; line-height:1.65;">
-                            Ya, kamu perlu <strong style="color:#1a1a1a;">membuat akun</strong> terlebih dahulu untuk melakukan pemesanan. Pendaftaran gratis dan mudah — cukup isi nama, email, dan password. Dengan akun, kamu bisa memantau status pesanan dan mengunduh ulang pola digital kapan saja.
+                        <p style="font-size:14px; color:var(--color-muted); line-height:1.65;">
+                            Ya, kamu perlu <strong style="color:var(--color-ink);">membuat akun</strong> terlebih dahulu untuk melakukan pemesanan. Pendaftaran gratis dan mudah — cukup isi nama, email, dan password. Dengan akun, kamu bisa memantau status pesanan dan mengunduh ulang pola digital kapan saja.
                         </p>
                     </div>
                 </div>
@@ -626,7 +626,7 @@
 
             <div class="flex flex-col sm:flex-row items-center justify-center gap-3 relative z-10">
                 <a href="{{ route('katalog') }}"
-                   style="display:inline-flex; align-items:center; gap:8px; padding:12px 28px; background:#ffffff; border:1px solid #ffffff; border-radius:10px; font-family:'Inter',sans-serif; font-weight:600; font-size:14px; color:#1a1a1a; text-decoration:none; transition:all 0.25s ease;"
+                   style="display:inline-flex; align-items:center; gap:8px; padding:12px 28px; background:#ffffff; border:1px solid #ffffff; border-radius:10px; font-family:'Inter',sans-serif; font-weight:600; font-size:14px; color:var(--color-ink); text-decoration:none; transition:all 0.25s ease;"
                    onmouseover="this.style.background='#f5f5f5'; this.style.boxShadow='0 4px 16px rgba(255,255,255,0.2)';"
                    onmouseout="this.style.background='#ffffff'; this.style.boxShadow='none';">
                     <i class="fas fa-th-large" style="font-size:12px;"></i>

@@ -280,7 +280,7 @@
 <form action="{{ route('checkout.store') }}" method="POST" id="checkout-form" enctype="multipart/form-data">
 @csrf
 <input type="hidden" name="tipe_pesanan" value="fisik">
-<div class="min-h-screen" style="background:#faf8f5;"
+<div class="min-h-screen" style="background:var(--color-canvas);"
      x-data="{
         kurir: @js(old('kurir', 'jne')),
         tarif: @js($tarif),
@@ -292,21 +292,21 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
 
         {{-- ── Breadcrumb ── --}}
-        <div class="flex items-center text-xs mb-5" style="color:#6b7280;">
-            <a href="{{ route('home') }}"     style="color:#6b7280;" class="hover:text-[#1a1a1a] transition-colors">Beranda</a>
+        <div class="flex items-center text-xs mb-5" style="color:var(--color-muted);">
+            <a href="{{ route('home') }}"     style="color:var(--color-muted);" class="hover:text-ink transition-colors">Beranda</a>
             <span class="breadcrumb-sep"><i class="fas fa-chevron-right" style="font-size:8px;"></i></span>
-            <a href="{{ route('keranjang') }}" style="color:#6b7280;" class="hover:text-[#1a1a1a] transition-colors">Keranjang</a>
+            <a href="{{ route('keranjang') }}" style="color:var(--color-muted);" class="hover:text-ink transition-colors">Keranjang</a>
             <span class="breadcrumb-sep"><i class="fas fa-chevron-right" style="font-size:8px;"></i></span>
-            <span style="color:#1a1a1a;">Checkout</span>
+            <span style="color:var(--color-ink);">Checkout</span>
         </div>
 
         {{-- ── Judul ── --}}
         <div class="mb-8">
             <div class="inline-block px-3 py-1 rounded-full text-xs font-semibold mb-3"
-                 style="background:rgba(51,51,51,0.07); border:1px solid rgba(51,51,51,0.15); color:#333333; letter-spacing:0.08em; text-transform:uppercase;">
+                 style="background:rgba(51,51,51,0.07); border:1px solid rgba(51,51,51,0.15); color:var(--color-ink-soft); letter-spacing:0.08em; text-transform:uppercase;">
                 <i class="fas fa-box mr-1.5" style="font-size:9px;"></i> Produk Fisik
             </div>
-            <h1 class="font-montserrat font-bold text-[#1a1a1a] text-3xl tracking-tight">Checkout</h1>
+            <h1 class="font-montserrat font-bold text-ink text-3xl tracking-tight">Checkout</h1>
         </div>
 
         {{-- ── Stepper ── --}}
@@ -352,9 +352,9 @@
                     <div class="checkout-card-header">
                         <div class="flex items-center">
                             <span class="card-step-num">1</span>
-                            <span class="font-montserrat font-semibold text-[#1a1a1a] text-sm">Alamat Pengiriman</span>
+                            <span class="font-montserrat font-semibold text-ink text-sm">Alamat Pengiriman</span>
                         </div>
-                        <span class="text-xs" style="color:#6b7280;">Lengkapi data ini</span>
+                        <span class="text-xs" style="color:var(--color-muted);">Lengkapi data ini</span>
                     </div>
                     <div class="checkout-card-body">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -407,15 +407,15 @@
                             <label class="custom-checkbox">
                                 <input type="checkbox" x-model="simpanAlamat">
                                 <div class="checkbox-box"></div>
-                                <span class="text-sm" style="color:#6b7280;">Simpan sebagai alamat utama workshop</span>
+                                <span class="text-sm" style="color:var(--color-muted);">Simpan sebagai alamat utama workshop</span>
                             </label>
                         </div>
 
                         {{-- Note packaging --}}
-                        <div class="mt-4 p-3 rounded-lg flex gap-3" style="background:#f5f5f5; border:1px solid #e5e7eb;">
-                            <i class="fas fa-info-circle mt-0.5 shrink-0" style="color:#6b7280; font-size:12px;"></i>
-                            <p class="text-xs leading-relaxed" style="color:#6b7280;">
-                                <strong style="color:#1a1a1a;">Standard Packaging:</strong> Pola fisik menggunakan hard tube silinder 2mm unit tebal &amp; tahan air. Pola pattern dicetak setiap sudut bebas tepatan jalan.
+                        <div class="mt-4 p-3 rounded-lg flex gap-3" style="background:var(--color-surface-muted); border:1px solid var(--color-line);">
+                            <i class="fas fa-info-circle mt-0.5 shrink-0" style="color:var(--color-muted); font-size:12px;"></i>
+                            <p class="text-xs leading-relaxed" style="color:var(--color-muted);">
+                                <strong style="color:var(--color-ink);">Standard Packaging:</strong> Pola fisik menggunakan hard tube silinder 2mm unit tebal &amp; tahan air. Pola pattern dicetak setiap sudut bebas tepatan jalan.
                             </p>
                         </div>
                     </div>
@@ -426,9 +426,9 @@
                     <div class="checkout-card-header">
                         <div class="flex items-center">
                             <span class="card-step-num">2</span>
-                            <span class="font-montserrat font-semibold text-[#1a1a1a] text-sm">Opsi Kurir Ekspedisi</span>
+                            <span class="font-montserrat font-semibold text-ink text-sm">Opsi Kurir Ekspedisi</span>
                         </div>
-                        <span class="text-xs" style="color:#6b7280;">Estimasi tiba 1-4 hari kerja Pulau Jawa &amp; Bali</span>
+                        <span class="text-xs" style="color:var(--color-muted);">Estimasi tiba 1-4 hari kerja Pulau Jawa &amp; Bali</span>
                     </div>
                     <div class="checkout-card-body">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -439,16 +439,16 @@
                                 <div class="flex items-start justify-between gap-2">
                                     <div>
                                         <div class="flex items-center gap-2 mb-1">
-                                            <span class="font-semibold text-[#1a1a1a] text-sm">JNE Reguler</span>
+                                            <span class="font-semibold text-ink text-sm">JNE Reguler</span>
                                             <span class="kurir-badge rekomendasi">Rekomendasi</span>
                                         </div>
-                                        <div class="text-xs" style="color:#6b7280;">Estimasi tiba 2-3 hari</div>
-                                        <div class="text-xs mt-0.5" style="color:#6b7280;">Tarif 2 hari: 1 kg</div>
+                                        <div class="text-xs" style="color:var(--color-muted);">Estimasi tiba 2-3 hari</div>
+                                        <div class="text-xs mt-0.5" style="color:var(--color-muted);">Tarif 2 hari: 1 kg</div>
                                     </div>
                                     <div class="text-right shrink-0">
-                                        <div class="font-montserrat font-bold" style="color:#1a1a1a;">Rp {{ number_format($tarif['jne'], 0, ',', '.') }}</div>
+                                        <div class="font-montserrat font-bold" style="color:var(--color-ink);">Rp {{ number_format($tarif['jne'], 0, ',', '.') }}</div>
                                         <div class="w-4 h-4 rounded-full border-2 mt-1 ml-auto transition-all"
-                                             :style="kurir === 'jne' ? 'border-color:#1a1a1a; background:#1a1a1a;' : 'border-color:#e5e7eb;'"></div>
+                                             :style="kurir === 'jne' ? 'border-color:var(--color-ink); background:var(--color-ink);' : 'border-color:var(--color-line);'"></div>
                                     </div>
                                 </div>
                             </label>
@@ -459,16 +459,16 @@
                                 <div class="flex items-start justify-between gap-2">
                                     <div>
                                         <div class="flex items-center gap-2 mb-1">
-                                            <span class="font-semibold text-[#1a1a1a] text-sm">SiCepat BEST</span>
+                                            <span class="font-semibold text-ink text-sm">SiCepat BEST</span>
                                             <span class="kurir-badge express">Express</span>
                                         </div>
-                                        <div class="text-xs" style="color:#6b7280;">Estimasi tiba 1-2 hari</div>
-                                        <div class="text-xs mt-0.5" style="color:#6b7280;">Tarif 2 hari: 1 kg</div>
+                                        <div class="text-xs" style="color:var(--color-muted);">Estimasi tiba 1-2 hari</div>
+                                        <div class="text-xs mt-0.5" style="color:var(--color-muted);">Tarif 2 hari: 1 kg</div>
                                     </div>
                                     <div class="text-right shrink-0">
-                                        <div class="font-montserrat font-bold" style="color:#1a1a1a;">Rp {{ number_format($tarif['sicepat'], 0, ',', '.') }}</div>
+                                        <div class="font-montserrat font-bold" style="color:var(--color-ink);">Rp {{ number_format($tarif['sicepat'], 0, ',', '.') }}</div>
                                         <div class="w-4 h-4 rounded-full border-2 mt-1 ml-auto transition-all"
-                                             :style="kurir === 'sicepat' ? 'border-color:#1a1a1a; background:#1a1a1a;' : 'border-color:#e5e7eb;'"></div>
+                                             :style="kurir === 'sicepat' ? 'border-color:var(--color-ink); background:var(--color-ink);' : 'border-color:var(--color-line);'"></div>
                                     </div>
                                 </div>
                             </label>
@@ -479,15 +479,15 @@
                                 <div class="flex items-start justify-between gap-2">
                                     <div>
                                         <div class="flex items-center gap-2 mb-1">
-                                            <span class="font-semibold text-[#1a1a1a] text-sm">J&amp;T Express</span>
+                                            <span class="font-semibold text-ink text-sm">J&amp;T Express</span>
                                         </div>
-                                        <div class="text-xs" style="color:#6b7280;">Estimasi tiba 2-3 hari</div>
-                                        <div class="text-xs mt-0.5" style="color:#6b7280;">Tarif 2 hari: 1 kg</div>
+                                        <div class="text-xs" style="color:var(--color-muted);">Estimasi tiba 2-3 hari</div>
+                                        <div class="text-xs mt-0.5" style="color:var(--color-muted);">Tarif 2 hari: 1 kg</div>
                                     </div>
                                     <div class="text-right shrink-0">
-                                        <div class="font-montserrat font-bold" style="color:#1a1a1a;">Rp {{ number_format($tarif['jt'], 0, ',', '.') }}</div>
+                                        <div class="font-montserrat font-bold" style="color:var(--color-ink);">Rp {{ number_format($tarif['jt'], 0, ',', '.') }}</div>
                                         <div class="w-4 h-4 rounded-full border-2 mt-1 ml-auto transition-all"
-                                             :style="kurir === 'jt' ? 'border-color:#1a1a1a; background:#1a1a1a;' : 'border-color:#e5e7eb;'"></div>
+                                             :style="kurir === 'jt' ? 'border-color:var(--color-ink); background:var(--color-ink);' : 'border-color:var(--color-line);'"></div>
                                     </div>
                                 </div>
                             </label>
@@ -498,23 +498,23 @@
                                 <div class="flex items-start justify-between gap-2">
                                     <div>
                                         <div class="flex items-center gap-2 mb-1">
-                                            <span class="font-semibold text-[#1a1a1a] text-sm">POS Kilat Khusus</span>
+                                            <span class="font-semibold text-ink text-sm">POS Kilat Khusus</span>
                                             <span class="kurir-badge ekonomis">Ekonomis</span>
                                         </div>
-                                        <div class="text-xs" style="color:#6b7280;">Estimasi tiba 2-4 hari</div>
-                                        <div class="text-xs mt-0.5" style="color:#6b7280;">Tarif Ekonomis</div>
+                                        <div class="text-xs" style="color:var(--color-muted);">Estimasi tiba 2-4 hari</div>
+                                        <div class="text-xs mt-0.5" style="color:var(--color-muted);">Tarif Ekonomis</div>
                                     </div>
                                     <div class="text-right shrink-0">
-                                        <div class="font-montserrat font-bold" style="color:#1a1a1a;">Rp {{ number_format($tarif['pos'], 0, ',', '.') }}</div>
+                                        <div class="font-montserrat font-bold" style="color:var(--color-ink);">Rp {{ number_format($tarif['pos'], 0, ',', '.') }}</div>
                                         <div class="w-4 h-4 rounded-full border-2 mt-1 ml-auto transition-all"
-                                             :style="kurir === 'pos' ? 'border-color:#1a1a1a; background:#1a1a1a;' : 'border-color:#e5e7eb;'"></div>
+                                             :style="kurir === 'pos' ? 'border-color:var(--color-ink); background:var(--color-ink);' : 'border-color:var(--color-line);'"></div>
                                     </div>
                                 </div>
                             </label>
 
                         </div>
 
-                        <p class="text-xs mt-3" style="color:#6b7280;">
+                        <p class="text-xs mt-3" style="color:var(--color-muted);">
                             <i class="fas fa-info-circle mr-1"></i>
                             Termasuk Asuransi Kerusakan Penjual &amp; Proteksi. Suka Kurir Kirim Garment Bandung.
                         </p>
@@ -526,10 +526,10 @@
                     <div class="checkout-card-header">
                         <div class="flex items-center">
                             <span class="card-step-num">3</span>
-                            <span class="font-montserrat font-semibold text-[#1a1a1a] text-sm">Metode Pembayaran</span>
+                            <span class="font-montserrat font-semibold text-ink text-sm">Metode Pembayaran</span>
                         </div>
                         <span class="text-xs px-2 py-1 rounded-md"
-                              style="background:rgba(22,163,74,0.08); color:#16a34a; border:1px solid rgba(22,163,74,0.2); font-size:10px; font-weight:600;">
+                              style="background:rgba(22,163,74,0.08); color:var(--color-success); border:1px solid rgba(22,163,74,0.2); font-size:10px; font-weight:600;">
                             MANUAL TRANSFER
                         </span>
                     </div>
@@ -541,19 +541,19 @@
                             <div class="flex items-center justify-between">
                                 <div class="flex items-center gap-3">
                                     <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
-                                         style="background:#ffffff; border:1px solid #e5e7eb;">
-                                        <i class="fas fa-qrcode" style="color:#1a1a1a; font-size:16px;"></i>
+                                         style="background:#ffffff; border:1px solid var(--color-line);">
+                                        <i class="fas fa-qrcode" style="color:var(--color-ink); font-size:16px;"></i>
                                     </div>
                                     <div>
                                         <div class="flex items-center gap-2">
-                                            <span class="font-semibold text-[#1a1a1a] text-sm">QRIS (DANA, GoPay, OVO, ShopeePay)</span>
+                                            <span class="font-semibold text-ink text-sm">QRIS (DANA, GoPay, OVO, ShopeePay)</span>
                                             <span class="pay-badge-instant">Instant</span>
                                         </div>
-                                        <p class="text-xs mt-0.5" style="color:#6b7280;">Scan QR code pakai aplikasi e-wallet</p>
+                                        <p class="text-xs mt-0.5" style="color:var(--color-muted);">Scan QR code pakai aplikasi e-wallet</p>
                                     </div>
                                 </div>
                                 <div class="w-5 h-5 rounded-full border-2 shrink-0 transition-all"
-                                     :style="payment === 'qris' ? 'border-color:#1a1a1a; background:#1a1a1a;' : 'border-color:#e5e7eb;'"></div>
+                                     :style="payment === 'qris' ? 'border-color:var(--color-ink); background:var(--color-ink);' : 'border-color:var(--color-line);'"></div>
                             </div>
                         </label>
 
@@ -562,12 +562,12 @@
                              x-transition:enter="transition ease-out duration-200"
                              x-transition:enter-start="opacity-0 translate-y-2"
                              x-transition:enter-end="opacity-100 translate-y-0"
-                             style="background:#f5f5f5; border:1px solid #e5e7eb; border-radius:10px; padding:20px; margin-top:4px; margin-bottom:10px;">
-                            <h4 class="font-semibold text-[#1a1a1a] text-sm mb-4 text-center">Scan QR Code untuk Bayar:</h4>
+                             style="background:var(--color-surface-muted); border:1px solid var(--color-line); border-radius:10px; padding:20px; margin-top:4px; margin-bottom:10px;">
+                            <h4 class="font-semibold text-ink text-sm mb-4 text-center">Scan QR Code untuk Bayar:</h4>
 
                             {{-- QR DANA --}}
                             <div class="flex justify-center mb-4">
-                                <div style="background:#ffffff; padding:16px; border-radius:10px; border:2px solid #e5e7eb; display:inline-block;">
+                                <div style="background:#ffffff; padding:16px; border-radius:10px; border:2px solid var(--color-line); display:inline-block;">
                                     <img src="{{ asset('images/qris-dana.png') }}"
                                          alt="QRIS DANA"
                                          style="width:200px; height:200px; object-fit:contain; display:block;"
@@ -575,22 +575,22 @@
                                 </div>
                             </div>
 
-                            <p class="text-xs text-center mb-4" style="color:#6b7280;">
+                            <p class="text-xs text-center mb-4" style="color:var(--color-muted);">
                                 Scan pakai DANA, GoPay, OVO, ShopeePay, atau m-Banking
                             </p>
 
                             {{-- Upload bukti QRIS --}}
-                            <div style="border-top:1px solid #e5e7eb; padding-top:16px;">
+                            <div style="border-top:1px solid var(--color-line); padding-top:16px;">
                                 <label class="form-label">
                                     Upload Bukti Pembayaran <span>*</span>
                                 </label>
                                 {{-- disabled saat metode lain dipilih: tidak divalidasi & tidak ikut terkirim --}}
                                 <input type="file" name="bukti" accept="image/jpeg,image/png,image/jpg"
                                        class="w-full text-sm"
-                                       style="color:#6b7280; cursor:pointer;"
+                                       style="color:var(--color-muted); cursor:pointer;"
                                        x-bind:disabled="payment !== 'qris'"
                                        required>
-                                <p class="text-xs mt-1" style="color:#9ca3af;">Format: JPG, PNG. Maks 2MB.</p>
+                                <p class="text-xs mt-1" style="color:var(--color-subtle);">Format: JPG, PNG. Maks 2MB.</p>
                             </div>
                         </div>
 
@@ -600,16 +600,16 @@
                             <div class="flex items-center justify-between">
                                 <div class="flex items-center gap-3">
                                     <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
-                                         style="background:#ffffff; border:1px solid #e5e7eb;">
-                                        <i class="fas fa-university" style="color:#6b7280; font-size:14px;"></i>
+                                         style="background:#ffffff; border:1px solid var(--color-line);">
+                                        <i class="fas fa-university" style="color:var(--color-muted); font-size:14px;"></i>
                                     </div>
                                     <div>
-                                        <span class="font-semibold text-[#1a1a1a] text-sm">Transfer Bank</span>
-                                        <p class="text-xs mt-0.5" style="color:#6b7280;">SeaBank · 901339829925 a/n Saepudin</p>
+                                        <span class="font-semibold text-ink text-sm">Transfer Bank</span>
+                                        <p class="text-xs mt-0.5" style="color:var(--color-muted);">SeaBank · 901339829925 a/n Saepudin</p>
                                     </div>
                                 </div>
                                 <div class="w-5 h-5 rounded-full border-2 shrink-0 transition-all"
-                                     :style="payment === 'transfer' ? 'border-color:#1a1a1a; background:#1a1a1a;' : 'border-color:#e5e7eb;'"></div>
+                                     :style="payment === 'transfer' ? 'border-color:var(--color-ink); background:var(--color-ink);' : 'border-color:var(--color-line);'"></div>
                             </div>
                         </label>
 
@@ -618,47 +618,47 @@
                              x-transition:enter="transition ease-out duration-200"
                              x-transition:enter-start="opacity-0 translate-y-2"
                              x-transition:enter-end="opacity-100 translate-y-0"
-                             style="background:#f5f5f5; border:1px solid #e5e7eb; border-radius:10px; padding:20px; margin-top:4px; margin-bottom:10px;">
+                             style="background:var(--color-surface-muted); border:1px solid var(--color-line); border-radius:10px; padding:20px; margin-top:4px; margin-bottom:10px;">
                             <div class="flex items-center gap-2 mb-3">
-                                <i class="fas fa-university" style="color:#1a1a1a; font-size:12px;"></i>
-                                <span style="font-size:11px; font-weight:700; color:#1a1a1a; letter-spacing:0.05em; text-transform:uppercase;">Rekening Tujuan Transfer</span>
+                                <i class="fas fa-university" style="color:var(--color-ink); font-size:12px;"></i>
+                                <span style="font-size:11px; font-weight:700; color:var(--color-ink); letter-spacing:0.05em; text-transform:uppercase;">Rekening Tujuan Transfer</span>
                             </div>
 
-                            <div style="background:#ffffff; border:1px solid #e5e7eb; border-radius:8px; overflow:hidden; margin-bottom:12px;">
+                            <div style="background:#ffffff; border:1px solid var(--color-line); border-radius:8px; overflow:hidden; margin-bottom:12px;">
                                 <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 14px; border-bottom:1px solid #f3f4f6;">
-                                    <span style="font-size:13px; color:#6b7280;">Bank</span>
-                                    <span style="font-size:13px; font-weight:600; color:#1a1a1a;">SeaBank</span>
+                                    <span style="font-size:13px; color:var(--color-muted);">Bank</span>
+                                    <span style="font-size:13px; font-weight:600; color:var(--color-ink);">SeaBank</span>
                                 </div>
                                 <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 14px; border-bottom:1px solid #f3f4f6;">
-                                    <span style="font-size:13px; color:#6b7280;">No. Rekening</span>
+                                    <span style="font-size:13px; color:var(--color-muted);">No. Rekening</span>
                                     <div style="display:flex; align-items:center; gap:8px;">
-                                        <span style="font-family:monospace; font-size:14px; font-weight:700; color:#1a1a1a;" id="norek-fisik">901339829925</span>
+                                        <span style="font-family:monospace; font-size:14px; font-weight:700; color:var(--color-ink);" id="norek-fisik">901339829925</span>
                                         <button type="button" onclick="copyNorek('norek-fisik')"
                                                 title="Copy no. rekening"
-                                                style="width:28px; height:28px; border-radius:6px; background:#f5f5f5; border:1px solid #e5e7eb; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all 0.15s;"
+                                                style="width:28px; height:28px; border-radius:6px; background:var(--color-surface-muted); border:1px solid var(--color-line); cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all 0.15s;"
                                                 onmouseover="this.style.borderColor='#9ca3af';"
                                                 onmouseout="this.style.borderColor='#e5e7eb';">
-                                            <i class="fas fa-copy" style="color:#6b7280; font-size:11px;"></i>
+                                            <i class="fas fa-copy" style="color:var(--color-muted); font-size:11px;"></i>
                                         </button>
                                     </div>
                                 </div>
                                 <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 14px;">
-                                    <span style="font-size:13px; color:#6b7280;">Atas Nama</span>
-                                    <span style="font-size:13px; font-weight:600; color:#1a1a1a;">Saepudin</span>
+                                    <span style="font-size:13px; color:var(--color-muted);">Atas Nama</span>
+                                    <span style="font-size:13px; font-weight:600; color:var(--color-ink);">Saepudin</span>
                                 </div>
                             </div>
 
                             {{-- Upload bukti transfer --}}
-                            <div style="border-top:1px solid #e5e7eb; padding-top:16px;">
+                            <div style="border-top:1px solid var(--color-line); padding-top:16px;">
                                 <label class="form-label">
                                     Upload Bukti Transfer <span>*</span>
                                 </label>
                                 <input type="file" name="bukti" accept="image/jpeg,image/png,image/jpg"
                                        class="w-full text-sm"
-                                       style="color:#6b7280; cursor:pointer;"
+                                       style="color:var(--color-muted); cursor:pointer;"
                                        x-bind:disabled="payment !== 'transfer'"
                                        required>
-                                <p class="text-xs mt-1" style="color:#9ca3af;">Format: JPG, PNG. Maks 2MB.</p>
+                                <p class="text-xs mt-1" style="color:var(--color-subtle);">Format: JPG, PNG. Maks 2MB.</p>
                             </div>
                         </div>
 
@@ -668,16 +668,16 @@
                             <div class="flex items-center justify-between">
                                 <div class="flex items-center gap-3">
                                     <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
-                                         style="background:#ffffff; border:1px solid #e5e7eb;">
-                                        <i class="fas fa-money-bill-wave" style="color:#6b7280; font-size:13px;"></i>
+                                         style="background:#ffffff; border:1px solid var(--color-line);">
+                                        <i class="fas fa-money-bill-wave" style="color:var(--color-muted); font-size:13px;"></i>
                                     </div>
                                     <div>
-                                        <span class="font-semibold text-[#1a1a1a] text-sm">COD (Bayar di Tempat)</span>
-                                        <p class="text-xs mt-0.5" style="color:#6b7280;">Khusus produk fisik · Bayar saat barang diterima</p>
+                                        <span class="font-semibold text-ink text-sm">COD (Bayar di Tempat)</span>
+                                        <p class="text-xs mt-0.5" style="color:var(--color-muted);">Khusus produk fisik · Bayar saat barang diterima</p>
                                     </div>
                                 </div>
                                 <div class="w-5 h-5 rounded-full border-2 shrink-0 transition-all"
-                                     :style="payment === 'cod' ? 'border-color:#1a1a1a; background:#1a1a1a;' : 'border-color:#e5e7eb;'"></div>
+                                     :style="payment === 'cod' ? 'border-color:var(--color-ink); background:var(--color-ink);' : 'border-color:var(--color-line);'"></div>
                             </div>
                         </label>
 
@@ -687,7 +687,7 @@
                              x-transition:enter-start="opacity-0 translate-y-2"
                              x-transition:enter-end="opacity-100 translate-y-0"
                              style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:10px; padding:14px 16px; margin-top:4px; display:flex; align-items:flex-start; gap:10px;">
-                            <i class="fas fa-truck" style="color:#16a34a; font-size:13px; margin-top:2px; flex-shrink:0;"></i>
+                            <i class="fas fa-truck" style="color:var(--color-success); font-size:13px; margin-top:2px; flex-shrink:0;"></i>
                             <p style="font-size:13px; color:#166534; line-height:1.6;">
                                 Pesanan akan langsung diproses. Kamu cukup bayar saat barang tiba — tidak perlu upload bukti apapun.
                             </p>
@@ -705,12 +705,12 @@
                 <div class="summary-card">
 
                     {{-- Header --}}
-                    <div class="flex items-center justify-between mb-5" style="border-bottom:1px solid #e5e7eb; padding-bottom:14px;">
-                        <h2 class="font-montserrat font-bold text-[#1a1a1a] text-sm uppercase tracking-wide">
+                    <div class="flex items-center justify-between mb-5" style="border-bottom:1px solid var(--color-line); padding-bottom:14px;">
+                        <h2 class="font-montserrat font-bold text-ink text-sm uppercase tracking-wide">
                             Ringkasan Pesanan
                         </h2>
                         <span class="text-xs px-2 py-1 rounded-md"
-                              style="background:#f5f5f5; border:1px solid #e5e7eb; color:#333333;">
+                              style="background:var(--color-surface-muted); border:1px solid var(--color-line); color:var(--color-ink-soft);">
                             Fisik · {{ $keranjang->count() }} item
                         </span>
                     </div>
@@ -725,17 +725,17 @@
                         @endphp
                         <div class="summary-item">
                             <div class="w-10 h-10 rounded-lg shrink-0 overflow-hidden"
-                                 style="background:#f5f5f5; border:1px solid #e5e7eb;">
+                                 style="background:var(--color-surface-muted); border:1px solid var(--color-line);">
                                 <img src="{{ $imgSrc }}"
                                      class="w-full h-full object-cover" alt="{{ $item->produk->nama_produk }}"
                                      onerror="this.src='https://via.placeholder.com/40x40/f5f5f5/6b7280?text=P'">
                             </div>
                             <div class="flex-1 min-w-0">
-                                <p class="text-sm font-medium text-[#1a1a1a] leading-snug truncate">{{ $item->produk->nama_produk }}</p>
-                                <p class="text-xs mt-0.5" style="color:#6b7280;">Qty: {{ $item->jumlah }}</p>
+                                <p class="text-sm font-medium text-ink leading-snug truncate">{{ $item->produk->nama_produk }}</p>
+                                <p class="text-xs mt-0.5" style="color:var(--color-muted);">Qty: {{ $item->jumlah }}</p>
                             </div>
                             <div class="shrink-0 text-right">
-                                <span class="text-sm font-semibold" style="color:#1a1a1a;">
+                                <span class="text-sm font-semibold" style="color:var(--color-ink);">
                                     Rp {{ number_format($item->produk->harga * $item->jumlah, 0, ',', '.') }}
                                 </span>
                             </div>
@@ -744,33 +744,33 @@
                     </div>
 
                     {{-- Summary rows --}}
-                    <div style="border-top:1px solid #e5e7eb;">
+                    <div style="border-top:1px solid var(--color-line);">
                         <div class="summary-row">
-                            <span style="color:#6b7280;">Subtotal Pola Fisik</span>
-                            <span class="font-medium" style="color:#1a1a1a;">Rp {{ number_format($subtotal, 0, ',', '.') }}</span>
+                            <span style="color:var(--color-muted);">Subtotal Pola Fisik</span>
+                            <span class="font-medium" style="color:var(--color-ink);">Rp {{ number_format($subtotal, 0, ',', '.') }}</span>
                         </div>
                         <div class="summary-row">
-                            <span style="color:#6b7280;">Diskon Bundle Taller</span>
-                            <span style="color:#16a34a; font-weight:600; font-size:12px;">Rp 0</span>
+                            <span style="color:var(--color-muted);">Diskon Bundle Taller</span>
+                            <span style="color:var(--color-success); font-weight:600; font-size:12px;">Rp 0</span>
                         </div>
                         <div class="summary-row" x-show="kurir !== ''">
-                            <span style="color:#6b7280;" x-text="'Ongkir ' + nama[kurir]">Ongkir JNE Reguler</span>
-                            <span class="font-medium" style="color:#1a1a1a;" x-text="rp(tarif[kurir])">Rp {{ number_format($ongkir, 0, ',', '.') }}</span>
+                            <span style="color:var(--color-muted);" x-text="'Ongkir ' + nama[kurir]">Ongkir JNE Reguler</span>
+                            <span class="font-medium" style="color:var(--color-ink);" x-text="rp(tarif[kurir])">Rp {{ number_format($ongkir, 0, ',', '.') }}</span>
                         </div>
                         <div class="summary-row">
-                            <span style="color:#6b7280;">Biaya Proteksi Packing Hard Tube</span>
-                            <span style="color:#16a34a; font-weight:600; font-size:12px;">GRATIS (RP 0)</span>
+                            <span style="color:var(--color-muted);">Biaya Proteksi Packing Hard Tube</span>
+                            <span style="color:var(--color-success); font-weight:600; font-size:12px;">GRATIS (RP 0)</span>
                         </div>
                     </div>
 
                     {{-- Total --}}
                     <div class="flex items-baseline justify-between mt-4 pt-4"
-                         style="border-top:1px solid #e5e7eb;">
+                         style="border-top:1px solid var(--color-line);">
                         <div>
-                            <div class="text-xs mb-1" style="color:#6b7280;">Total Tagihan Bersih</div>
-                            <div class="text-xs" style="color:#6b7280;">Sudah termasuk PPN 11%</div>
+                            <div class="text-xs mb-1" style="color:var(--color-muted);">Total Tagihan Bersih</div>
+                            <div class="text-xs" style="color:var(--color-muted);">Sudah termasuk PPN 11%</div>
                         </div>
-                        <div class="font-montserrat font-bold text-3xl" style="color:#1a1a1a;" x-text="rp({{ (int) $subtotal }} + tarif[kurir])">
+                        <div class="font-montserrat font-bold text-3xl" style="color:var(--color-ink);" x-text="rp({{ (int) $subtotal }} + tarif[kurir])">
                             Rp {{ number_format($total, 0, ',', '.') }}
                         </div>
                     </div>
@@ -778,7 +778,7 @@
                     {{-- CTA --}}
                     <div class="mt-6">
                         @if(session('error') || $errors->any())
-                        <div class="mb-3 p-3 rounded-lg text-xs" style="background:#fef2f2; border:1px solid #fecaca; color:#dc2626;">
+                        <div class="mb-3 p-3 rounded-lg text-xs" style="background:#fef2f2; border:1px solid #fecaca; color:var(--color-danger);">
                             <i class="fas fa-exclamation-circle mr-1.5"></i>{{ session('error') ?? $errors->first() }}
                         </div>
                         @endif
@@ -792,13 +792,13 @@
 
                     {{-- Trust --}}
                     <div class="trust-badge">
-                        <i class="fas fa-shield-alt" style="color:#333333; font-size:12px;"></i>
-                        <span class="text-xs" style="color:#6b7280;">Bukti bayar dicek manual oleh admin</span>
+                        <i class="fas fa-shield-alt" style="color:var(--color-ink-soft); font-size:12px;"></i>
+                        <span class="text-xs" style="color:var(--color-muted);">Bukti bayar dicek manual oleh admin</span>
                     </div>
 
                     {{-- Back to cart --}}
                     <div class="mt-4 text-center">
-                        <a href="{{ route('keranjang') }}" class="text-xs hover:text-[#1a1a1a] transition-colors" style="color:#6b7280;">
+                        <a href="{{ route('keranjang') }}" class="text-xs hover:text-ink transition-colors" style="color:var(--color-muted);">
                             <i class="fas fa-arrow-left mr-1" style="font-size:9px;"></i> Kembali ke Keranjang
                         </a>
                     </div>

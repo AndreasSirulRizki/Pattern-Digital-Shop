@@ -215,10 +215,10 @@
                 </div>
 
                 {{-- Headline --}}
-                <h1 class="font-montserrat font-bold text-[#1a1a1a] leading-tight mb-5"
+                <h1 class="font-montserrat font-bold text-ink leading-tight mb-5"
                     style="font-size: clamp(2rem, 4vw, 3.25rem);">
                     Pola Jahit Presisi untuk
-                    <span style="background: linear-gradient(135deg, #1a1a1a, #555555, #333333);
+                    <span style="background: linear-gradient(135deg, var(--color-ink), #555555, var(--color-ink-soft));
                                  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
                                  background-clip: text;">
                         Kreativitas Tanpa Batas
@@ -226,7 +226,7 @@
                 </h1>
 
                 {{-- Subheadline --}}
-                <p class="text-base leading-relaxed mb-8" style="color: #6b7280; max-width: 500px;">
+                <p class="text-base leading-relaxed mb-8" style="color: var(--color-muted); max-width: 500px;">
                     Solusi andalan untuk penjahit, mahasiswa, dan pengrajin garment dalam menemukan
                     pola berkualitas tinggi untuk karya tak terbatas.
                 </p>
@@ -249,16 +249,16 @@
                 {{-- Stats --}}
                 <div class="flex gap-3">
                     <div class="stat-item text-center">
-                        <div class="font-montserrat font-bold text-[#1a1a1a] text-xl mb-0.5">15.000+</div>
-                        <div class="text-xs" style="color: #6b7280;">Pola Terjual</div>
+                        <div class="font-montserrat font-bold text-ink text-xl mb-0.5">15.000+</div>
+                        <div class="text-xs" style="color: var(--color-muted);">Pola Terjual</div>
                     </div>
                     <div class="stat-item text-center">
-                        <div class="font-montserrat font-bold text-[#1a1a1a] text-xl mb-0.5">99.8%</div>
-                        <div class="text-xs" style="color: #6b7280;">Kepuasan</div>
+                        <div class="font-montserrat font-bold text-ink text-xl mb-0.5">99.8%</div>
+                        <div class="text-xs" style="color: var(--color-muted);">Kepuasan</div>
                     </div>
                     <div class="stat-item text-center">
-                        <div class="font-montserrat font-bold text-[#1a1a1a] text-xl mb-0.5">24/7</div>
-                        <div class="text-xs" style="color: #6b7280;">Layanan</div>
+                        <div class="font-montserrat font-bold text-ink text-xl mb-0.5">24/7</div>
+                        <div class="text-xs" style="color: var(--color-muted);">Layanan</div>
                     </div>
                 </div>
             </div>
@@ -273,7 +273,7 @@
                     <div class="flex items-center justify-between">
                         <div>
                             <div class="text-white font-semibold text-sm font-montserrat">Industri Garment Terpercaya</div>
-                            <div class="text-xs mt-0.5" style="color: #d1d5db;">Ribuan pengrajin sudah bergabung</div>
+                            <div class="text-xs mt-0.5" style="color: var(--color-line-strong);">Ribuan pengrajin sudah bergabung</div>
                         </div>
                         <div class="flex -space-x-2">
                             @foreach(['bg-blue-500','bg-emerald-500','bg-violet-500','bg-amber-500'] as $color)
@@ -282,7 +282,7 @@
                             </div>
                             @endforeach
                             <div class="w-7 h-7 rounded-full border-2 border-white flex items-center justify-center text-white font-bold"
-                                 style="background: #1a1a1a; font-size: 8px;">+</div>
+                                 style="background: var(--color-ink); font-size: 8px;">+</div>
                         </div>
                     </div>
                 </div>
@@ -292,7 +292,7 @@
 </section>
 
 {{-- Divider --}}
-<div style="background: linear-gradient(90deg, transparent, #e5e7eb, transparent); height: 1px;"></div>
+<div style="background: linear-gradient(90deg, transparent, var(--color-line), transparent); height: 1px;"></div>
 
 {{-- ═══════════════════════════════════════════════
      PRODUK TERBARU
@@ -308,10 +308,10 @@
                     <i class="fas fa-fire" style="color: #ef4444; font-size: 10px;"></i>
                     Pilihan Terbaik
                 </div>
-                <h2 class="font-montserrat font-bold text-[#1a1a1a] mb-2" style="font-size: 2rem;">
+                <h2 class="font-montserrat font-bold text-ink mb-2" style="font-size: 2rem;">
                     Produk Terbaru
                 </h2>
-                <p class="text-sm" style="color: #6b7280; max-width: 440px;">
+                <p class="text-sm" style="color: var(--color-muted); max-width: 440px;">
                     Temukan pola jahit pilihan kami untuk kebutuhan kreasi Anda, tersedia dalam format fisik maupun digital.
                 </p>
             </div>
@@ -367,15 +367,15 @@
 
                     @if($item->tipe === 'fisik')
                     <div class="flex items-center gap-1.5">
-                        <i class="fas fa-box-open" style="color: #9ca3af; font-size: 10px;"></i>
-                        <span style="color: #9ca3af; font-size: 12px; font-family: 'Inter', sans-serif;">
+                        <i class="fas fa-box-open" style="color: var(--color-subtle); font-size: 10px;"></i>
+                        <span style="color: var(--color-subtle); font-size: 12px; font-family: 'Inter', sans-serif;">
                             Stok: {{ $item->stok }} pcs
                         </span>
                     </div>
                     @else
                     <div class="flex items-center gap-1.5">
-                        <i class="fas fa-download" style="color: #9ca3af; font-size: 10px;"></i>
-                        <span style="color: #9ca3af; font-size: 12px; font-family: 'Inter', sans-serif;">
+                        <i class="fas fa-download" style="color: var(--color-subtle); font-size: 10px;"></i>
+                        <span style="color: var(--color-subtle); font-size: 12px; font-family: 'Inter', sans-serif;">
                             Download instan
                         </span>
                     </div>
@@ -393,8 +393,8 @@
                 </div>
             </div>
             @empty
-            <div class="col-span-4 py-20 text-center" style="color: #9ca3af;">
-                <i class="fas fa-box-open text-4xl mb-4 block" style="color: #d1d5db;"></i>
+            <div class="col-span-4 py-20 text-center" style="color: var(--color-subtle);">
+                <i class="fas fa-box-open text-4xl mb-4 block" style="color: var(--color-line-strong);"></i>
                 <p class="font-montserrat">Belum ada produk tersedia.</p>
             </div>
             @endforelse
@@ -404,12 +404,12 @@
         <div class="cta-banner mt-10 px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div class="flex items-center gap-4">
                 <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
-                     style="background: #f5f5f5; border: 1px solid #e5e7eb;">
-                    <i class="fas fa-tags" style="color: #1a1a1a; font-size: 14px;"></i>
+                     style="background: var(--color-surface-muted); border: 1px solid var(--color-line);">
+                    <i class="fas fa-tags" style="color: var(--color-ink); font-size: 14px;"></i>
                 </div>
                 <div>
-                    <p class="font-montserrat font-semibold text-[#1a1a1a] text-sm">Butuh Pola Custom Sesuai Desain Sendiri?</p>
-                    <p class="text-xs mt-0.5" style="color: #6b7280;">Layanan print-on-demand (POD) tersedia untuk pemesanan dalam jumlah besar.</p>
+                    <p class="font-montserrat font-semibold text-ink text-sm">Butuh Pola Custom Sesuai Desain Sendiri?</p>
+                    <p class="text-xs mt-0.5" style="color: var(--color-muted);">Layanan print-on-demand (POD) tersedia untuk pemesanan dalam jumlah besar.</p>
                 </div>
             </div>
             <a href="#kontak" class="btn-primary px-5 py-2.5 text-sm font-semibold whitespace-nowrap shrink-0 gap-2">
@@ -421,7 +421,7 @@
 </section>
 
 {{-- Divider --}}
-<div style="background: linear-gradient(90deg, transparent, #e5e7eb, transparent); height: 1px;"></div>
+<div style="background: linear-gradient(90deg, transparent, var(--color-line), transparent); height: 1px;"></div>
 
 {{-- ═══════════════════════════════════════════════
      KENAPA PESAN DI SINI
@@ -432,13 +432,13 @@
         {{-- Header --}}
         <div class="text-center mb-14">
             <div class="section-label mb-4" style="display: inline-flex;">
-                <i class="fas fa-shield-alt" style="color: #1a1a1a; font-size: 10px;"></i>
+                <i class="fas fa-shield-alt" style="color: var(--color-ink); font-size: 10px;"></i>
                 Keunggulan Kami
             </div>
-            <h2 class="font-montserrat font-bold text-[#1a1a1a] mb-4" style="font-size: clamp(1.6rem, 3vw, 2.5rem); max-width: 600px; margin-left: auto; margin-right: auto;">
+            <h2 class="font-montserrat font-bold text-ink mb-4" style="font-size: clamp(1.6rem, 3vw, 2.5rem); max-width: 600px; margin-left: auto; margin-right: auto;">
                 Standar Tertinggi untuk Hasil Jahitan Sempurna
             </h2>
-            <p class="text-base leading-relaxed" style="color: #6b7280; max-width: 520px; margin: 0 auto;">
+            <p class="text-base leading-relaxed" style="color: var(--color-muted); max-width: 520px; margin: 0 auto;">
                 Setiap pola dibuat dengan teliti dan presisi, menggunakan referensi material ukuran industri biar hasil jahitanmu selalu optimal.
             </p>
         </div>
@@ -449,12 +449,12 @@
             {{-- Card 1 --}}
             <div class="why-card">
                 <div class="why-icon-wrap">
-                    <i class="fas fa-ruler-combined" style="color: #1a1a1a; font-size: 22px;"></i>
+                    <i class="fas fa-ruler-combined" style="color: var(--color-ink); font-size: 22px;"></i>
                 </div>
-                <h3 class="font-montserrat font-bold text-[#1a1a1a] text-lg mb-3">
+                <h3 class="font-montserrat font-bold text-ink text-lg mb-3">
                     Kualitas Pola Presisi
                 </h3>
-                <p class="text-sm leading-relaxed mb-5" style="color: #6b7280;">
+                <p class="text-sm leading-relaxed mb-5" style="color: var(--color-muted);">
                     Dibuat oleh desainer garment berpengalaman dengan standar industri yang ketat. Setiap detail ukuran diverifikasi untuk hasil jahit yang akurat dan presisi.
                 </p>
                 <div class="space-y-2">
@@ -467,12 +467,12 @@
             {{-- Card 2 --}}
             <div class="why-card">
                 <div class="why-icon-wrap">
-                    <i class="fas fa-shipping-fast" style="color: #1a1a1a; font-size: 22px;"></i>
+                    <i class="fas fa-shipping-fast" style="color: var(--color-ink); font-size: 22px;"></i>
                 </div>
-                <h3 class="font-montserrat font-bold text-[#1a1a1a] text-lg mb-3">
+                <h3 class="font-montserrat font-bold text-ink text-lg mb-3">
                     Pengiriman Cepat
                 </h3>
-                <p class="text-sm leading-relaxed mb-5" style="color: #6b7280;">
+                <p class="text-sm leading-relaxed mb-5" style="color: var(--color-muted);">
                     Pola fisik dikirim via kurir terpercaya. Pola digital tersedia langsung setelah pembayaran selesai — download instan ke perangkat kamu.
                 </p>
                 <div class="space-y-2">
@@ -485,12 +485,12 @@
             {{-- Card 3 --}}
             <div class="why-card">
                 <div class="why-icon-wrap">
-                    <i class="fas fa-shield-alt" style="color: #1a1a1a; font-size: 22px;"></i>
+                    <i class="fas fa-shield-alt" style="color: var(--color-ink); font-size: 22px;"></i>
                 </div>
-                <h3 class="font-montserrat font-bold text-[#1a1a1a] text-lg mb-3">
+                <h3 class="font-montserrat font-bold text-ink text-lg mb-3">
                     Pembayaran Aman
                 </h3>
-                <p class="text-sm leading-relaxed mb-5" style="color: #6b7280;">
+                <p class="text-sm leading-relaxed mb-5" style="color: var(--color-muted);">
                     Transaksi dilindungi dengan enkripsi SSL dan diproses melalui payment gateway terpercaya. Uang kamu aman, kami jamin 100%.
                 </p>
                 <div class="space-y-2">
@@ -503,7 +503,7 @@
 
         {{-- Bottom trust indicators --}}
         <div class="flex flex-wrap items-center justify-center gap-6 pt-6"
-             style="border-top: 1px solid #e5e7eb;">
+             style="border-top: 1px solid var(--color-line);">
             @foreach([
                 ['fas fa-star', '#f59e0b', '4.9/5 Rating', '1.200+ ulasan'],
                 ['fas fa-users', '#3b82f6', '15.000+ Pelanggan', 'Aktif berbelanja'],
@@ -511,14 +511,14 @@
                 ['fas fa-headset', '#22c55e', 'Support 24/7', 'Siap membantu'],
             ] as [$icon, $color, $title, $sub])
             <div class="flex items-center gap-3 px-4 py-3"
-                 style="background: #ffffff; border: 1px solid #e5e7eb; border-radius: 10px; min-width: 160px; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
+                 style="background: #ffffff; border: 1px solid var(--color-line); border-radius: 10px; min-width: 160px; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
                 <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
-                     style="background: #f5f5f5; border: 1px solid #e5e7eb;">
+                     style="background: var(--color-surface-muted); border: 1px solid var(--color-line);">
                     <i class="{{ $icon }}" style="color: {{ $color }}; font-size: 14px;"></i>
                 </div>
                 <div>
-                    <div class="font-montserrat font-semibold text-[#1a1a1a] text-sm">{{ $title }}</div>
-                    <div class="text-xs" style="color: #6b7280;">{{ $sub }}</div>
+                    <div class="font-montserrat font-semibold text-ink text-sm">{{ $title }}</div>
+                    <div class="text-xs" style="color: var(--color-muted);">{{ $sub }}</div>
                 </div>
             </div>
             @endforeach

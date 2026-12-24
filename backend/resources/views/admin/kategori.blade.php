@@ -149,8 +149,8 @@
 {{-- ══════════════════════════════════════ --}}
 <div class="flex items-center justify-between mb-6">
     <div>
-        <h1 class="text-xl font-bold text-[#1a1a1a]" style="font-family:'Montserrat',sans-serif;">Kelola Kategori</h1>
-        <p class="text-xs mt-0.5" style="color:#9ca3af;">
+        <h1 class="text-xl font-bold text-ink" style="font-family:'Montserrat',sans-serif;">Kelola Kategori</h1>
+        <p class="text-xs mt-0.5" style="color:var(--color-subtle);">
             Total {{ $kategori->total() }} kategori terdaftar
         </p>
     </div>
@@ -167,9 +167,9 @@
 @if(session('success'))
 <div id="flash-success"
      style="background:rgba(34,197,94,0.08); border:1px solid rgba(34,197,94,0.25); border-radius:10px; padding:12px 16px; margin-bottom:20px; display:flex; align-items:center; gap:10px;">
-    <i class="fas fa-check-circle" style="color:#16a34a; font-size:14px; flex-shrink:0;"></i>
+    <i class="fas fa-check-circle" style="color:var(--color-success); font-size:14px; flex-shrink:0;"></i>
     <span style="font-size:13px; color:#15803d; font-weight:500;">{{ session('success') }}</span>
-    <button onclick="this.parentElement.remove()" style="margin-left:auto; color:#9ca3af; background:none; border:none; cursor:pointer; font-size:14px;">
+    <button onclick="this.parentElement.remove()" style="margin-left:auto; color:var(--color-subtle); background:none; border:none; cursor:pointer; font-size:14px;">
         <i class="fas fa-times"></i>
     </button>
 </div>
@@ -178,9 +178,9 @@
 @if(session('error'))
 <div id="flash-error"
      style="background:rgba(239,68,68,0.07); border:1px solid rgba(239,68,68,0.22); border-radius:10px; padding:12px 16px; margin-bottom:20px; display:flex; align-items:center; gap:10px;">
-    <i class="fas fa-exclamation-circle" style="color:#dc2626; font-size:14px; flex-shrink:0;"></i>
-    <span style="font-size:13px; color:#dc2626; font-weight:500;">{{ session('error') }}</span>
-    <button onclick="this.parentElement.remove()" style="margin-left:auto; color:#9ca3af; background:none; border:none; cursor:pointer; font-size:14px;">
+    <i class="fas fa-exclamation-circle" style="color:var(--color-danger); font-size:14px; flex-shrink:0;"></i>
+    <span style="font-size:13px; color:var(--color-danger); font-weight:500;">{{ session('error') }}</span>
+    <button onclick="this.parentElement.remove()" style="margin-left:auto; color:var(--color-subtle); background:none; border:none; cursor:pointer; font-size:14px;">
         <i class="fas fa-times"></i>
     </button>
 </div>
@@ -189,12 +189,12 @@
 {{-- ══════════════════════════════════════ --}}
 {{-- CARD UTAMA                            --}}
 {{-- ══════════════════════════════════════ --}}
-<div style="background:#ffffff; border:1px solid #e5e7eb; border-radius:12px; overflow:hidden; box-shadow:0 1px 6px rgba(0,0,0,0.04);">
+<div style="background:#ffffff; border:1px solid var(--color-line); border-radius:12px; overflow:hidden; box-shadow:0 1px 6px rgba(0,0,0,0.04);">
 
     {{-- Toolbar: Search --}}
     <div style="padding:14px 16px; border-bottom:1px solid #f3f4f6; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
         <form method="GET" action="{{ route('admin.kategori') }}" style="position:relative; display:flex; align-items:center;">
-            <i class="fas fa-search" style="position:absolute; left:11px; color:#9ca3af; font-size:11px;"></i>
+            <i class="fas fa-search" style="position:absolute; left:11px; color:var(--color-subtle); font-size:11px;"></i>
             <input type="text"
                    name="search"
                    value="{{ request('search') }}"
@@ -204,12 +204,12 @@
 
         @if(request('search'))
         <a href="{{ route('admin.kategori') }}"
-           style="font-size:12px; color:#6b7280; text-decoration:none; display:flex; align-items:center; gap:5px;">
+           style="font-size:12px; color:var(--color-muted); text-decoration:none; display:flex; align-items:center; gap:5px;">
             <i class="fas fa-times-circle"></i> Reset
         </a>
         @endif
 
-        <div style="color:#9ca3af; font-size:12px; margin-left:auto;">
+        <div style="color:var(--color-subtle); font-size:12px; margin-left:auto;">
             Menampilkan {{ $kategori->firstItem() ?? 0 }}–{{ $kategori->lastItem() ?? 0 }}
             dari {{ $kategori->total() }} kategori
         </div>
@@ -230,14 +230,14 @@
             <tbody>
                 @forelse($kategori as $item)
                 <tr>
-                    <td style="color:#9ca3af; font-size:12px;">
+                    <td style="color:var(--color-subtle); font-size:12px;">
                         {{ ($kategori->currentPage() - 1) * $kategori->perPage() + $loop->iteration }}
                     </td>
                     <td>
-                        <div style="font-weight:600; color:#1a1a1a; font-size:13px;">{{ $item->nama_kategori }}</div>
+                        <div style="font-weight:600; color:var(--color-ink); font-size:13px;">{{ $item->nama_kategori }}</div>
                     </td>
                     <td>
-                        <code style="font-size:11px; background:#f3f4f6; border:1px solid #e5e7eb; border-radius:4px; padding:2px 7px; color:#6b7280;">
+                        <code style="font-size:11px; background:#f3f4f6; border:1px solid var(--color-line); border-radius:4px; padding:2px 7px; color:var(--color-muted);">
                             {{ $item->slug }}
                         </code>
                     </td>
@@ -263,7 +263,7 @@
                                 <i class="fas fa-trash" style="font-size:10px;"></i> Hapus
                             </button>
                             @else
-                            <span style="font-size:11px; color:#d1d5db; display:inline-flex; align-items:center; gap:4px;">
+                            <span style="font-size:11px; color:var(--color-line-strong); display:inline-flex; align-items:center; gap:4px;">
                                 <i class="fas fa-lock" style="font-size:10px;"></i> Dipakai
                             </span>
                             @endif
@@ -301,13 +301,13 @@
         {{-- Header --}}
         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:20px;">
             <div>
-                <h2 style="font-family:'Montserrat',sans-serif; font-size:16px; font-weight:700; color:#1a1a1a;">
+                <h2 style="font-family:'Montserrat',sans-serif; font-size:16px; font-weight:700; color:var(--color-ink);">
                     Tambah Kategori
                 </h2>
-                <p style="font-size:12px; color:#9ca3af; margin-top:2px;">Isi nama kategori baru</p>
+                <p style="font-size:12px; color:var(--color-subtle); margin-top:2px;">Isi nama kategori baru</p>
             </div>
             <button onclick="tutupModal('modal-tambah')"
-                    style="width:30px; height:30px; border-radius:8px; border:1px solid #e5e7eb; background:transparent; cursor:pointer; color:#9ca3af; display:flex; align-items:center; justify-content:center; transition:all 0.15s;"
+                    style="width:30px; height:30px; border-radius:8px; border:1px solid var(--color-line); background:transparent; cursor:pointer; color:var(--color-subtle); display:flex; align-items:center; justify-content:center; transition:all 0.15s;"
                     onmouseover="this.style.borderColor='#9ca3af';this.style.color='#1a1a1a';"
                     onmouseout="this.style.borderColor='#e5e7eb';this.style.color='#9ca3af';">
                 <i class="fas fa-times" style="font-size:12px;"></i>
@@ -329,7 +329,7 @@
                        maxlength="100"
                        required>
                 @error('nama_kategori')
-                <p style="font-size:11px; color:#dc2626; margin-top:5px;">
+                <p style="font-size:11px; color:var(--color-danger); margin-top:5px;">
                     <i class="fas fa-exclamation-circle"></i> {{ $message }}
                 </p>
                 @enderror
@@ -357,13 +357,13 @@
         {{-- Header --}}
         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:20px;">
             <div>
-                <h2 style="font-family:'Montserrat',sans-serif; font-size:16px; font-weight:700; color:#1a1a1a;">
+                <h2 style="font-family:'Montserrat',sans-serif; font-size:16px; font-weight:700; color:var(--color-ink);">
                     Edit Kategori
                 </h2>
-                <p style="font-size:12px; color:#9ca3af; margin-top:2px;">Ubah nama kategori</p>
+                <p style="font-size:12px; color:var(--color-subtle); margin-top:2px;">Ubah nama kategori</p>
             </div>
             <button onclick="tutupModal('modal-edit')"
-                    style="width:30px; height:30px; border-radius:8px; border:1px solid #e5e7eb; background:transparent; cursor:pointer; color:#9ca3af; display:flex; align-items:center; justify-content:center; transition:all 0.15s;"
+                    style="width:30px; height:30px; border-radius:8px; border:1px solid var(--color-line); background:transparent; cursor:pointer; color:var(--color-subtle); display:flex; align-items:center; justify-content:center; transition:all 0.15s;"
                     onmouseover="this.style.borderColor='#9ca3af';this.style.color='#1a1a1a';"
                     onmouseout="this.style.borderColor='#e5e7eb';this.style.color='#9ca3af';">
                 <i class="fas fa-times" style="font-size:12px;"></i>
@@ -386,7 +386,7 @@
                        maxlength="100"
                        required>
                 @error('nama_kategori')
-                <p style="font-size:11px; color:#dc2626; margin-top:5px;">
+                <p style="font-size:11px; color:var(--color-danger); margin-top:5px;">
                     <i class="fas fa-exclamation-circle"></i> {{ $message }}
                 </p>
                 @enderror
@@ -413,13 +413,13 @@
     <div class="modal-box" style="max-width:380px;">
         <div style="text-align:center; padding:8px 0 4px;">
             <div style="width:52px; height:52px; border-radius:14px; background:rgba(239,68,68,0.08); border:1px solid rgba(239,68,68,0.2); display:flex; align-items:center; justify-content:center; margin:0 auto 16px;">
-                <i class="fas fa-trash" style="font-size:18px; color:#dc2626;"></i>
+                <i class="fas fa-trash" style="font-size:18px; color:var(--color-danger);"></i>
             </div>
-            <h2 style="font-family:'Montserrat',sans-serif; font-size:16px; font-weight:700; color:#1a1a1a; margin-bottom:8px;">
+            <h2 style="font-family:'Montserrat',sans-serif; font-size:16px; font-weight:700; color:var(--color-ink); margin-bottom:8px;">
                 Hapus Kategori?
             </h2>
-            <p style="font-size:13px; color:#6b7280; line-height:1.5;">
-                Kategori <strong id="nama-hapus" style="color:#1a1a1a;"></strong> akan dihapus permanen.<br>
+            <p style="font-size:13px; color:var(--color-muted); line-height:1.5;">
+                Kategori <strong id="nama-hapus" style="color:var(--color-ink);"></strong> akan dihapus permanen.<br>
                 Tindakan ini tidak bisa dibatalkan.
             </p>
         </div>
@@ -435,7 +435,7 @@
                     Batal
                 </button>
                 <button type="submit"
-                        style="flex:1; display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:8px 16px; background:linear-gradient(135deg,#dc2626,#b91c1c); border:1px solid #dc2626; border-radius:8px; color:#ffffff; font-family:'Inter',sans-serif; font-weight:500; font-size:12px; cursor:pointer; transition:all 0.2s;">
+                        style="flex:1; display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:8px 16px; background:linear-gradient(135deg,var(--color-danger),#b91c1c); border:1px solid var(--color-danger); border-radius:8px; color:#ffffff; font-family:'Inter',sans-serif; font-weight:500; font-size:12px; cursor:pointer; transition:all 0.2s;">
                     <i class="fas fa-trash" style="font-size:10px;"></i> Ya, Hapus
                 </button>
             </div>

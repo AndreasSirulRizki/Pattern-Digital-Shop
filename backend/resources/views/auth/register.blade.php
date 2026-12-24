@@ -285,7 +285,7 @@
 
             {{-- Langkah daftar --}}
             <div style="width:100%;">
-                <div style="font-size:11px; font-weight:600; color:#6b7280; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:14px;">
+                <div style="font-size:11px; font-weight:600; color:var(--color-muted); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:14px;">
                     Cara Bergabung
                 </div>
 
@@ -297,8 +297,8 @@
                 <div class="step-item">
                     <div class="step-num">{{ $s['num'] }}</div>
                     <div>
-                        <div style="font-size:12px; font-weight:600; color:#1a1a1a;">{{ $s['title'] }}</div>
-                        <div style="font-size:11px; color:#6b7280; margin-top:2px;">{{ $s['sub'] }}</div>
+                        <div style="font-size:12px; font-weight:600; color:var(--color-ink);">{{ $s['title'] }}</div>
+                        <div style="font-size:11px; color:var(--color-muted); margin-top:2px;">{{ $s['sub'] }}</div>
                     </div>
                 </div>
                 @endforeach
@@ -308,17 +308,17 @@
             <div class="benefit-row">
                 @foreach(['Gratis Daftar', 'Akses Katalog Penuh', 'Riwayat Pesanan', 'Support 24/7'] as $b)
                 <span class="benefit-tag">
-                    <i class="fas fa-check" style="color:#16a34a; font-size:9px;"></i>
+                    <i class="fas fa-check" style="color:var(--color-success); font-size:9px;"></i>
                     {{ $b }}
                 </span>
                 @endforeach
             </div>
 
-            <div style="margin-top:24px; padding:14px 16px; background:#ffffff; border:1px solid #e5e7eb; border-left:2px solid #333333; border-radius:0 8px 8px 0; text-align:left;">
-                <p style="font-size:12px; color:#6b7280; font-style:italic; line-height:1.6;">
+            <div style="margin-top:24px; padding:14px 16px; background:#ffffff; border:1px solid var(--color-line); border-left:2px solid var(--color-ink-soft); border-radius:0 8px 8px 0; text-align:left;">
+                <p style="font-size:12px; color:var(--color-muted); font-style:italic; line-height:1.6;">
                     "Lebih dari 3.500 penjahit profesional telah mempercayakan kebutuhan pola mereka kepada kami."
                 </p>
-                <div style="font-size:11px; color:#333333; margin-top:6px; font-weight:600;">— Tim Pattern Digital Shop</div>
+                <div style="font-size:11px; color:var(--color-ink-soft); margin-top:6px; font-weight:600;">— Tim Pattern Digital Shop</div>
             </div>
 
         </div>
@@ -330,12 +330,12 @@
 
             {{-- Logo mini mobile --}}
             <div class="mobile-brand">
-                <div style="width:36px;height:36px;border-radius:10px;background:#1a1a1a;display:flex;align-items:center;justify-content:center;">
+                <div style="width:36px;height:36px;border-radius:10px;background:var(--color-ink);display:flex;align-items:center;justify-content:center;">
                     <i class="fas fa-scissors" style="color:#ffffff; font-size:14px;"></i>
                 </div>
                 <div>
-                    <div style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:14px;color:#1a1a1a;">Pattern Digital Shop</div>
-                    <div style="font-size:10px;color:#6b7280;letter-spacing:0.1em;text-transform:uppercase;">Your Garment Partner</div>
+                    <div style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:14px;color:var(--color-ink);">Pattern Digital Shop</div>
+                    <div style="font-size:10px;color:var(--color-muted);letter-spacing:0.1em;text-transform:uppercase;">Your Garment Partner</div>
                 </div>
             </div>
 
@@ -383,7 +383,7 @@
                     <div class="input-group">
                         <label class="input-label" for="phone">
                             No. HP
-                            <span style="color:#9ca3af; font-weight:400; text-transform:none; letter-spacing:0;">(opsional)</span>
+                            <span style="color:var(--color-subtle); font-weight:400; text-transform:none; letter-spacing:0;">(opsional)</span>
                         </label>
                         <div class="input-wrap">
                             <i class="fas fa-phone input-icon"></i>
@@ -440,13 +440,13 @@
                     <div style="margin-bottom:20px; margin-top:4px;">
                         <label style="display:flex; align-items:flex-start; gap:9px; cursor:pointer;">
                             <input type="checkbox" name="agree_terms" class="auth-checkbox" style="margin-top:1px;" required>
-                            <span style="font-size:12px; color:#6b7280; line-height:1.5;">
+                            <span style="font-size:12px; color:var(--color-muted); line-height:1.5;">
                                 Saya setuju dengan
-                                <a href="#" style="color:#1a1a1a; text-decoration:none; font-weight:600;"
+                                <a href="#" style="color:var(--color-ink); text-decoration:none; font-weight:600;"
                                    onmouseover="this.style.color='#333333'"
                                    onmouseout="this.style.color='#1a1a1a'">Syarat &amp; Ketentuan</a>
                                 serta
-                                <a href="#" style="color:#1a1a1a; text-decoration:none; font-weight:600;"
+                                <a href="#" style="color:var(--color-ink); text-decoration:none; font-weight:600;"
                                    onmouseover="this.style.color='#333333'"
                                    onmouseout="this.style.color='#1a1a1a'">Kebijakan Privasi</a>
                                 Pattern Digital Shop
@@ -461,10 +461,10 @@
 
                 </form>
 
-                <p style="text-align:center; margin-top:18px; font-size:12px; color:#6b7280;">
+                <p style="text-align:center; margin-top:18px; font-size:12px; color:var(--color-muted);">
                     Sudah punya akun?
                     <a href="{{ route('login') }}"
-                       style="color:#1a1a1a; text-decoration:none; font-weight:600; transition:color 0.2s;"
+                       style="color:var(--color-ink); text-decoration:none; font-weight:600; transition:color 0.2s;"
                        onmouseover="this.style.color='#333333'"
                        onmouseout="this.style.color='#1a1a1a'">
                         Masuk di sini

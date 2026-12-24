@@ -156,7 +156,7 @@
     {{-- ── Flash ── --}}
     @if(session('success'))
     <div class="mb-5 flex items-center gap-3 p-3 rounded-lg text-sm"
-         style="background:rgba(22,163,74,0.08); border:1px solid rgba(22,163,74,0.2); color:#16a34a;">
+         style="background:rgba(22,163,74,0.08); border:1px solid rgba(22,163,74,0.2); color:var(--color-success);">
         <i class="fas fa-check-circle"></i>
         {{ session('success') }}
     </div>
@@ -166,38 +166,38 @@
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
         <div class="stat-mini">
             <div class="stat-mini-icon" style="background:#fef9c3;">
-                <i class="fas fa-clock" style="color:#d97706;"></i>
+                <i class="fas fa-clock" style="color:var(--color-warning);"></i>
             </div>
             <div>
-                <div class="font-montserrat font-bold text-[#1a1a1a] text-lg leading-none">{{ $stats['pending'] }}</div>
-                <div class="text-xs mt-0.5" style="color:#6b7280;">Menunggu</div>
+                <div class="font-montserrat font-bold text-ink text-lg leading-none">{{ $stats['pending'] }}</div>
+                <div class="text-xs mt-0.5" style="color:var(--color-muted);">Menunggu</div>
             </div>
         </div>
         <div class="stat-mini">
             <div class="stat-mini-icon" style="background:#dcfce7;">
-                <i class="fas fa-check-circle" style="color:#16a34a;"></i>
+                <i class="fas fa-check-circle" style="color:var(--color-success);"></i>
             </div>
             <div>
-                <div class="font-montserrat font-bold text-[#1a1a1a] text-lg leading-none">{{ $stats['berhasil'] }}</div>
-                <div class="text-xs mt-0.5" style="color:#6b7280;">Terverifikasi</div>
+                <div class="font-montserrat font-bold text-ink text-lg leading-none">{{ $stats['berhasil'] }}</div>
+                <div class="text-xs mt-0.5" style="color:var(--color-muted);">Terverifikasi</div>
             </div>
         </div>
         <div class="stat-mini">
             <div class="stat-mini-icon" style="background:#fee2e2;">
-                <i class="fas fa-times-circle" style="color:#dc2626;"></i>
+                <i class="fas fa-times-circle" style="color:var(--color-danger);"></i>
             </div>
             <div>
-                <div class="font-montserrat font-bold text-[#1a1a1a] text-lg leading-none">{{ $stats['gagal'] }}</div>
-                <div class="text-xs mt-0.5" style="color:#6b7280;">Ditolak</div>
+                <div class="font-montserrat font-bold text-ink text-lg leading-none">{{ $stats['gagal'] }}</div>
+                <div class="text-xs mt-0.5" style="color:var(--color-muted);">Ditolak</div>
             </div>
         </div>
         <div class="stat-mini">
-            <div class="stat-mini-icon" style="background:#f5f5f5;">
-                <i class="fas fa-list" style="color:#6b7280;"></i>
+            <div class="stat-mini-icon" style="background:var(--color-surface-muted);">
+                <i class="fas fa-list" style="color:var(--color-muted);"></i>
             </div>
             <div>
-                <div class="font-montserrat font-bold text-[#1a1a1a] text-lg leading-none">{{ $stats['total'] }}</div>
-                <div class="text-xs mt-0.5" style="color:#6b7280;">Total</div>
+                <div class="font-montserrat font-bold text-ink text-lg leading-none">{{ $stats['total'] }}</div>
+                <div class="text-xs mt-0.5" style="color:var(--color-muted);">Total</div>
             </div>
         </div>
     </div>
@@ -220,13 +220,13 @@
             @if(request()->hasAny(['status','metode']))
             <a href="{{ route('admin.pembayaran') }}"
                class="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs"
-               style="background:#f5f5f5; border:1px solid #e5e7eb; color:#6b7280;">
+               style="background:var(--color-surface-muted); border:1px solid var(--color-line); color:var(--color-muted);">
                 <i class="fas fa-times" style="font-size:9px;"></i> Reset
             </a>
             @endif
         </form>
 
-        <div class="text-xs" style="color:#9ca3af;">
+        <div class="text-xs" style="color:var(--color-subtle);">
             Menampilkan {{ $pembayaran->count() }} dari {{ $pembayaran->total() }} data
         </div>
     </div>
@@ -252,17 +252,17 @@
                     <tr>
                         {{-- No. Order --}}
                         <td>
-                            <span class="font-mono font-semibold text-xs" style="color:#1a1a1a;">
+                            <span class="font-mono font-semibold text-xs" style="color:var(--color-ink);">
                                 {{ $item->pesanan->no_order ?? '-' }}
                             </span>
                         </td>
 
                         {{-- Customer --}}
                         <td>
-                            <div class="font-medium text-sm" style="color:#1a1a1a;">
+                            <div class="font-medium text-sm" style="color:var(--color-ink);">
                                 {{ $item->pesanan->user->name ?? '-' }}
                             </div>
-                            <div class="text-xs mt-0.5" style="color:#9ca3af;">
+                            <div class="text-xs mt-0.5" style="color:var(--color-subtle);">
                                 {{ $item->pesanan->user->email ?? '' }}
                             </div>
                         </td>
@@ -294,7 +294,7 @@
                                      @click="lightboxSrc='{{ asset('storage/' . $item->bukti) }}'; showLightbox=true"
                                      onerror="this.style.display='none'">
                             @elseif($item->metode === 'cod')
-                                <span class="text-xs" style="color:#9ca3af;">
+                                <span class="text-xs" style="color:var(--color-subtle);">
                                     <i class="fas fa-truck mr-1"></i>COD
                                 </span>
                             @else
@@ -316,10 +316,10 @@
 
                         {{-- Tgl Masuk --}}
                         <td>
-                            <div class="text-xs" style="color:#6b7280;">
+                            <div class="text-xs" style="color:var(--color-muted);">
                                 {{ $item->created_at->locale('id')->diffForHumans() }}
                             </div>
-                            <div class="text-xs mt-0.5" style="color:#9ca3af;">
+                            <div class="text-xs mt-0.5" style="color:var(--color-subtle);">
                                 {{ $item->created_at->format('d M Y, H:i') }}
                             </div>
                         </td>
@@ -353,7 +353,7 @@
                                 </form>
                             </div>
                             @else
-                            <span class="text-xs" style="color:#9ca3af;">
+                            <span class="text-xs" style="color:var(--color-subtle);">
                                 <i class="fas fa-check mr-1"></i>Selesai
                             </span>
                             @endif
@@ -363,9 +363,9 @@
                     <tr>
                         <td colspan="8">
                             <div class="empty-state">
-                                <i class="fas fa-receipt text-4xl mb-3 block" style="color:#e5e7eb;"></i>
-                                <p class="font-montserrat font-medium" style="color:#6b7280;">Belum ada data pembayaran</p>
-                                <p class="text-xs mt-1" style="color:#9ca3af;">
+                                <i class="fas fa-receipt text-4xl mb-3 block" style="color:var(--color-line);"></i>
+                                <p class="font-montserrat font-medium" style="color:var(--color-muted);">Belum ada data pembayaran</p>
+                                <p class="text-xs mt-1" style="color:var(--color-subtle);">
                                     @if(request()->hasAny(['status','metode']))
                                         Coba ubah filter di atas
                                     @else

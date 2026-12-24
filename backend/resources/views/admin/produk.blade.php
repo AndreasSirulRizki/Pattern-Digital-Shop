@@ -305,9 +305,9 @@
     {{-- ── Header ── --}}
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
         <div>
-            <h2 class="font-montserrat font-bold text-[#1a1a1a] text-xl">Kelola Produk</h2>
-            <p class="text-xs mt-1" style="color:#6b7280;">
-                Total <span style="color:#1a1a1a; font-weight:600;">{{ $totalProduk }}</span> produk terdaftar
+            <h2 class="font-montserrat font-bold text-ink text-xl">Kelola Produk</h2>
+            <p class="text-xs mt-1" style="color:var(--color-muted);">
+                Total <span style="color:var(--color-ink); font-weight:600;">{{ $totalProduk }}</span> produk terdaftar
                 &nbsp;·&nbsp;
                 <span style="color:#22c55e;">{{ $aktifCount }} aktif</span>
                 &nbsp;·&nbsp;
@@ -321,10 +321,10 @@
     </div>
 
     {{-- ── Filter & Search ── --}}
-    <form method="GET" action="{{ route('admin.produk') }}" class="flex flex-wrap gap-3 mb-4 p-4 rounded-xl" style="background:#f5f5f5; border:1px solid #e5e7eb;">
+    <form method="GET" action="{{ route('admin.produk') }}" class="flex flex-wrap gap-3 mb-4 p-4 rounded-xl" style="background:var(--color-surface-muted); border:1px solid var(--color-line);">
         {{-- Search --}}
         <div class="relative flex-1" style="min-width:200px;">
-            <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2" style="color:#9ca3af; font-size:11px;"></i>
+            <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2" style="color:var(--color-subtle); font-size:11px;"></i>
             <input type="text" name="search" placeholder="Cari nama produk, SKU..."
                    value="{{ request('search') }}"
                    class="filter-input w-full" style="padding-left:34px;">
@@ -360,11 +360,11 @@
     </form>
 
     {{-- ── Tabel Produk ── --}}
-    <div style="background:#ffffff; border:1px solid #e5e7eb; border-radius:12px; overflow:hidden;">
+    <div style="background:#ffffff; border:1px solid var(--color-line); border-radius:12px; overflow:hidden;">
 
         {{-- Table stats bar --}}
-        <div style="padding:12px 16px; border-bottom:1px solid #e5e7eb; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-            <span class="text-xs" style="color:#6b7280;">
+        <div style="padding:12px 16px; border-bottom:1px solid var(--color-line); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+            <span class="text-xs" style="color:var(--color-muted);">
                 Menampilkan {{ $produk->firstItem() ?? 0 }}–{{ $produk->lastItem() ?? 0 }}
                 dari {{ $produk->total() }} produk
             </span>
@@ -400,7 +400,7 @@
                                          alt="{{ $p->nama_produk }}"
                                          onerror="this.src='https://placehold.co/48x48/f5f5f5/9ca3af?text={{ urlencode(substr($p->nama_produk,0,1)) }}'">
                                 @else
-                                    <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#9ca3af;font-size:16px;">
+                                    <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--color-subtle);font-size:16px;">
                                         <i class="fas fa-image"></i>
                                     </div>
                                 @endif
@@ -409,15 +409,15 @@
 
                         {{-- Nama --}}
                         <td>
-                            <div class="font-semibold text-[#1a1a1a] text-xs leading-snug" style="max-width:220px;">
+                            <div class="font-semibold text-ink text-xs leading-snug" style="max-width:220px;">
                                 {{ $p->nama_produk }}
                             </div>
-                            <div class="text-xs mt-0.5 font-mono" style="color:#9ca3af;">{{ $p->slug }}</div>
+                            <div class="text-xs mt-0.5 font-mono" style="color:var(--color-subtle);">{{ $p->slug }}</div>
                         </td>
 
                         {{-- Kategori --}}
                         <td>
-                            <span class="text-xs" style="color:#6b7280;">
+                            <span class="text-xs" style="color:var(--color-muted);">
                                 {{ $p->kategori?->nama_kategori ?? '—' }}
                             </span>
                         </td>
@@ -432,7 +432,7 @@
 
                         {{-- Harga --}}
                         <td>
-                            <span class="font-montserrat font-bold" style="color:#1a1a1a; font-size:12px;">
+                            <span class="font-montserrat font-bold" style="color:var(--color-ink); font-size:12px;">
                                 Rp {{ number_format($p->harga, 0, ',', '.') }}
                             </span>
                         </td>
@@ -440,7 +440,7 @@
                         {{-- Stok --}}
                         <td>
                             @if($p->tipe === 'digital')
-                                <span style="color:#6b7280; font-size:11px;">∞</span>
+                                <span style="color:var(--color-muted); font-size:11px;">∞</span>
                             @elseif($p->stok === 0)
                                 <span class="text-xs font-bold" style="color:#ef4444;">Habis</span>
                             @elseif($p->stok < 5)
@@ -491,7 +491,7 @@
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="8" style="text-align:center; padding:40px; color:#9ca3af;">
+                        <td colspan="8" style="text-align:center; padding:40px; color:var(--color-subtle);">
                             <i class="fas fa-box-open" style="font-size:24px; margin-bottom:8px; display:block;"></i>
                             Belum ada produk.
                             @if(request()->hasAny(['search','kategori_id','tipe','status']))
@@ -506,8 +506,8 @@
 
         {{-- Pagination --}}
         @if($produk->hasPages())
-        <div style="padding:12px 16px; border-top:1px solid #e5e7eb; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; background:#faf8f5;">
-            <span class="text-xs" style="color:#6b7280;">
+        <div style="padding:12px 16px; border-top:1px solid var(--color-line); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; background:var(--color-canvas);">
+            <span class="text-xs" style="color:var(--color-muted);">
                 Halaman {{ $produk->currentPage() }} dari {{ $produk->lastPage() }}
             </span>
             {{ $produk->links() }}
@@ -538,16 +538,16 @@
             {{-- Modal Header --}}
             <div class="modal-header">
                 <div class="flex items-center gap-3">
-                    <div style="width:32px; height:32px; border-radius:8px; background:#f5f5f5; border:1px solid #e5e7eb; display:flex; align-items:center; justify-content:center;">
-                        <i class="fas fa-plus" style="font-size:12px; color:#333333;"></i>
+                    <div style="width:32px; height:32px; border-radius:8px; background:var(--color-surface-muted); border:1px solid var(--color-line); display:flex; align-items:center; justify-content:center;">
+                        <i class="fas fa-plus" style="font-size:12px; color:var(--color-ink-soft);"></i>
                     </div>
                     <div>
-                        <h3 class="font-montserrat font-bold text-[#1a1a1a] text-sm">Tambah Produk Baru</h3>
-                        <p class="text-xs mt-0.5" style="color:#6b7280;">Isi data produk dengan lengkap</p>
+                        <h3 class="font-montserrat font-bold text-ink text-sm">Tambah Produk Baru</h3>
+                        <p class="text-xs mt-0.5" style="color:var(--color-muted);">Isi data produk dengan lengkap</p>
                     </div>
                 </div>
                 <button @click="closeModal()"
-                        style="width:28px; height:28px; border-radius:6px; background:transparent; border:1px solid #e5e7eb; color:#6b7280; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all 0.2s;"
+                        style="width:28px; height:28px; border-radius:6px; background:transparent; border:1px solid var(--color-line); color:var(--color-muted); display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all 0.2s;"
                         onmouseover="this.style.borderColor='#333'; this.style.color='#1a1a1a';"
                         onmouseout="this.style.borderColor='#e5e7eb'; this.style.color='#6b7280';">
                     <i class="fas fa-times" style="font-size:11px;"></i>
@@ -585,7 +585,7 @@
                         <div class="form-group">
                             <label class="form-label">Harga (Rp) <span>*</span></label>
                             <div class="relative">
-                                <span style="position:absolute; left:12px; top:50%; transform:translateY(-50%); color:#6b7280; font-size:12px;">Rp</span>
+                                <span style="position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--color-muted); font-size:12px;">Rp</span>
                                 <input type="number" name="harga" class="form-input {{ $errors->has('harga') ? 'is-invalid' : '' }}"
                                        placeholder="75000" min="0"
                                        style="padding-left:36px;"
@@ -600,23 +600,23 @@
                                 <label class="radio-card" :class="tipe === 'fisik' ? 'selected' : ''"
                                        @click="tipe = 'fisik'">
                                     <input type="radio" name="tipe" value="fisik" x-model="tipe">
-                                    <div style="width:32px; height:32px; border-radius:8px; background:#f5f5f5; border:1px solid #e5e7eb; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                                    <div style="width:32px; height:32px; border-radius:8px; background:var(--color-surface-muted); border:1px solid var(--color-line); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
                                         <i class="fas fa-box" style="color:#7c3aed; font-size:13px;"></i>
                                     </div>
                                     <div>
-                                        <div class="text-sm font-semibold text-[#1a1a1a]">Fisik</div>
-                                        <div class="text-xs mt-0.5" style="color:#6b7280;">Dikirim via kurir</div>
+                                        <div class="text-sm font-semibold text-ink">Fisik</div>
+                                        <div class="text-xs mt-0.5" style="color:var(--color-muted);">Dikirim via kurir</div>
                                     </div>
                                 </label>
                                 <label class="radio-card" :class="tipe === 'digital' ? 'selected' : ''"
                                        @click="tipe = 'digital'">
                                     <input type="radio" name="tipe" value="digital" x-model="tipe">
-                                    <div style="width:32px; height:32px; border-radius:8px; background:#f5f5f5; border:1px solid #e5e7eb; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
-                                        <i class="fas fa-file-pdf" style="color:#333333; font-size:13px;"></i>
+                                    <div style="width:32px; height:32px; border-radius:8px; background:var(--color-surface-muted); border:1px solid var(--color-line); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                                        <i class="fas fa-file-pdf" style="color:var(--color-ink-soft); font-size:13px;"></i>
                                     </div>
                                     <div>
-                                        <div class="text-sm font-semibold text-[#1a1a1a]">Digital PDF</div>
-                                        <div class="text-xs mt-0.5" style="color:#6b7280;">Download otomatis</div>
+                                        <div class="text-sm font-semibold text-ink">Digital PDF</div>
+                                        <div class="text-xs mt-0.5" style="color:var(--color-muted);">Download otomatis</div>
                                     </div>
                                 </label>
                             </div>
@@ -641,26 +641,26 @@
                         <div class="form-group" :class="tipe === 'digital' ? '' : 'sm:col-span-2'">
                             <label class="form-label">Upload Gambar Produk</label>
                             <div class="upload-area" onclick="document.getElementById('uploadGambar').click()">
-                                <i class="fas fa-image" style="color:#9ca3af; font-size:24px; margin-bottom:8px; display:block;"></i>
-                                <p class="text-xs" style="color:#6b7280;">Drag & drop atau <span style="color:#333333; cursor:pointer;">klik untuk upload</span></p>
-                                <p class="text-xs mt-1" style="color:#9ca3af;">PNG, JPG, WEBP — Maks. 2MB</p>
+                                <i class="fas fa-image" style="color:var(--color-subtle); font-size:24px; margin-bottom:8px; display:block;"></i>
+                                <p class="text-xs" style="color:var(--color-muted);">Drag & drop atau <span style="color:var(--color-ink-soft); cursor:pointer;">klik untuk upload</span></p>
+                                <p class="text-xs mt-1" style="color:var(--color-subtle);">PNG, JPG, WEBP — Maks. 2MB</p>
                                 <input type="file" id="uploadGambar" name="gambar" accept="image/*" style="display:none;"
                                        onchange="document.getElementById('namaGambar').textContent = this.files[0]?.name || ''">
                             </div>
-                            <p id="namaGambar" class="text-xs mt-1" style="color:#6b7280;"></p>
+                            <p id="namaGambar" class="text-xs mt-1" style="color:var(--color-muted);"></p>
                         </div>
 
                         {{-- Upload PDF (hanya digital) --}}
                         <div class="form-group" x-show="tipe === 'digital'">
                             <label class="form-label">Upload File PDF <span>*</span></label>
                             <div class="upload-area" onclick="document.getElementById('uploadPDF').click()">
-                                <i class="fas fa-file-pdf" style="color:#9ca3af; font-size:24px; margin-bottom:8px; display:block;"></i>
-                                <p class="text-xs" style="color:#6b7280;">Drag & drop atau <span style="color:#333333; cursor:pointer;">klik untuk upload</span></p>
-                                <p class="text-xs mt-1" style="color:#9ca3af;">PDF saja — Maks. 50MB</p>
+                                <i class="fas fa-file-pdf" style="color:var(--color-subtle); font-size:24px; margin-bottom:8px; display:block;"></i>
+                                <p class="text-xs" style="color:var(--color-muted);">Drag & drop atau <span style="color:var(--color-ink-soft); cursor:pointer;">klik untuk upload</span></p>
+                                <p class="text-xs mt-1" style="color:var(--color-subtle);">PDF saja — Maks. 50MB</p>
                                 <input type="file" id="uploadPDF" name="file_pdf" accept=".pdf" style="display:none;"
                                        onchange="document.getElementById('namaPDF').textContent = this.files[0]?.name || ''">
                             </div>
-                            <p id="namaPDF" class="text-xs mt-1" style="color:#6b7280;"></p>
+                            <p id="namaPDF" class="text-xs mt-1" style="color:var(--color-muted);"></p>
                         </div>
 
                         {{-- Status --}}
@@ -712,16 +712,16 @@
             {{-- Modal Header --}}
             <div class="modal-header">
                 <div class="flex items-center gap-3">
-                    <div style="width:32px; height:32px; border-radius:8px; background:#f5f5f5; border:1px solid #e5e7eb; display:flex; align-items:center; justify-content:center;">
-                        <i class="fas fa-pen" style="font-size:12px; color:#333333;"></i>
+                    <div style="width:32px; height:32px; border-radius:8px; background:var(--color-surface-muted); border:1px solid var(--color-line); display:flex; align-items:center; justify-content:center;">
+                        <i class="fas fa-pen" style="font-size:12px; color:var(--color-ink-soft);"></i>
                     </div>
                     <div>
-                        <h3 class="font-montserrat font-bold text-[#1a1a1a] text-sm">Edit Produk</h3>
-                        <p class="text-xs mt-0.5" style="color:#6b7280;">Update data produk</p>
+                        <h3 class="font-montserrat font-bold text-ink text-sm">Edit Produk</h3>
+                        <p class="text-xs mt-0.5" style="color:var(--color-muted);">Update data produk</p>
                     </div>
                 </div>
                 <button @click="closeModal()"
-                        style="width:28px; height:28px; border-radius:6px; background:transparent; border:1px solid #e5e7eb; color:#6b7280; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all 0.2s;"
+                        style="width:28px; height:28px; border-radius:6px; background:transparent; border:1px solid var(--color-line); color:var(--color-muted); display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all 0.2s;"
                         onmouseover="this.style.borderColor='#333'; this.style.color='#1a1a1a';"
                         onmouseout="this.style.borderColor='#e5e7eb'; this.style.color='#6b7280';">
                     <i class="fas fa-times" style="font-size:11px;"></i>
@@ -757,7 +757,7 @@
                         <div class="form-group">
                             <label class="form-label">Harga (Rp) <span>*</span></label>
                             <div class="relative">
-                                <span style="position:absolute; left:12px; top:50%; transform:translateY(-50%); color:#6b7280; font-size:12px;">Rp</span>
+                                <span style="position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--color-muted); font-size:12px;">Rp</span>
                                 <input type="number" id="edit_harga" name="harga" class="form-input"
                                        placeholder="75000" min="0"
                                        style="padding-left:36px;">
@@ -771,23 +771,23 @@
                                 <label class="radio-card" :class="tipe === 'fisik' ? 'selected' : ''"
                                        @click="tipe = 'fisik'">
                                     <input type="radio" name="tipe" value="fisik" x-model="tipe">
-                                    <div style="width:32px; height:32px; border-radius:8px; background:#f5f5f5; border:1px solid #e5e7eb; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                                    <div style="width:32px; height:32px; border-radius:8px; background:var(--color-surface-muted); border:1px solid var(--color-line); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
                                         <i class="fas fa-box" style="color:#7c3aed; font-size:13px;"></i>
                                     </div>
                                     <div>
-                                        <div class="text-sm font-semibold text-[#1a1a1a]">Fisik</div>
-                                        <div class="text-xs mt-0.5" style="color:#6b7280;">Dikirim via kurir</div>
+                                        <div class="text-sm font-semibold text-ink">Fisik</div>
+                                        <div class="text-xs mt-0.5" style="color:var(--color-muted);">Dikirim via kurir</div>
                                     </div>
                                 </label>
                                 <label class="radio-card" :class="tipe === 'digital' ? 'selected' : ''"
                                        @click="tipe = 'digital'">
                                     <input type="radio" name="tipe" value="digital" x-model="tipe">
-                                    <div style="width:32px; height:32px; border-radius:8px; background:#f5f5f5; border:1px solid #e5e7eb; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
-                                        <i class="fas fa-file-pdf" style="color:#333333; font-size:13px;"></i>
+                                    <div style="width:32px; height:32px; border-radius:8px; background:var(--color-surface-muted); border:1px solid var(--color-line); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                                        <i class="fas fa-file-pdf" style="color:var(--color-ink-soft); font-size:13px;"></i>
                                     </div>
                                     <div>
-                                        <div class="text-sm font-semibold text-[#1a1a1a]">Digital PDF</div>
-                                        <div class="text-xs mt-0.5" style="color:#6b7280;">Download otomatis</div>
+                                        <div class="text-sm font-semibold text-ink">Digital PDF</div>
+                                        <div class="text-xs mt-0.5" style="color:var(--color-muted);">Download otomatis</div>
                                     </div>
                                 </label>
                             </div>
@@ -809,26 +809,26 @@
 
                         {{-- Upload Gambar Baru --}}
                         <div class="form-group sm:col-span-2">
-                            <label class="form-label">Ganti Gambar <span style="color:#6b7280; font-weight:400;">(opsional)</span></label>
+                            <label class="form-label">Ganti Gambar <span style="color:var(--color-muted); font-weight:400;">(opsional)</span></label>
                             <div class="upload-area" onclick="document.getElementById('editUploadGambar').click()">
-                                <i class="fas fa-image" style="color:#9ca3af; font-size:24px; margin-bottom:8px; display:block;"></i>
-                                <p class="text-xs" style="color:#6b7280;">Biarkan kosong jika tidak ingin mengubah gambar</p>
+                                <i class="fas fa-image" style="color:var(--color-subtle); font-size:24px; margin-bottom:8px; display:block;"></i>
+                                <p class="text-xs" style="color:var(--color-muted);">Biarkan kosong jika tidak ingin mengubah gambar</p>
                                 <input type="file" id="editUploadGambar" name="gambar" accept="image/*" style="display:none;"
                                        onchange="document.getElementById('editNamaGambar').textContent = this.files[0]?.name || ''">
                             </div>
-                            <p id="editNamaGambar" class="text-xs mt-1" style="color:#6b7280;"></p>
+                            <p id="editNamaGambar" class="text-xs mt-1" style="color:var(--color-muted);"></p>
                         </div>
 
                         {{-- Upload PDF Baru (digital) --}}
                         <div class="form-group sm:col-span-2" x-show="tipe === 'digital'">
-                            <label class="form-label">Ganti File PDF <span style="color:#6b7280; font-weight:400;">(opsional)</span></label>
+                            <label class="form-label">Ganti File PDF <span style="color:var(--color-muted); font-weight:400;">(opsional)</span></label>
                             <div class="upload-area" onclick="document.getElementById('editUploadPDF').click()">
-                                <i class="fas fa-file-pdf" style="color:#9ca3af; font-size:24px; margin-bottom:8px; display:block;"></i>
-                                <p class="text-xs" style="color:#6b7280;">Biarkan kosong jika tidak ingin mengubah file PDF</p>
+                                <i class="fas fa-file-pdf" style="color:var(--color-subtle); font-size:24px; margin-bottom:8px; display:block;"></i>
+                                <p class="text-xs" style="color:var(--color-muted);">Biarkan kosong jika tidak ingin mengubah file PDF</p>
                                 <input type="file" id="editUploadPDF" name="file_pdf" accept=".pdf" style="display:none;"
                                        onchange="document.getElementById('editNamaPDF').textContent = this.files[0]?.name || ''">
                             </div>
-                            <p id="editNamaPDF" class="text-xs mt-1" style="color:#6b7280;"></p>
+                            <p id="editNamaPDF" class="text-xs mt-1" style="color:var(--color-muted);"></p>
                         </div>
 
                         {{-- Status --}}

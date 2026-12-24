@@ -312,9 +312,9 @@
     {{-- ── Header ── --}}
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
         <div>
-            <h2 class="font-montserrat font-bold text-[#1a1a1a] text-xl">Kelola Pesanan</h2>
-            <p class="text-xs mt-1" style="color:#6b7280;">
-                Total <span style="color:#1a1a1a; font-weight:600;">{{ $stats['total'] }}</span> pesanan
+            <h2 class="font-montserrat font-bold text-ink text-xl">Kelola Pesanan</h2>
+            <p class="text-xs mt-1" style="color:var(--color-muted);">
+                Total <span style="color:var(--color-ink); font-weight:600;">{{ $stats['total'] }}</span> pesanan
                 &nbsp;·&nbsp; <span style="color:#15803d;">{{ $stats['selesai'] }} selesai</span>
                 &nbsp;·&nbsp; <span style="color:#b45309;">{{ $stats['pending'] }} menunggu</span>
             </p>
@@ -342,8 +342,8 @@
                 <i class="fas {{ $s['icon'] }}" style="color:{{ $s['color'] }};"></i>
             </div>
             <div>
-                <div class="font-montserrat font-bold text-[#1a1a1a] text-xl leading-none">{{ $stats[$s['key']] }}</div>
-                <div class="text-xs mt-1" style="color:#6b7280;">{{ $s['label'] }}</div>
+                <div class="font-montserrat font-bold text-ink text-xl leading-none">{{ $stats[$s['key']] }}</div>
+                <div class="text-xs mt-1" style="color:var(--color-muted);">{{ $s['label'] }}</div>
             </div>
         </a>
         @endforeach
@@ -351,9 +351,9 @@
 
     {{-- ── Filter & Search ── --}}
     <form method="GET" action="{{ route('admin.pesanan') }}"
-          class="flex flex-wrap gap-3 mb-4 p-4 rounded-xl" style="background:#f5f5f5; border:1px solid #e5e7eb;">
+          class="flex flex-wrap gap-3 mb-4 p-4 rounded-xl" style="background:var(--color-surface-muted); border:1px solid var(--color-line);">
         <div class="relative flex-1" style="min-width:200px;">
-            <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2" style="color:#9ca3af; font-size:11px;"></i>
+            <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2" style="color:var(--color-subtle); font-size:11px;"></i>
             <input type="text" name="search" placeholder="Cari no. order, nama customer..."
                    value="{{ request('search') }}"
                    class="filter-input w-full" style="padding-left:34px;">
@@ -378,16 +378,16 @@
     </form>
 
     {{-- ── Tabel Pesanan ── --}}
-    <div style="background:#ffffff; border:1px solid #e5e7eb; border-radius:12px; overflow:hidden;">
+    <div style="background:#ffffff; border:1px solid var(--color-line); border-radius:12px; overflow:hidden;">
 
         {{-- Topbar --}}
-        <div style="padding:12px 16px; border-bottom:1px solid #e5e7eb; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-            <span class="text-xs" style="color:#6b7280;">
+        <div style="padding:12px 16px; border-bottom:1px solid var(--color-line); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+            <span class="text-xs" style="color:var(--color-muted);">
                 {{ $pesanan->total() }} pesanan ditemukan
                 &nbsp;·&nbsp; Total:
-                <strong style="color:#1a1a1a;">Rp {{ number_format($pesanan->sum('total'), 0, ',', '.') }}</strong>
+                <strong style="color:var(--color-ink);">Rp {{ number_format($pesanan->sum('total'), 0, ',', '.') }}</strong>
             </span>
-            <div class="flex items-center gap-2 text-xs" style="color:#6b7280;">
+            <div class="flex items-center gap-2 text-xs" style="color:var(--color-muted);">
                 <i class="fas fa-sort-amount-down" style="font-size:10px;"></i> Terbaru
             </div>
         </div>
@@ -410,16 +410,16 @@
                     <tr>
                         {{-- No Order --}}
                         <td>
-                            <div class="font-montserrat font-bold" style="color:#1a1a1a; font-size:11px; letter-spacing:0.03em;">
+                            <div class="font-montserrat font-bold" style="color:var(--color-ink); font-size:11px; letter-spacing:0.03em;">
                                 #{{ $p->no_order }}
                             </div>
-                            <div class="text-xs mt-0.5" style="color:#9ca3af;">#{{ $p->id }}</div>
+                            <div class="text-xs mt-0.5" style="color:var(--color-subtle);">#{{ $p->id }}</div>
                         </td>
 
                         {{-- Customer --}}
                         <td>
-                            <div class="font-semibold text-[#1a1a1a] text-xs">{{ $p->user?->name ?? '—' }}</div>
-                            <div class="text-xs mt-0.5" style="color:#6b7280;">{{ $p->user?->email ?? '' }}</div>
+                            <div class="font-semibold text-ink text-xs">{{ $p->user?->name ?? '—' }}</div>
+                            <div class="text-xs mt-0.5" style="color:var(--color-muted);">{{ $p->user?->email ?? '' }}</div>
                         </td>
 
                         {{-- Tipe --}}
@@ -432,7 +432,7 @@
 
                         {{-- Total --}}
                         <td>
-                            <span class="font-montserrat font-bold" style="color:#1a1a1a; font-size:12px;">
+                            <span class="font-montserrat font-bold" style="color:var(--color-ink); font-size:12px;">
                                 Rp {{ number_format($p->total, 0, ',', '.') }}
                             </span>
                         </td>
@@ -449,7 +449,7 @@
                                 @endswitch
                             </span>
                             @if($p->no_resi)
-                            <div class="text-xs mt-1" style="color:#6b7280;">
+                            <div class="text-xs mt-1" style="color:var(--color-muted);">
                                 <i class="fas fa-receipt" style="font-size:9px;"></i> {{ $p->no_resi }}
                             </div>
                             @endif
@@ -457,7 +457,7 @@
 
                         {{-- Tanggal --}}
                         <td>
-                            <span class="text-xs" style="color:#6b7280;">
+                            <span class="text-xs" style="color:var(--color-muted);">
                                 {{ $p->tgl_order ? $p->tgl_order->format('d M Y · H:i') : $p->created_at->format('d M Y · H:i') }}
                             </span>
                         </td>
@@ -504,7 +504,7 @@
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="7" style="text-align:center; padding:40px; color:#9ca3af;">
+                        <td colspan="7" style="text-align:center; padding:40px; color:var(--color-subtle);">
                             <i class="fas fa-inbox" style="font-size:24px; margin-bottom:8px; display:block;"></i>
                             Belum ada pesanan.
                             @if(request()->hasAny(['search','status','tipe']))
@@ -519,8 +519,8 @@
 
         {{-- Pagination --}}
         @if($pesanan->hasPages())
-        <div style="padding:12px 16px; border-top:1px solid #e5e7eb; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; background:#faf8f5;">
-            <span class="text-xs" style="color:#6b7280;">
+        <div style="padding:12px 16px; border-top:1px solid var(--color-line); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; background:var(--color-canvas);">
+            <span class="text-xs" style="color:var(--color-muted);">
                 Halaman {{ $pesanan->currentPage() }} dari {{ $pesanan->lastPage() }}
             </span>
             {{ $pesanan->links() }}
@@ -552,7 +552,7 @@
             <div class="modal-header">
                 <div>
                     <div class="flex items-center gap-3 flex-wrap">
-                        <span class="font-montserrat font-bold text-[#1a1a1a] text-sm"
+                        <span class="font-montserrat font-bold text-ink text-sm"
                               x-text="'#' + (order.no_order || '')"></span>
                         <span class="badge"
                               :class="'badge-' + order.status"
@@ -563,10 +563,10 @@
                               x-text="order.tipe_pesanan ? order.tipe_pesanan.charAt(0).toUpperCase() + order.tipe_pesanan.slice(1) : ''">
                         </span>
                     </div>
-                    <div class="text-xs mt-1" style="color:#6b7280;" x-text="order.tanggal || ''"></div>
+                    <div class="text-xs mt-1" style="color:var(--color-muted);" x-text="order.tanggal || ''"></div>
                 </div>
                 <button @click="closeModal()"
-                        style="width:28px; height:28px; border-radius:6px; background:transparent; border:1px solid #e5e7eb; color:#6b7280; display:flex; align-items:center; justify-content:center; cursor:pointer;">
+                        style="width:28px; height:28px; border-radius:6px; background:transparent; border:1px solid var(--color-line); color:var(--color-muted); display:flex; align-items:center; justify-content:center; cursor:pointer;">
                     <i class="fas fa-times" style="font-size:11px;"></i>
                 </button>
             </div>
@@ -580,33 +580,33 @@
                         {{-- Produk Dipesan --}}
                         <div class="modal-section">
                             <div class="modal-section-header">
-                                <i class="fas fa-box" style="color:#6b7280; font-size:11px;"></i>
-                                <span class="text-xs font-semibold uppercase tracking-wide" style="color:#6b7280;">Produk Dipesan</span>
+                                <i class="fas fa-box" style="color:var(--color-muted); font-size:11px;"></i>
+                                <span class="text-xs font-semibold uppercase tracking-wide" style="color:var(--color-muted);">Produk Dipesan</span>
                             </div>
                             <div class="modal-section-body" style="padding:10px 16px;">
                                 <template x-for="(item, i) in (order.items || [])" :key="i">
                                     <div class="prod-row-modal">
-                                        <div style="width:36px; height:36px; border-radius:7px; background:#f5f5f5; border:1px solid #e5e7eb; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
-                                            <i class="fas fa-file-alt" style="color:#9ca3af; font-size:13px;"></i>
+                                        <div style="width:36px; height:36px; border-radius:7px; background:var(--color-surface-muted); border:1px solid var(--color-line); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                                            <i class="fas fa-file-alt" style="color:var(--color-subtle); font-size:13px;"></i>
                                         </div>
                                         <div class="flex-1 min-w-0">
-                                            <div class="text-xs font-semibold text-[#1a1a1a] truncate" x-text="item.nama"></div>
-                                            <div class="text-xs mt-0.5" style="color:#6b7280;">
+                                            <div class="text-xs font-semibold text-ink truncate" x-text="item.nama"></div>
+                                            <div class="text-xs mt-0.5" style="color:var(--color-muted);">
                                                 Qty: <span x-text="item.jumlah"></span>
                                                 &nbsp;×&nbsp;
                                                 <span x-text="'Rp ' + parseInt(item.harga).toLocaleString('id-ID')"></span>
                                             </div>
                                         </div>
                                         <div class="text-right shrink-0">
-                                            <div class="font-montserrat font-bold text-xs" style="color:#1a1a1a;"
+                                            <div class="font-montserrat font-bold text-xs" style="color:var(--color-ink);"
                                                  x-text="'Rp ' + parseInt(item.subtotal).toLocaleString('id-ID')"></div>
                                         </div>
                                     </div>
                                 </template>
                                 {{-- Total --}}
-                                <div style="border-top:1px solid #e5e7eb; margin-top:8px; padding-top:10px; display:flex; justify-content:space-between;">
-                                    <span class="font-semibold text-sm text-[#1a1a1a]">Total</span>
-                                    <span class="font-montserrat font-bold" style="color:#1a1a1a; font-size:1.1rem;"
+                                <div style="border-top:1px solid var(--color-line); margin-top:8px; padding-top:10px; display:flex; justify-content:space-between;">
+                                    <span class="font-semibold text-sm text-ink">Total</span>
+                                    <span class="font-montserrat font-bold" style="color:var(--color-ink); font-size:1.1rem;"
                                           x-text="'Rp ' + parseInt(order.total || 0).toLocaleString('id-ID')"></span>
                                 </div>
                             </div>
@@ -615,28 +615,28 @@
                         {{-- Info Customer --}}
                         <div class="modal-section">
                             <div class="modal-section-header">
-                                <i class="fas fa-user" style="color:#6b7280; font-size:11px;"></i>
-                                <span class="text-xs font-semibold uppercase tracking-wide" style="color:#6b7280;">Info Customer</span>
+                                <i class="fas fa-user" style="color:var(--color-muted); font-size:11px;"></i>
+                                <span class="text-xs font-semibold uppercase tracking-wide" style="color:var(--color-muted);">Info Customer</span>
                             </div>
                             <div class="modal-section-body">
                                 <div class="info-row">
-                                    <span style="color:#6b7280;">Nama</span>
-                                    <span class="font-semibold text-[#1a1a1a] text-xs" x-text="order.customer || '—'"></span>
+                                    <span style="color:var(--color-muted);">Nama</span>
+                                    <span class="font-semibold text-ink text-xs" x-text="order.customer || '—'"></span>
                                 </div>
                                 <div class="info-row">
-                                    <span style="color:#6b7280;">Email</span>
-                                    <span class="text-xs" style="color:#6b7280;" x-text="order.email || '—'"></span>
+                                    <span style="color:var(--color-muted);">Email</span>
+                                    <span class="text-xs" style="color:var(--color-muted);" x-text="order.email || '—'"></span>
                                 </div>
                                 <div class="info-row" x-show="order.tipe_pesanan === 'fisik'">
-                                    <span style="color:#6b7280;">Alamat</span>
-                                    <span class="text-xs" style="color:#6b7280; max-width:180px; text-align:right;" x-text="order.alamat || 'Tidak ada'"></span>
+                                    <span style="color:var(--color-muted);">Alamat</span>
+                                    <span class="text-xs" style="color:var(--color-muted); max-width:180px; text-align:right;" x-text="order.alamat || 'Tidak ada'"></span>
                                 </div>
                                 <div class="info-row" x-show="order.tipe_pesanan === 'fisik'">
-                                    <span style="color:#6b7280;">Kurir</span>
-                                    <span class="text-xs font-semibold text-[#1a1a1a]" x-text="order.kurir || 'Belum dipilih'"></span>
+                                    <span style="color:var(--color-muted);">Kurir</span>
+                                    <span class="text-xs font-semibold text-ink" x-text="order.kurir || 'Belum dipilih'"></span>
                                 </div>
                                 <div class="info-row" x-show="order.no_resi">
-                                    <span style="color:#6b7280;">No. Resi</span>
+                                    <span style="color:var(--color-muted);">No. Resi</span>
                                     <span class="text-xs font-semibold" style="color:#1d4ed8;" x-text="order.no_resi"></span>
                                 </div>
                             </div>
@@ -648,8 +648,8 @@
                         {{-- Form Update Status --}}
                         <div class="modal-section">
                             <div class="modal-section-header">
-                                <i class="fas fa-exchange-alt" style="color:#6b7280; font-size:11px;"></i>
-                                <span class="text-xs font-semibold uppercase tracking-wide" style="color:#6b7280;">Update Status Pesanan</span>
+                                <i class="fas fa-exchange-alt" style="color:var(--color-muted); font-size:11px;"></i>
+                                <span class="text-xs font-semibold uppercase tracking-wide" style="color:var(--color-muted);">Update Status Pesanan</span>
                             </div>
                             <div class="modal-section-body">
                                 <form id="formUpdateStatus" method="POST" action="">
@@ -657,7 +657,7 @@
                                     @method('PUT')
 
                                     <div class="mb-3">
-                                        <label class="text-xs font-semibold uppercase tracking-wide mb-2 block" style="color:#6b7280;">Status Baru</label>
+                                        <label class="text-xs font-semibold uppercase tracking-wide mb-2 block" style="color:var(--color-muted);">Status Baru</label>
                                         <select id="selectStatus" name="status" class="modal-input" x-model="newStatus">
                                             <option value="pending">Pending</option>
                                             <option value="diproses">Diproses</option>
@@ -669,7 +669,7 @@
 
                                     {{-- Input Resi (muncul kalau fisik & status dikirim) --}}
                                     <div x-show="order.tipe_pesanan === 'fisik' && newStatus === 'dikirim'" class="mb-3">
-                                        <label class="text-xs font-semibold uppercase tracking-wide mb-2 block" style="color:#6b7280;">
+                                        <label class="text-xs font-semibold uppercase tracking-wide mb-2 block" style="color:var(--color-muted);">
                                             No. Resi Pengiriman <span style="color:#ef4444;">*</span>
                                         </label>
                                         <input type="text" id="inputResi" name="no_resi" class="modal-input"
@@ -679,7 +679,7 @@
 
                                     {{-- Timeline --}}
                                     <div class="mt-4">
-                                        <div class="text-xs font-semibold uppercase tracking-wide mb-3" style="color:#6b7280;">Timeline Status</div>
+                                        <div class="text-xs font-semibold uppercase tracking-wide mb-3" style="color:var(--color-muted);">Timeline Status</div>
                                         @php
                                         $timeline = [
                                             ['label' => 'Pesanan Dibuat',          'status' => 'pending'],
@@ -696,12 +696,12 @@
                                                      'active': order.status === '{{ $tl['status'] }}',
                                                      'done': ['pending','diproses','dikirim','selesai'].indexOf(order.status) > ['pending','diproses','dikirim','selesai'].indexOf('{{ $tl['status'] }}')
                                                  }">
-                                                <i class="fas fa-check" style="font-size:7px; color:#9ca3af;"></i>
+                                                <i class="fas fa-check" style="font-size:7px; color:var(--color-subtle);"></i>
                                             </div>
                                             <div class="flex-1 pt-0.5">
                                                 <span class="text-xs font-semibold"
                                                       :style="{
-                                                          color: order.status === '{{ $tl['status'] }}' ? '#1a1a1a' : '#9ca3af'
+                                                          color: order.status === '{{ $tl['status'] }}' ? 'var(--color-ink)' : 'var(--color-subtle)'
                                                       }">
                                                     {{ $tl['label'] }}
                                                 </span>
@@ -714,7 +714,7 @@
                                                 <i class="fas fa-times" style="font-size:7px; color:#ffffff;"></i>
                                             </div>
                                             <div class="flex-1 pt-0.5">
-                                                <span class="text-xs font-semibold" style="color:#dc2626;">Dibatalkan</span>
+                                                <span class="text-xs font-semibold" style="color:var(--color-danger);">Dibatalkan</span>
                                             </div>
                                         </div>
                                     </div>

@@ -323,7 +323,7 @@
 {{-- ════════════════════════════════════════
      HALAMAN DETAIL PRODUK
 ════════════════════════════════════════ --}}
-<div class="min-h-screen py-10" style="background:#faf8f5;"
+<div class="min-h-screen py-10" style="background:var(--color-canvas);"
      x-data="detailApp()">
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -333,10 +333,10 @@
             <a href="{{ route('home') }}" class="breadcrumb-link">
                 <i class="fas fa-home mr-1" style="font-size:11px;"></i>Beranda
             </a>
-            <i class="fas fa-chevron-right" style="color:#d1d5db; font-size:9px;"></i>
+            <i class="fas fa-chevron-right" style="color:var(--color-line-strong); font-size:9px;"></i>
             <a href="{{ route('katalog') }}" class="breadcrumb-link">Katalog</a>
-            <i class="fas fa-chevron-right" style="color:#d1d5db; font-size:9px;"></i>
-            <span class="text-sm truncate max-w-xs" style="color:#333333;">{{ $produk->nama_produk }}</span>
+            <i class="fas fa-chevron-right" style="color:var(--color-line-strong); font-size:9px;"></i>
+            <span class="text-sm truncate max-w-xs" style="color:var(--color-ink-soft);">{{ $produk->nama_produk }}</span>
         </nav>
 
         {{-- ════════════════════════════════
@@ -371,7 +371,7 @@
                     {{-- Zoom hint --}}
                     <div class="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100">
                         <span class="px-2.5 py-1 rounded text-xs"
-                              style="background:rgba(255,255,255,0.85); color:#6b7280; border:1px solid #e5e7eb;">
+                              style="background:rgba(255,255,255,0.85); color:var(--color-muted); border:1px solid var(--color-line);">
                             <i class="fas fa-expand-alt mr-1" style="font-size:9px;"></i>Zoom
                         </span>
                     </div>
@@ -410,10 +410,10 @@
                         ['fas fa-headset',    'Support',      'Chat WA 08.00–20.00'],
                     ] as [$icon, $title, $sub])
                     <div class="flex flex-col items-center text-center px-2 py-3 rounded-10"
-                         style="background:#ffffff; border:1px solid #e5e7eb; border-radius:10px;">
-                        <i class="{{ $icon }} mb-1.5" style="color:#333333; font-size:14px;"></i>
-                        <span class="text-xs font-semibold text-[#1a1a1a]">{{ $title }}</span>
-                        <span class="text-xs leading-tight mt-0.5" style="color:#6b7280;">{{ $sub }}</span>
+                         style="background:#ffffff; border:1px solid var(--color-line); border-radius:10px;">
+                        <i class="{{ $icon }} mb-1.5" style="color:var(--color-ink-soft); font-size:14px;"></i>
+                        <span class="text-xs font-semibold text-ink">{{ $title }}</span>
+                        <span class="text-xs leading-tight mt-0.5" style="color:var(--color-muted);">{{ $sub }}</span>
                     </div>
                     @endforeach
                 </div>
@@ -441,7 +441,7 @@
                     </div>
 
                     {{-- Nama Produk --}}
-                    <h1 class="text-3xl font-bold text-[#1a1a1a] font-montserrat leading-tight mb-3">
+                    <h1 class="text-3xl font-bold text-ink font-montserrat leading-tight mb-3">
                         {{ $produk->nama_produk }}
                     </h1>
 
@@ -452,12 +452,12 @@
                                 <i class="fas fa-star" style="font-size:13px; color:#fbbf24;"></i>
                             @endfor
                         </div>
-                        <span class="font-semibold text-sm" style="color:#1a1a1a;">4.8</span>
-                        <span class="text-sm" style="color:#d1d5db;">/</span>
-                        <span class="text-sm" style="color:#6b7280;">5.0 · 24 ulasan</span>
+                        <span class="font-semibold text-sm" style="color:var(--color-ink);">4.8</span>
+                        <span class="text-sm" style="color:var(--color-line-strong);">/</span>
+                        <span class="text-sm" style="color:var(--color-muted);">5.0 · 24 ulasan</span>
                         <span class="ml-2 text-xs px-2 py-0.5 rounded"
-                              style="background:#f5f5f5; border:1px solid #e5e7eb; color:#6b7280;">
-                            <i class="fas fa-check-circle mr-1" style="color:#6b7280;"></i>Terverifikasi
+                              style="background:var(--color-surface-muted); border:1px solid var(--color-line); color:var(--color-muted);">
+                            <i class="fas fa-check-circle mr-1" style="color:var(--color-muted);"></i>Terverifikasi
                         </span>
                     </div>
 
@@ -465,18 +465,18 @@
 
                     {{-- Harga --}}
                     <div class="mb-5">
-                        <p class="text-xs uppercase tracking-widest mb-1" style="color:#6b7280;">Harga</p>
+                        <p class="text-xs uppercase tracking-widest mb-1" style="color:var(--color-muted);">Harga</p>
                         <div class="harga-besar">
                             Rp {{ number_format($produk->harga, 0, ',', '.') }}
                         </div>
                         @if($produk->tipe === 'digital')
-                            <p class="text-xs mt-1.5 flex items-center gap-1.5" style="color:#6b7280;">
-                                <i class="fas fa-truck-fast" style="font-size:10px; color:#6b7280;"></i>
+                            <p class="text-xs mt-1.5 flex items-center gap-1.5" style="color:var(--color-muted);">
+                                <i class="fas fa-truck-fast" style="font-size:10px; color:var(--color-muted);"></i>
                                 Tidak ada ongkir · Download dari Riwayat Pesanan setelah pembayaran diverifikasi
                             </p>
                         @else
-                            <p class="text-xs mt-1.5 flex items-center gap-1.5" style="color:#6b7280;">
-                                <i class="fas fa-truck" style="font-size:10px; color:#6b7280;"></i>
+                            <p class="text-xs mt-1.5 flex items-center gap-1.5" style="color:var(--color-muted);">
+                                <i class="fas fa-truck" style="font-size:10px; color:var(--color-muted);"></i>
                                 Harga belum termasuk ongkos kirim
                             </p>
                         @endif
@@ -484,7 +484,7 @@
 
                     {{-- Deskripsi singkat --}}
                     @if($produk->deskripsi)
-                    <p class="text-sm leading-relaxed mb-5" style="color:#6b7280;">
+                    <p class="text-sm leading-relaxed mb-5" style="color:var(--color-muted);">
                         {{ Str::limit(strip_tags($produk->deskripsi), 160) }}
                     </p>
                     @endif
@@ -496,9 +496,9 @@
                     <div class="mb-5">
                         {{-- Pilihan Ukuran --}}
                         <div class="mb-4">
-                            <p class="text-xs uppercase tracking-widest mb-2.5" style="color:#6b7280;">
+                            <p class="text-xs uppercase tracking-widest mb-2.5" style="color:var(--color-muted);">
                                 Ukuran
-                                <span class="ml-2 normal-case text-xs lowercase tracking-normal" style="color:#6b7280;">
+                                <span class="ml-2 normal-case text-xs lowercase tracking-normal" style="color:var(--color-muted);">
                                     — pilih satu
                                 </span>
                             </p>
@@ -512,10 +512,10 @@
                                 </button>
                                 @endforeach
                             </div>
-                            <p class="text-xs mt-2" style="color:#6b7280;">
+                            <p class="text-xs mt-2" style="color:var(--color-muted);">
                                 <i class="fas fa-ruler-combined mr-1" style="font-size:10px;"></i>
                                 <a href="#tab-ukuran" @click.prevent="openTab('ukuran')"
-                                   class="underline underline-offset-2 cursor-pointer hover:text-[#1a1a1a] transition-colors">
+                                   class="underline underline-offset-2 cursor-pointer hover:text-ink transition-colors">
                                     Lihat panduan ukuran
                                 </a>
                             </p>
@@ -523,7 +523,7 @@
 
                         {{-- Qty + Stok --}}
                         <div>
-                            <p class="text-xs uppercase tracking-widest mb-2.5" style="color:#6b7280;">Jumlah</p>
+                            <p class="text-xs uppercase tracking-widest mb-2.5" style="color:var(--color-muted);">Jumlah</p>
                             <div class="flex items-center gap-3">
                                 <div class="flex items-center gap-1.5">
                                     <button type="button" class="qty-btn" @click="qty = Math.max(1, qty - 1)">
@@ -539,15 +539,15 @@
                                 </div>
                                 <div>
                                     @if($produk->stok > 0)
-                                        <span class="flex items-center gap-1.5 text-sm" style="color:#6b7280;">
-                                            <i class="fas fa-check-circle" style="color:#6b7280; font-size:12px;"></i>
+                                        <span class="flex items-center gap-1.5 text-sm" style="color:var(--color-muted);">
+                                            <i class="fas fa-check-circle" style="color:var(--color-muted); font-size:12px;"></i>
                                             Stok tersedia:
-                                            <span class="font-semibold" style="color:#1a1a1a;">
+                                            <span class="font-semibold" style="color:var(--color-ink);">
                                                 {{ $produk->stok }} pcs
                                             </span>
                                         </span>
                                     @else
-                                        <span class="flex items-center gap-1.5 text-sm" style="color:#1a1a1a;">
+                                        <span class="flex items-center gap-1.5 text-sm" style="color:var(--color-ink);">
                                             <i class="fas fa-times-circle" style="font-size:12px;"></i>
                                             Stok habis
                                         </span>
@@ -562,17 +562,17 @@
                     <div class="digital-box mb-5">
                         <div class="flex gap-3">
                             <div class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0"
-                                 style="background:#ffffff; border:1px solid #e5e7eb;">
-                                <i class="fas fa-file-pdf" style="color:#333333; font-size:16px;"></i>
+                                 style="background:#ffffff; border:1px solid var(--color-line);">
+                                <i class="fas fa-file-pdf" style="color:var(--color-ink-soft); font-size:16px;"></i>
                             </div>
                             <div>
-                                <p class="text-sm font-semibold text-[#1a1a1a] mb-1">File PDF Digital</p>
-                                <p class="text-xs leading-relaxed" style="color:#6b7280;">
+                                <p class="text-sm font-semibold text-ink mb-1">File PDF Digital</p>
+                                <p class="text-xs leading-relaxed" style="color:var(--color-muted);">
                                     Bisa didownload dari Riwayat Pesanan setelah pembayaran dikonfirmasi.
                                 </p>
                             </div>
                         </div>
-                        <div class="mt-3 pt-3" style="border-top:1px solid #e5e7eb;">
+                        <div class="mt-3 pt-3" style="border-top:1px solid var(--color-line);">
                             <div class="grid grid-cols-2 gap-2">
                                 @foreach([
                                     ['fas fa-truck-slash', 'Tidak ada ongkir'],
@@ -580,8 +580,8 @@
                                     ['fas fa-file-alt',    'Format PDF resolusi tinggi'],
                                     ['fas fa-print',       'Bisa dicetak sendiri'],
                                 ] as [$ic, $lb])
-                                <div class="flex items-center gap-1.5 text-xs" style="color:#6b7280;">
-                                    <i class="{{ $ic }}" style="color:#6b7280; font-size:10px;"></i>
+                                <div class="flex items-center gap-1.5 text-xs" style="color:var(--color-muted);">
+                                    <i class="{{ $ic }}" style="color:var(--color-muted); font-size:10px;"></i>
                                     {{ $lb }}
                                 </div>
                                 @endforeach
@@ -596,7 +596,7 @@
                         @if($produk->tipe === 'fisik' && $produk->stok <= 0)
                         <button disabled
                                 class="btn-beli opacity-40 cursor-not-allowed"
-                                style="background: #9ca3af;">
+                                style="background: var(--color-subtle);">
                             <i class="fas fa-times-circle"></i>
                             Stok Habis
                         </button>
@@ -637,15 +637,15 @@
                     </div>
 
                     {{-- ── INFO TAMBAHAN ── --}}
-                    <div style="background:#f5f5f5; border:1px solid #e5e7eb; border-radius:10px; padding:4px 12px;">
+                    <div style="background:var(--color-surface-muted); border:1px solid var(--color-line); border-radius:10px; padding:4px 12px;">
 
                         <div class="info-row">
                             <div class="info-row-icon">
-                                <i class="fas fa-tag" style="color:#6b7280; font-size:11px;"></i>
+                                <i class="fas fa-tag" style="color:var(--color-muted); font-size:11px;"></i>
                             </div>
                             <div>
-                                <span class="text-xs" style="color:#6b7280;">Kategori</span>
-                                <p class="text-sm font-medium" style="color:#1a1a1a;">
+                                <span class="text-xs" style="color:var(--color-muted);">Kategori</span>
+                                <p class="text-sm font-medium" style="color:var(--color-ink);">
                                     {{ $produk->kategori->nama_kategori ?? '—' }}
                                 </p>
                             </div>
@@ -653,17 +653,17 @@
 
                         <div class="info-row">
                             <div class="info-row-icon">
-                                <i class="fas fa-circle-check" style="color:#6b7280; font-size:11px;"></i>
+                                <i class="fas fa-circle-check" style="color:var(--color-muted); font-size:11px;"></i>
                             </div>
                             <div>
-                                <span class="text-xs" style="color:#6b7280;">Status</span>
-                                <p class="text-sm font-medium" style="color:#1a1a1a;">
+                                <span class="text-xs" style="color:var(--color-muted);">Status</span>
+                                <p class="text-sm font-medium" style="color:var(--color-ink);">
                                     @if($produk->status === 'aktif')
-                                        <span style="color:#16a34a;">
+                                        <span style="color:var(--color-success);">
                                             <i class="fas fa-circle" style="font-size:8px; margin-right:4px;"></i>Aktif & Tersedia
                                         </span>
                                     @else
-                                        <span style="color:#6b7280;">Tidak Tersedia</span>
+                                        <span style="color:var(--color-muted);">Tidak Tersedia</span>
                                     @endif
                                 </p>
                             </div>
@@ -674,12 +674,12 @@
                                 <i class="fab fa-whatsapp" style="color:#22c55e; font-size:12px;"></i>
                             </div>
                             <div>
-                                <span class="text-xs" style="color:#6b7280;">Free Konsultasi</span>
+                                <span class="text-xs" style="color:var(--color-muted);">Free Konsultasi</span>
                                 <p class="text-sm font-medium">
                                     <a href="https://wa.me/6282100000000?text={{ urlencode('Halo, saya mau tanya tentang produk: '.$produk->nama_produk) }}"
                                        target="_blank"
-                                       class="transition-colors hover:text-[#1a1a1a]"
-                                       style="color:#333333;">
+                                       class="transition-colors hover:text-ink"
+                                       style="color:var(--color-ink-soft);">
                                         Chat via WhatsApp
                                         <i class="fas fa-external-link-alt ml-1" style="font-size:10px;"></i>
                                     </a>
@@ -689,10 +689,10 @@
 
                         <div class="info-row">
                             <div class="info-row-icon">
-                                <i class="fas fa-share-alt" style="color:#6b7280; font-size:11px;"></i>
+                                <i class="fas fa-share-alt" style="color:var(--color-muted); font-size:11px;"></i>
                             </div>
                             <div class="flex-1">
-                                <span class="text-xs block mb-1.5" style="color:#6b7280;">Bagikan Produk</span>
+                                <span class="text-xs block mb-1.5" style="color:var(--color-muted);">Bagikan Produk</span>
                                 <div class="flex gap-2">
                                     @foreach([
                                         ['fab fa-whatsapp',   '#22c55e', 'https://wa.me/?text='.urlencode($produk->nama_produk.' - '.url()->current())],
@@ -701,14 +701,14 @@
                                     ] as [$ic, $clr, $href])
                                     <a href="{{ $href }}" target="_blank"
                                        class="w-7 h-7 rounded-lg flex items-center justify-center text-xs transition-all hover:scale-110"
-                                       style="background:#ffffff; border:1px solid #e5e7eb; color:{{ $clr }};">
+                                       style="background:#ffffff; border:1px solid var(--color-line); color:{{ $clr }};">
                                         <i class="{{ $ic }}"></i>
                                     </a>
                                     @endforeach
                                     <button type="button"
                                             onclick="navigator.clipboard.writeText('{{ url()->current() }}').then(()=>alert('Link disalin!'))"
                                             class="w-7 h-7 rounded-lg flex items-center justify-center text-xs transition-all hover:scale-110"
-                                            style="background:#ffffff; border:1px solid #e5e7eb; color:#6b7280;">
+                                            style="background:#ffffff; border:1px solid var(--color-line); color:var(--color-muted);">
                                         <i class="fas fa-link"></i>
                                     </button>
                                 </div>
@@ -767,16 +767,16 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                         {{-- Tabel Ukuran --}}
                         <div>
-                            <h3 class="font-semibold text-[#1a1a1a] font-montserrat mb-4 text-sm uppercase tracking-wide">
-                                <i class="fas fa-ruler-horizontal mr-2" style="color:#333333;"></i>
+                            <h3 class="font-semibold text-ink font-montserrat mb-4 text-sm uppercase tracking-wide">
+                                <i class="fas fa-ruler-horizontal mr-2" style="color:var(--color-ink-soft);"></i>
                                 Tabel Ukuran (cm)
                             </h3>
-                            <div class="overflow-hidden rounded-10" style="border:1px solid #e5e7eb; border-radius:10px;">
+                            <div class="overflow-hidden rounded-10" style="border:1px solid var(--color-line); border-radius:10px;">
                                 <table class="w-full text-sm">
                                     <thead>
-                                        <tr style="background:#f5f5f5; border-bottom:1px solid #e5e7eb;">
+                                        <tr style="background:var(--color-surface-muted); border-bottom:1px solid var(--color-line);">
                                             @foreach(['Ukuran','Lingkar Dada','Lingkar Pinggang','Panjang'] as $h)
-                                            <th class="px-4 py-3 text-left font-semibold text-xs uppercase tracking-wide" style="color:#6b7280;">{{ $h }}</th>
+                                            <th class="px-4 py-3 text-left font-semibold text-xs uppercase tracking-wide" style="color:var(--color-muted);">{{ $h }}</th>
                                             @endforeach
                                         </tr>
                                     </thead>
@@ -791,7 +791,7 @@
                                         <tr style="border-bottom:1px solid #f0f0f0;">
                                             @foreach($row as $i => $cell)
                                             <td class="px-4 py-3 text-sm"
-                                                style="color: {{ $i === 0 ? '#1a1a1a' : '#6b7280' }}; font-weight: {{ $i === 0 ? '700' : '400' }};">
+                                                style="color: {{ $i === 0 ? 'var(--color-ink)' : 'var(--color-muted)' }}; font-weight: {{ $i === 0 ? '700' : '400' }};">
                                                 {{ $cell }}
                                             </td>
                                             @endforeach
@@ -804,8 +804,8 @@
 
                         {{-- Info Bahan --}}
                         <div>
-                            <h3 class="font-semibold text-[#1a1a1a] font-montserrat mb-4 text-sm uppercase tracking-wide">
-                                <i class="fas fa-tshirt mr-2" style="color:#333333;"></i>
+                            <h3 class="font-semibold text-ink font-montserrat mb-4 text-sm uppercase tracking-wide">
+                                <i class="fas fa-tshirt mr-2" style="color:var(--color-ink-soft);"></i>
                                 Informasi Bahan
                             </h3>
                             <div class="space-y-3">
@@ -817,8 +817,8 @@
                                     ['Isi Pola',       'Depan, Belakang, Lengan, Kerah'],
                                 ] as [$label, $val])
                                 <div class="flex items-start gap-3 py-2.5" style="border-bottom:1px solid #f0f0f0;">
-                                    <span class="text-sm w-32 shrink-0" style="color:#6b7280;">{{ $label }}</span>
-                                    <span class="text-sm" style="color:#1a1a1a;">{{ $val }}</span>
+                                    <span class="text-sm w-32 shrink-0" style="color:var(--color-muted);">{{ $label }}</span>
+                                    <span class="text-sm" style="color:var(--color-ink);">{{ $val }}</span>
                                 </div>
                                 @endforeach
                             </div>
@@ -853,19 +853,19 @@
                         <div class="flex gap-4">
                             <div class="flex flex-col items-center">
                                 <div class="w-9 h-9 rounded-full flex items-center justify-center shrink-0 font-bold text-sm font-montserrat"
-                                     style="background: #1a1a1a; border: 1px solid #333333; color: #ffffff;">
+                                     style="background: var(--color-ink); border: 1px solid var(--color-ink-soft); color: #ffffff;">
                                     {{ $i + 1 }}
                                 </div>
                                 @if($i < count($langkah) - 1)
-                                <div class="w-px flex-1 mt-2" style="background:#e5e7eb; min-height:20px;"></div>
+                                <div class="w-px flex-1 mt-2" style="background:var(--color-line); min-height:20px;"></div>
                                 @endif
                             </div>
                             <div class="pb-4">
-                                <h4 class="font-semibold text-[#1a1a1a] text-sm mb-1 flex items-center gap-2">
-                                    <i class="{{ $icon }}" style="color:#6b7280; font-size:11px;"></i>
+                                <h4 class="font-semibold text-ink text-sm mb-1 flex items-center gap-2">
+                                    <i class="{{ $icon }}" style="color:var(--color-muted); font-size:11px;"></i>
                                     {{ $judul }}
                                 </h4>
-                                <p class="text-sm" style="color:#6b7280;">{{ $desc }}</p>
+                                <p class="text-sm" style="color:var(--color-muted);">{{ $desc }}</p>
                             </div>
                         </div>
                         @endforeach
@@ -876,26 +876,26 @@
                 <div class="tab-panel" :class="activeTab === 'ulasan' ? 'active' : ''">
 
                     {{-- Summary rating --}}
-                    <div class="flex flex-col sm:flex-row gap-6 mb-8 pb-8" style="border-bottom:1px solid #e5e7eb;">
+                    <div class="flex flex-col sm:flex-row gap-6 mb-8 pb-8" style="border-bottom:1px solid var(--color-line);">
                         <div class="flex flex-col items-center justify-center shrink-0"
-                             style="background:#f5f5f5; border:1px solid #e5e7eb; border-radius:12px; padding:24px 32px;">
-                            <div class="font-montserrat font-black text-5xl" style="color:#1a1a1a; line-height:1;">4.8</div>
+                             style="background:var(--color-surface-muted); border:1px solid var(--color-line); border-radius:12px; padding:24px 32px;">
+                            <div class="font-montserrat font-black text-5xl" style="color:var(--color-ink); line-height:1;">4.8</div>
                             <div class="flex gap-0.5 my-2">
                                 @for($s=1;$s<=5;$s++)
                                     <i class="fas fa-star" style="font-size:14px; color:#fbbf24;"></i>
                                 @endfor
                             </div>
-                            <span class="text-xs" style="color:#6b7280;">dari 24 ulasan</span>
+                            <span class="text-xs" style="color:var(--color-muted);">dari 24 ulasan</span>
                         </div>
                         <div class="flex-1 space-y-2">
                             @foreach([5=>85, 4=>10, 3=>3, 2=>1, 1=>1] as $star => $pct)
                             <div class="flex items-center gap-3">
-                                <span class="text-xs w-3 text-right shrink-0" style="color:#6b7280;">{{ $star }}</span>
+                                <span class="text-xs w-3 text-right shrink-0" style="color:var(--color-muted);">{{ $star }}</span>
                                 <i class="fas fa-star shrink-0" style="color:#fbbf24; font-size:10px;"></i>
-                                <div class="flex-1 h-1.5 rounded-full overflow-hidden" style="background:#e5e7eb;">
-                                    <div class="h-full rounded-full" style="width:{{ $pct }}%; background: #1a1a1a;"></div>
+                                <div class="flex-1 h-1.5 rounded-full overflow-hidden" style="background:var(--color-line);">
+                                    <div class="h-full rounded-full" style="width:{{ $pct }}%; background: var(--color-ink);"></div>
                                 </div>
-                                <span class="text-xs w-7 shrink-0" style="color:#6b7280;">{{ $pct }}%</span>
+                                <span class="text-xs w-7 shrink-0" style="color:var(--color-muted);">{{ $pct }}%</span>
                             </div>
                             @endforeach
                         </div>
@@ -913,17 +913,17 @@
                                 <div class="avatar-circle">{{ substr($nama, 0, 1) }}</div>
                                 <div class="flex-1 min-w-0">
                                     <div class="flex items-center justify-between gap-2 flex-wrap">
-                                        <span class="font-semibold text-sm text-[#1a1a1a]">{{ $nama }}</span>
-                                        <span class="text-xs" style="color:#6b7280;">{{ $waktu }}</span>
+                                        <span class="font-semibold text-sm text-ink">{{ $nama }}</span>
+                                        <span class="text-xs" style="color:var(--color-muted);">{{ $waktu }}</span>
                                     </div>
                                     <div class="flex gap-0.5 mt-0.5">
                                         @for($s=1;$s<=5;$s++)
-                                        <i class="fas fa-star" style="font-size:10px; color:{{ $s<=$rating ? '#fbbf24' : '#d1d5db' }};"></i>
+                                        <i class="fas fa-star" style="font-size:10px; color:{{ $s<=$rating ? '#fbbf24' : 'var(--color-line-strong)' }};"></i>
                                         @endfor
                                     </div>
                                 </div>
                             </div>
-                            <p class="text-sm" style="color:#6b7280;">{{ $isi }}</p>
+                            <p class="text-sm" style="color:var(--color-muted);">{{ $isi }}</p>
                         </div>
                         @endforeach
                     </div>
@@ -953,10 +953,10 @@
             {{-- Judul section --}}
             <div class="flex items-center justify-between mb-6">
                 <div>
-                    <h2 class="text-xl font-bold text-[#1a1a1a] font-montserrat tracking-tight">
+                    <h2 class="text-xl font-bold text-ink font-montserrat tracking-tight">
                         Produk Serupa
                     </h2>
-                    <p class="text-sm mt-0.5" style="color:#6b7280;">
+                    <p class="text-sm mt-0.5" style="color:var(--color-muted);">
                         Dari kategori {{ $produk->kategori->nama_kategori ?? 'sama' }}
                     </p>
                 </div>
@@ -994,15 +994,15 @@
                     <div class="p-3 flex flex-col flex-1">
                         <div class="flex items-center gap-0.5 mb-1.5">
                             @for($s=1;$s<=5;$s++)
-                                <i class="fas fa-star" style="font-size:9px; color:{{ $s<=4 ? '#fbbf24' : '#d1d5db' }};"></i>
+                                <i class="fas fa-star" style="font-size:9px; color:{{ $s<=4 ? '#fbbf24' : 'var(--color-line-strong)' }};"></i>
                             @endfor
-                            <span class="ml-1 text-xs" style="color:#6b7280;">4.8</span>
+                            <span class="ml-1 text-xs" style="color:var(--color-muted);">4.8</span>
                         </div>
-                        <h4 class="font-semibold text-[#1a1a1a] text-xs leading-snug mb-1 font-montserrat line-clamp-2">
+                        <h4 class="font-semibold text-ink text-xs leading-snug mb-1 font-montserrat line-clamp-2">
                             {{ $item->nama_produk }}
                         </h4>
-                        <div class="mt-auto pt-2" style="border-top:1px solid #e5e7eb; margin-top:8px;">
-                            <span class="font-bold text-sm font-montserrat" style="color:#1a1a1a;">
+                        <div class="mt-auto pt-2" style="border-top:1px solid var(--color-line); margin-top:8px;">
+                            <span class="font-bold text-sm font-montserrat" style="color:var(--color-ink);">
                                 Rp {{ number_format($item->harga, 0, ',', '.') }}
                             </span>
                         </div>

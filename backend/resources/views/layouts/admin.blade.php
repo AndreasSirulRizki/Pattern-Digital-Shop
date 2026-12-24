@@ -426,21 +426,21 @@
     <div class="sidebar-footer">
         {{-- Admin info --}}
         <div class="flex items-center gap-2.5 px-2 py-2 mb-2 rounded-lg"
-             style="background:#f5f5f5; border:1px solid #e5e7eb;"
+             style="background:var(--color-surface-muted); border:1px solid var(--color-line);"
              x-show="sidebarOpen || window.innerWidth < 1024">
-            <div style="width:28px; height:28px; border-radius:6px; background:linear-gradient(135deg,#1a1a1a,#333333); border:1px solid #e5e7eb; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+            <div style="width:28px; height:28px; border-radius:6px; background:linear-gradient(135deg,var(--color-ink),var(--color-ink-soft)); border:1px solid var(--color-line); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
                 <span style="font-size:10px; font-weight:700; color:#ffffff;">AD</span>
             </div>
             <div class="overflow-hidden">
-                <div class="text-xs font-semibold text-[#1a1a1a] truncate">{{ Auth::user()->name ?? 'Admin' }}</div>
-                <div class="text-xs truncate" style="color:#9ca3af;">Superadmin</div>
+                <div class="text-xs font-semibold text-ink truncate">{{ Auth::user()->name ?? 'Admin' }}</div>
+                <div class="text-xs truncate" style="color:var(--color-subtle);">Superadmin</div>
             </div>
         </div>
 
         {{-- Logout --}}
         <form method="POST" action="{{ route('logout') }}">
             @csrf
-            <button type="submit" class="nav-item w-full" style="color:#6b7280;">
+            <button type="submit" class="nav-item w-full" style="color:var(--color-muted);">
                 <i class="fas fa-sign-out-alt nav-icon" style="color:#ef4444;"></i>
                 <span x-show="sidebarOpen || window.innerWidth < 1024" style="color:#ef4444;">Keluar Sistem</span>
             </button>
@@ -488,7 +488,7 @@
         <div class="topbar-right">
             {{-- Search --}}
             <div class="relative hidden md:block">
-                <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2" style="color:#9ca3af; font-size:11px;"></i>
+                <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2" style="color:var(--color-subtle); font-size:11px;"></i>
                 <input type="text" placeholder="Cari pesanan, SKU, produk..." class="topbar-search">
             </div>
 
@@ -508,19 +508,19 @@
                      x-transition:enter-start="opacity-0 translate-y-1"
                      x-transition:enter-end="opacity-100 translate-y-0"
                      style="position:absolute; right:0; top:calc(100% + 8px); width:180px;
-                            background:#ffffff; border:1px solid #e5e7eb; border-radius:10px;
+                            background:#ffffff; border:1px solid var(--color-line); border-radius:10px;
                             z-index:100; overflow:hidden; box-shadow:0 8px 24px rgba(0,0,0,0.08);">
-                    <div style="padding:10px 14px; border-bottom:1px solid #e5e7eb;">
-                        <div class="text-xs font-semibold text-[#1a1a1a]">{{ Auth::user()->name ?? 'Admin' }}</div>
-                        <div class="text-xs mt-0.5" style="color:#9ca3af;">{{ Auth::user()->email ?? '' }}</div>
+                    <div style="padding:10px 14px; border-bottom:1px solid var(--color-line);">
+                        <div class="text-xs font-semibold text-ink">{{ Auth::user()->name ?? 'Admin' }}</div>
+                        <div class="text-xs mt-0.5" style="color:var(--color-subtle);">{{ Auth::user()->email ?? '' }}</div>
                     </div>
                     <div style="padding:5px;">
                         <a href="{{ route('home') }}" target="_blank"
-                           class="flex items-center gap-2 px-3 py-2 rounded-lg text-xs transition-colors hover:bg-[#f5f5f5]"
-                           style="color:#6b7280;">
+                           class="flex items-center gap-2 px-3 py-2 rounded-lg text-xs transition-colors hover:bg-surface-muted"
+                           style="color:var(--color-muted);">
                             <i class="fas fa-store" style="font-size:10px;"></i> Lihat Toko
                         </a>
-                        <div style="border-top:1px solid #e5e7eb; margin:4px 0;"></div>
+                        <div style="border-top:1px solid var(--color-line); margin:4px 0;"></div>
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf
                             <button type="submit"
@@ -541,8 +541,8 @@
     </main>
 
     {{-- ── FOOTER ── --}}
-    <footer style="padding:12px 24px; border-top:1px solid #e5e7eb; background:#f5f5f5; flex-shrink:0;">
-        <div class="flex items-center justify-between text-xs" style="color:#9ca3af;">
+    <footer style="padding:12px 24px; border-top:1px solid var(--color-line); background:var(--color-surface-muted); flex-shrink:0;">
+        <div class="flex items-center justify-between text-xs" style="color:var(--color-subtle);">
             <span>Pattern Digital Shop Admin OS v2.4 &bull; Server CAD Terintegrasi Bandung</span>
             <span>Hak Akses Administrasi Terkindung &copy; {{ date('Y') }} Pattern Digital Shop</span>
         </div>

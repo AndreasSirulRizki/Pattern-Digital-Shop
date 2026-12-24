@@ -194,7 +194,7 @@
 {{-- ════════════════════════════════════════════
      HALAMAN KATALOG
 ════════════════════════════════════════════ --}}
-<section class="min-h-screen py-10" style="background:#faf8f5;" x-data="katalogApp()">
+<section class="min-h-screen py-10" style="background:var(--color-canvas);" x-data="katalogApp()">
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -202,27 +202,27 @@
         <div class="mb-8">
             {{-- Breadcrumb --}}
             <nav class="flex items-center gap-2 text-sm mb-3">
-                <a href="{{ route('home') }}" class="transition-colors hover:text-[#1a1a1a]" style="color:#6b7280;">
+                <a href="{{ route('home') }}" class="transition-colors hover:text-ink" style="color:var(--color-muted);">
                     <i class="fas fa-home mr-1" style="font-size:11px;"></i>Beranda
                 </a>
-                <i class="fas fa-chevron-right" style="color:#e5e7eb; font-size:9px;"></i>
-                <span style="color:#333333;">Katalog</span>
+                <i class="fas fa-chevron-right" style="color:var(--color-line); font-size:9px;"></i>
+                <span style="color:var(--color-ink-soft);">Katalog</span>
             </nav>
 
             <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
                 <div>
-                    <h1 class="text-3xl font-bold text-[#1a1a1a] font-montserrat tracking-tight">
+                    <h1 class="text-3xl font-bold text-ink font-montserrat tracking-tight">
                         Katalog Pola Jahit
                     </h1>
-                    <p class="mt-1 text-sm" style="color:#6b7280;">
+                    <p class="mt-1 text-sm" style="color:var(--color-muted);">
                         Menampilkan
-                        <span class="font-semibold" style="color:#1a1a1a;">{{ $produk->firstItem() ?? 0 }}–{{ $produk->lastItem() ?? 0 }}</span>
+                        <span class="font-semibold" style="color:var(--color-ink);">{{ $produk->firstItem() ?? 0 }}–{{ $produk->lastItem() ?? 0 }}</span>
                         dari
-                        <span class="font-semibold" style="color:#1a1a1a;">{{ $produk->total() }}</span>
+                        <span class="font-semibold" style="color:var(--color-ink);">{{ $produk->total() }}</span>
                         produk
                     </p>
                 </div>
-                <div class="flex items-center gap-2 text-sm" style="color:#6b7280;">
+                <div class="flex items-center gap-2 text-sm" style="color:var(--color-muted);">
                     <i class="fas fa-layer-group" style="font-size:11px;"></i>
                     <span>{{ $kategori->count() }} kategori tersedia</span>
                 </div>
@@ -241,11 +241,11 @@
 
                     {{-- Judul Filter --}}
                     <div class="flex items-center justify-between mb-4">
-                        <h3 class="font-semibold text-[#1a1a1a] font-montserrat tracking-wide text-sm uppercase flex items-center gap-2">
-                            <i class="fas fa-sliders-h" style="color:#333333; font-size:12px;"></i>
+                        <h3 class="font-semibold text-ink font-montserrat tracking-wide text-sm uppercase flex items-center gap-2">
+                            <i class="fas fa-sliders-h" style="color:var(--color-ink-soft); font-size:12px;"></i>
                             Filter
                         </h3>
-                        <span class="text-xs px-2 py-0.5 rounded" style="background:#f5f5f5; border:1px solid #e5e7eb; color:#6b7280;">
+                        <span class="text-xs px-2 py-0.5 rounded" style="background:var(--color-surface-muted); border:1px solid var(--color-line); color:var(--color-muted);">
                             <span x-text="activeFiltersCount()"></span> aktif
                         </span>
                     </div>
@@ -254,7 +254,7 @@
 
                         {{-- ── Filter Kategori ── --}}
                         <div class="mb-5">
-                            <h4 class="text-xs font-semibold uppercase tracking-widest mb-3" style="color:#6b7280;">Kategori</h4>
+                            <h4 class="text-xs font-semibold uppercase tracking-widest mb-3" style="color:var(--color-muted);">Kategori</h4>
                             <div class="space-y-2">
                                 @foreach($kategori as $kat)
                                 <label class="flex items-center gap-2.5 cursor-pointer group">
@@ -263,17 +263,17 @@
                                            value="{{ $kat->id }}"
                                            class="filter-checkbox"
                                            {{ in_array($kat->id, request()->input('kategori', [])) ? 'checked' : '' }}>
-                                    <span class="text-sm transition-colors group-hover:text-[#1a1a1a]" style="color:#6b7280;">
+                                    <span class="text-sm transition-colors group-hover:text-ink" style="color:var(--color-muted);">
                                         {{ $kat->nama_kategori }}
                                     </span>
-                                    <span class="ml-auto text-xs rounded px-1.5 py-0.5" style="background:#f5f5f5; color:#6b7280; border:1px solid #e5e7eb;">
+                                    <span class="ml-auto text-xs rounded px-1.5 py-0.5" style="background:var(--color-surface-muted); color:var(--color-muted); border:1px solid var(--color-line);">
                                         {{ $kat->produks_count ?? $kat->produks()->count() }}
                                     </span>
                                 </label>
                                 @endforeach
 
                                 @if($kategori->isEmpty())
-                                    <p class="text-xs" style="color:#6b7280;">Belum ada kategori.</p>
+                                    <p class="text-xs" style="color:var(--color-muted);">Belum ada kategori.</p>
                                 @endif
                             </div>
                         </div>
@@ -282,7 +282,7 @@
 
                         {{-- ── Filter Tipe ── --}}
                         <div class="mb-5">
-                            <h4 class="text-xs font-semibold uppercase tracking-widest mb-3" style="color:#6b7280;">Tipe Produk</h4>
+                            <h4 class="text-xs font-semibold uppercase tracking-widest mb-3" style="color:var(--color-muted);">Tipe Produk</h4>
                             <div class="space-y-2">
                                 @foreach([''=>'Semua Tipe', 'fisik'=>'Fisik (Cetak)', 'digital'=>'Digital (PDF)'] as $val => $label)
                                 <label class="flex items-center gap-2.5 cursor-pointer group">
@@ -291,7 +291,7 @@
                                            value="{{ $val }}"
                                            class="filter-checkbox"
                                            {{ request('tipe', '') === $val ? 'checked' : '' }}>
-                                    <span class="text-sm transition-colors group-hover:text-[#1a1a1a]" style="color:#6b7280;">
+                                    <span class="text-sm transition-colors group-hover:text-ink" style="color:var(--color-muted);">
                                         {{ $label }}
                                     </span>
                                 </label>
@@ -303,7 +303,7 @@
 
                         {{-- ── Filter Harga ── --}}
                         <div class="mb-5">
-                            <h4 class="text-xs font-semibold uppercase tracking-widest mb-3" style="color:#6b7280;">Rentang Harga</h4>
+                            <h4 class="text-xs font-semibold uppercase tracking-widest mb-3" style="color:var(--color-muted);">Rentang Harga</h4>
 
                             {{-- Input min-max --}}
                             <div class="flex items-center gap-2 mb-3">
@@ -315,7 +315,7 @@
                                            class="katalog-input w-full px-3 py-1.5 text-sm"
                                            min="0" step="5000">
                                 </div>
-                                <span style="color:#6b7280; font-size:12px;">—</span>
+                                <span style="color:var(--color-muted); font-size:12px;">—</span>
                                 <div class="flex-1">
                                     <input type="number"
                                            name="harga_max"
@@ -332,7 +332,7 @@
                                        x-model="hargaMax"
                                        @input="updateHargaMax($event.target.value)"
                                        class="w-full">
-                                <div class="flex justify-between text-xs mt-1.5" style="color:#6b7280;">
+                                <div class="flex justify-between text-xs mt-1.5" style="color:var(--color-muted);">
                                     <span>Rp 0</span>
                                     <span x-text="'Rp ' + hargaMax.toLocaleString('id-ID')"></span>
                                 </div>
@@ -384,7 +384,7 @@
                         @endforeach
 
                         <div class="relative flex-1">
-                            <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2" style="color:#6b7280; font-size:12px;"></i>
+                            <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2" style="color:var(--color-muted); font-size:12px;"></i>
                             <input type="text"
                                    name="q"
                                    value="{{ request('q') }}"
@@ -465,17 +465,17 @@
                             {{-- Rating --}}
                             <div class="flex items-center gap-1 mb-2">
                                 @for($s = 1; $s <= 5; $s++)
-                                    <i class="fas fa-star" style="font-size:10px; color: {{ $s <= 4 ? '#fbbf24' : '#d1d5db' }};"></i>
+                                    <i class="fas fa-star" style="font-size:10px; color: {{ $s <= 4 ? '#fbbf24' : 'var(--color-line-strong)' }};"></i>
                                 @endfor
-                                <span class="ml-1 text-xs" style="color:#6b7280;">4.8</span>
+                                <span class="ml-1 text-xs" style="color:var(--color-muted);">4.8</span>
                             </div>
 
                             {{-- Nama & Kategori --}}
-                            <h3 class="font-semibold text-[#1a1a1a] text-sm leading-snug mb-1 font-montserrat line-clamp-2"
+                            <h3 class="font-semibold text-ink text-sm leading-snug mb-1 font-montserrat line-clamp-2"
                                 title="{{ $item->nama_produk }}">
                                 {{ $item->nama_produk }}
                             </h3>
-                            <p class="text-xs mb-3" style="color:#6b7280;">
+                            <p class="text-xs mb-3" style="color:var(--color-muted);">
                                 <i class="fas fa-tag mr-1" style="font-size:9px;"></i>
                                 {{ $item->kategori->nama_kategori ?? '—' }}
                             </p>
@@ -483,14 +483,14 @@
                             {{-- Stok / Download info --}}
                             <div class="mb-3">
                                 @if($item->tipe === 'digital')
-                                    <span class="flex items-center gap-1.5 text-xs" style="color:#6b7280;">
-                                        <i class="fas fa-file-pdf" style="color:#333333; font-size:11px;"></i>
+                                    <span class="flex items-center gap-1.5 text-xs" style="color:var(--color-muted);">
+                                        <i class="fas fa-file-pdf" style="color:var(--color-ink-soft); font-size:11px;"></i>
                                         Digital · Langsung Download
                                     </span>
                                 @else
-                                    <span class="flex items-center gap-1.5 text-xs" style="color: {{ $item->stok > 0 ? '#6b7280' : '#1a1a1a' }};">
+                                    <span class="flex items-center gap-1.5 text-xs" style="color: {{ $item->stok > 0 ? 'var(--color-muted)' : 'var(--color-ink)' }};">
                                         <i class="fas fa-{{ $item->stok > 0 ? 'check-circle' : 'times-circle' }}"
-                                           style="font-size:11px; color: {{ $item->stok > 0 ? '#6b7280' : '#333333' }};"></i>
+                                           style="font-size:11px; color: {{ $item->stok > 0 ? 'var(--color-muted)' : 'var(--color-ink-soft)' }};"></i>
                                         @if($item->stok > 0)
                                             Stok tersedia ({{ $item->stok }} pcs)
                                         @else
@@ -528,13 +528,13 @@
                 {{-- ── EMPTY STATE ── --}}
                 <div class="empty-state p-16 text-center">
                     <div class="w-16 h-16 mx-auto mb-5 rounded-full flex items-center justify-center"
-                         style="background: #f5f5f5; border: 1px solid #e5e7eb;">
-                        <i class="fas fa-search" style="color:#6b7280; font-size:22px;"></i>
+                         style="background: var(--color-surface-muted); border: 1px solid var(--color-line);">
+                        <i class="fas fa-search" style="color:var(--color-muted); font-size:22px;"></i>
                     </div>
-                    <h3 class="font-semibold text-[#1a1a1a] font-montserrat mb-2">Produk Tidak Ditemukan</h3>
-                    <p class="text-sm mb-6" style="color:#6b7280;">
+                    <h3 class="font-semibold text-ink font-montserrat mb-2">Produk Tidak Ditemukan</h3>
+                    <p class="text-sm mb-6" style="color:var(--color-muted);">
                         @if(request('q'))
-                            Tidak ada produk dengan kata kunci "<span class="text-[#1a1a1a]">{{ request('q') }}</span>".
+                            Tidak ada produk dengan kata kunci "<span class="text-ink">{{ request('q') }}</span>".
                         @else
                             Belum ada produk yang sesuai dengan filter yang dipilih.
                         @endif
@@ -549,7 +549,7 @@
                 {{-- ── PAGINATION ── --}}
                 @if($produk->hasPages())
                 <div class="mt-10 flex items-center justify-between">
-                    <p class="text-sm" style="color:#6b7280;">
+                    <p class="text-sm" style="color:var(--color-muted);">
                         Halaman {{ $produk->currentPage() }} dari {{ $produk->lastPage() }}
                     </p>
                     <div class="flex items-center gap-1.5">

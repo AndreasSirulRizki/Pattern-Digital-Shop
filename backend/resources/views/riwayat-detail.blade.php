@@ -249,27 +249,27 @@
 
 @section('content')
 
-<div class="min-h-screen" style="background:#faf8f5;">
+<div class="min-h-screen" style="background:var(--color-canvas);">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
 
         {{-- ── Breadcrumb ── --}}
-        <div class="flex items-center text-xs mb-5" style="color:#6b7280;">
-            <a href="{{ route('home') }}"    style="color:#6b7280;" class="hover:text-[#1a1a1a] transition-colors">Beranda</a>
+        <div class="flex items-center text-xs mb-5" style="color:var(--color-muted);">
+            <a href="{{ route('home') }}"    style="color:var(--color-muted);" class="hover:text-ink transition-colors">Beranda</a>
             <span class="bc-sep"><i class="fas fa-chevron-right" style="font-size:8px;"></i></span>
-            <a href="{{ route('riwayat') }}" style="color:#6b7280;" class="hover:text-[#1a1a1a] transition-colors">Pesanan Saya</a>
+            <a href="{{ route('riwayat') }}" style="color:var(--color-muted);" class="hover:text-ink transition-colors">Pesanan Saya</a>
             <span class="bc-sep"><i class="fas fa-chevron-right" style="font-size:8px;"></i></span>
-            <span style="color:#1a1a1a;">Detail Pesanan</span>
+            <span style="color:var(--color-ink);">Detail Pesanan</span>
         </div>
 
         {{-- ── Header ── --}}
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
             <div>
                 <div class="flex items-center gap-3 flex-wrap mb-1">
-                    <h1 class="font-montserrat font-bold text-[#1a1a1a] text-2xl tracking-tight">
+                    <h1 class="font-montserrat font-bold text-ink text-2xl tracking-tight">
                         Detail Pesanan
                     </h1>
                     <span class="font-montserrat font-bold tracking-wide text-sm"
-                          style="color:#333333; background:#f5f5f5; border:1px solid #e5e7eb; padding:4px 12px; border-radius:6px;">
+                          style="color:var(--color-ink-soft); background:var(--color-surface-muted); border:1px solid var(--color-line); padding:4px 12px; border-radius:6px;">
                         #{{ $pesanan['no_order'] }}
                     </span>
                     <span class="status-badge status-{{ $pesanan['status'] }}">
@@ -282,7 +282,7 @@
                         @endswitch
                     </span>
                 </div>
-                <p class="text-xs" style="color:#6b7280;">
+                <p class="text-xs" style="color:var(--color-muted);">
                     <i class="fas fa-calendar-alt mr-1.5" style="font-size:9px;"></i>{{ $pesanan['tanggal'] }}
                 </p>
             </div>
@@ -304,9 +304,9 @@
                     <div class="detail-card-header">
                         <div class="flex items-center">
                             <span class="card-icon-num"><i class="fas fa-box" style="font-size:9px;"></i></span>
-                            <span class="font-montserrat font-semibold text-[#1a1a1a] text-sm">Produk yang Dipesan</span>
+                            <span class="font-montserrat font-semibold text-ink text-sm">Produk yang Dipesan</span>
                         </div>
-                        <span class="text-xs" style="color:#6b7280;">{{ count($pesanan['items']) }} item</span>
+                        <span class="text-xs" style="color:var(--color-muted);">{{ count($pesanan['items']) }} item</span>
                     </div>
                     <div class="detail-card-body">
                         @foreach($pesanan['items'] as $item)
@@ -317,15 +317,15 @@
                                      onerror="this.src='https://placehold.co/64x64/f5f5f5/6b7280?text=P'">
                             </div>
                             <div class="flex-1 min-w-0">
-                                <p class="font-montserrat font-semibold text-[#1a1a1a] text-sm leading-snug">{{ $item['nama'] }}</p>
+                                <p class="font-montserrat font-semibold text-ink text-sm leading-snug">{{ $item['nama'] }}</p>
                                 <div class="flex items-center gap-2 mt-1.5">
-                                    <span class="text-xs" style="color:#6b7280;">Qty: {{ $item['qty'] }}</span>
-                                    <span style="color:#d1d5db;">·</span>
+                                    <span class="text-xs" style="color:var(--color-muted);">Qty: {{ $item['qty'] }}</span>
+                                    <span style="color:var(--color-line-strong);">·</span>
                                     <span class="{{ $item['tipe'] === 'digital' ? 'badge-digital' : 'badge-fisik' }}">
                                         {{ $item['tipe'] === 'digital' ? 'Digital PDF' : 'Fisik' }}
                                     </span>
                                 </div>
-                                <p class="text-xs mt-1" style="color:#6b7280;">
+                                <p class="text-xs mt-1" style="color:var(--color-muted);">
                                     Rp {{ number_format($item['harga'], 0, ',', '.') }} / pcs
                                 </p>
                                 @if($item['tipe'] === 'digital' && $pesanan['bisa_download'] && $item['slug'])
@@ -336,11 +336,11 @@
                                 @endif
                             </div>
                             <div class="shrink-0 text-right">
-                                <div class="font-montserrat font-bold" style="color:#1a1a1a; font-size:15px;">
+                                <div class="font-montserrat font-bold" style="color:var(--color-ink); font-size:15px;">
                                     Rp {{ number_format($item['harga'] * $item['qty'], 0, ',', '.') }}
                                 </div>
                                 @if($item['qty'] > 1)
-                                <div class="text-xs mt-0.5" style="color:#6b7280;">{{ $item['qty'] }} × Rp {{ number_format($item['harga'], 0, ',', '.') }}</div>
+                                <div class="text-xs mt-0.5" style="color:var(--color-muted);">{{ $item['qty'] }} × Rp {{ number_format($item['harga'], 0, ',', '.') }}</div>
                                 @endif
                             </div>
                         </div>
@@ -354,29 +354,29 @@
                     <div class="detail-card-header">
                         <div class="flex items-center">
                             <span class="card-icon-num"><i class="fas fa-map-marker-alt" style="font-size:9px;"></i></span>
-                            <span class="font-montserrat font-semibold text-[#1a1a1a] text-sm">Alamat Pengiriman</span>
+                            <span class="font-montserrat font-semibold text-ink text-sm">Alamat Pengiriman</span>
                         </div>
                         <span class="text-xs px-2 py-1 rounded-md"
-                              style="background:#f5f5f5; border:1px solid #e5e7eb; color:#6b7280;">
+                              style="background:var(--color-surface-muted); border:1px solid var(--color-line); color:var(--color-muted);">
                             <i class="fas fa-home mr-1" style="font-size:9px;"></i>Workshop / Studio
                         </span>
                     </div>
-                    <div class="detail-card-body" style="background:#faf8f5;">
+                    <div class="detail-card-body" style="background:var(--color-canvas);">
                         <div class="info-row">
-                            <span style="color:#6b7280;">Nama Penerima</span>
-                            <span class="font-semibold text-right text-sm" style="color:#1a1a1a;">{{ $pesanan['alamat']['nama'] ?? '-' }}</span>
+                            <span style="color:var(--color-muted);">Nama Penerima</span>
+                            <span class="font-semibold text-right text-sm" style="color:var(--color-ink);">{{ $pesanan['alamat']['nama'] ?? '-' }}</span>
                         </div>
                         <div class="info-row">
-                            <span style="color:#6b7280;">No. HP</span>
-                            <span class="text-sm text-right" style="color:#1a1a1a;">{{ $pesanan['alamat']['hp'] ?? '-' }}</span>
+                            <span style="color:var(--color-muted);">No. HP</span>
+                            <span class="text-sm text-right" style="color:var(--color-ink);">{{ $pesanan['alamat']['hp'] ?? '-' }}</span>
                         </div>
                         <div class="info-row">
-                            <span style="color:#6b7280; flex-shrink:0;">Alamat</span>
-                            <span class="text-sm text-right leading-relaxed" style="color:#333333;">{{ $pesanan['alamat']['detail'] ?? '-' }}</span>
+                            <span style="color:var(--color-muted); flex-shrink:0;">Alamat</span>
+                            <span class="text-sm text-right leading-relaxed" style="color:var(--color-ink-soft);">{{ $pesanan['alamat']['detail'] ?? '-' }}</span>
                         </div>
                         <div class="info-row">
-                            <span style="color:#6b7280;">Kode Pos</span>
-                            <span class="text-sm" style="color:#1a1a1a;">{{ $pesanan['alamat']['kodepos'] ?? '-' }}</span>
+                            <span style="color:var(--color-muted);">Kode Pos</span>
+                            <span class="text-sm" style="color:var(--color-ink);">{{ $pesanan['alamat']['kodepos'] ?? '-' }}</span>
                         </div>
                     </div>
                 </div>
@@ -386,7 +386,7 @@
                     <div class="detail-card-header">
                         <div class="flex items-center">
                             <span class="card-icon-num"><i class="fas fa-truck" style="font-size:9px;"></i></span>
-                            <span class="font-montserrat font-semibold text-[#1a1a1a] text-sm">Info Pengiriman</span>
+                            <span class="font-montserrat font-semibold text-ink text-sm">Info Pengiriman</span>
                         </div>
                         @if($pesanan['status'] === 'dikirim')
                         <span class="status-badge status-dikirim" style="font-size:10px;">
@@ -396,15 +396,15 @@
                     </div>
                     <div class="detail-card-body">
                         <div class="info-row">
-                            <span style="color:#6b7280;">Kurir</span>
-                            <span class="font-semibold text-sm" style="color:#1a1a1a;">{{ $pesanan['kurir'] }}</span>
+                            <span style="color:var(--color-muted);">Kurir</span>
+                            <span class="font-semibold text-sm" style="color:var(--color-ink);">{{ $pesanan['kurir'] }}</span>
                         </div>
                         <div class="info-row">
-                            <span style="color:#6b7280;">Estimasi</span>
-                            <span class="text-sm" style="color:#1a1a1a;">{{ $pesanan['estimasi'] ?? '-' }}</span>
+                            <span style="color:var(--color-muted);">Estimasi</span>
+                            <span class="text-sm" style="color:var(--color-ink);">{{ $pesanan['estimasi'] ?? '-' }}</span>
                         </div>
                         <div class="info-row">
-                            <span style="color:#6b7280;">No. Resi</span>
+                            <span style="color:var(--color-muted);">No. Resi</span>
                             <div class="text-right">
                                 @if($pesanan['no_resi'])
                                 <div class="resi-pill">
@@ -412,13 +412,13 @@
                                     {{ $pesanan['no_resi'] }}
                                 </div>
                                 @else
-                                <span class="text-sm" style="color:#6b7280;">Belum tersedia</span>
+                                <span class="text-sm" style="color:var(--color-muted);">Belum tersedia</span>
                                 @endif
                             </div>
                         </div>
                         <div class="info-row">
-                            <span style="color:#6b7280;">Packaging</span>
-                            <span class="text-sm" style="color:#333333;">Hard Tube Silinder · Tahan Air</span>
+                            <span style="color:var(--color-muted);">Packaging</span>
+                            <span class="text-sm" style="color:var(--color-ink-soft);">Hard Tube Silinder · Tahan Air</span>
                         </div>
 
                         @if($pesanan['lacak_url'])
@@ -446,7 +446,7 @@
                     <div class="summary-card">
                         <div class="summary-card-header">
                             <div class="flex items-center justify-between">
-                                <h3 class="font-montserrat font-bold text-[#1a1a1a] text-sm uppercase tracking-wide">
+                                <h3 class="font-montserrat font-bold text-ink text-sm uppercase tracking-wide">
                                     Ringkasan Pembayaran
                                 </h3>
                                 @if($pesanan['status_bayar'] === 'berhasil')
@@ -464,29 +464,29 @@
                         </div>
                         <div class="summary-card-body">
                             <div class="sum-row">
-                                <span style="color:#6b7280;">Subtotal</span>
-                                <span class="font-medium" style="color:#1a1a1a;">Rp {{ number_format($pesanan['subtotal'], 0, ',', '.') }}</span>
+                                <span style="color:var(--color-muted);">Subtotal</span>
+                                <span class="font-medium" style="color:var(--color-ink);">Rp {{ number_format($pesanan['subtotal'], 0, ',', '.') }}</span>
                             </div>
                             <div class="sum-row">
-                                <span style="color:#6b7280;">Ongkos Kirim</span>
+                                <span style="color:var(--color-muted);">Ongkos Kirim</span>
                                 @if($pesanan['ongkir'] === 0)
-                                    <span style="color:#16a34a; font-weight:600; font-size:12px;">Gratis</span>
+                                    <span style="color:var(--color-success); font-weight:600; font-size:12px;">Gratis</span>
                                 @else
-                                    <span class="font-medium" style="color:#1a1a1a;">Rp {{ number_format($pesanan['ongkir'], 0, ',', '.') }}</span>
+                                    <span class="font-medium" style="color:var(--color-ink);">Rp {{ number_format($pesanan['ongkir'], 0, ',', '.') }}</span>
                                 @endif
                             </div>
                             <div class="sum-row">
-                                <span style="color:#6b7280;">Metode Pembayaran</span>
-                                <span class="text-sm flex items-center gap-1.5" style="color:#1a1a1a;">
-                                    <i class="fas fa-qrcode" style="color:#333333; font-size:11px;"></i>
+                                <span style="color:var(--color-muted);">Metode Pembayaran</span>
+                                <span class="text-sm flex items-center gap-1.5" style="color:var(--color-ink);">
+                                    <i class="fas fa-qrcode" style="color:var(--color-ink-soft); font-size:11px;"></i>
                                     {{ $pesanan['metode'] }}
                                 </span>
                             </div>
 
                             <div class="flex justify-between items-baseline pt-4 mt-1"
-                                 style="border-top:1px solid #e5e7eb;">
-                                <span class="font-montserrat font-bold text-[#1a1a1a] text-base">Total</span>
-                                <span class="font-montserrat font-bold" style="color:#1a1a1a; font-size:1.5rem;">
+                                 style="border-top:1px solid var(--color-line);">
+                                <span class="font-montserrat font-bold text-ink text-base">Total</span>
+                                <span class="font-montserrat font-bold" style="color:var(--color-ink); font-size:1.5rem;">
                                     Rp {{ number_format($pesanan['total'], 0, ',', '.') }}
                                 </span>
                             </div>
@@ -501,11 +501,11 @@
                     </div>
 
                     {{-- ─ Timeline Pesanan ─ --}}
-                    <div class="detail-card" style="border-color:#e5e7eb;">
+                    <div class="detail-card" style="border-color:var(--color-line);">
                         <div class="detail-card-header">
                             <div class="flex items-center">
                                 <span class="card-icon-num"><i class="fas fa-history" style="font-size:9px;"></i></span>
-                                <span class="font-montserrat font-semibold text-[#1a1a1a] text-sm">Timeline Pesanan</span>
+                                <span class="font-montserrat font-semibold text-ink text-sm">Timeline Pesanan</span>
                             </div>
                         </div>
                         <div class="detail-card-body">
@@ -515,24 +515,24 @@
                                     @if($tl['active'])
                                         <i class="fas fa-clock" style="font-size:10px; color:#ffffff;"></i>
                                     @elseif($tl['done'])
-                                        <i class="fas fa-check" style="font-size:9px; color:#6b7280;"></i>
+                                        <i class="fas fa-check" style="font-size:9px; color:var(--color-muted);"></i>
                                     @else
-                                        <i class="fas fa-circle" style="font-size:6px; color:#d1d5db;"></i>
+                                        <i class="fas fa-circle" style="font-size:6px; color:var(--color-line-strong);"></i>
                                     @endif
                                 </div>
                                 <div class="flex-1 pt-0.5">
                                     <div class="flex items-start justify-between gap-2">
                                         <p class="text-sm font-semibold"
-                                           style="{{ $tl['active'] ? 'color:#1a1a1a;' : ($tl['done'] ? 'color:#333333;' : 'color:#9ca3af;') }}">
+                                           style="{{ $tl['active'] ? 'color:var(--color-ink);' : ($tl['done'] ? 'color:var(--color-ink-soft);' : 'color:var(--color-subtle);') }}">
                                             {{ $tl['label'] }}
                                         </p>
                                         <span class="text-xs shrink-0"
-                                              style="{{ $tl['active'] ? 'color:#333333;' : ($tl['done'] ? 'color:#6b7280;' : 'color:#d1d5db;') }}">
+                                              style="{{ $tl['active'] ? 'color:var(--color-ink-soft);' : ($tl['done'] ? 'color:var(--color-muted);' : 'color:var(--color-line-strong);') }}">
                                             {{ $tl['time'] }}
                                         </span>
                                     </div>
                                     <p class="text-xs mt-1 leading-relaxed"
-                                       style="{{ $tl['active'] ? 'color:#6b7280;' : ($tl['done'] ? 'color:#6b7280;' : 'color:#d1d5db;') }}">
+                                       style="{{ $tl['active'] ? 'color:var(--color-muted);' : ($tl['done'] ? 'color:var(--color-muted);' : 'color:var(--color-line-strong);') }}">
                                         {{ $tl['desc'] }}
                                     </p>
                                 </div>

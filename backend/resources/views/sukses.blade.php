@@ -171,7 +171,7 @@
     $statusBayar = $pesanan->pembayaran?->status ?? 'pending';
 @endphp
 
-<div class="min-h-screen" style="background:#faf8f5;">
+<div class="min-h-screen" style="background:var(--color-canvas);">
     {{-- Flash message (optional, biasanya sudah ditampilkan di layout) --}}
 
     <div class="max-w-xl mx-auto px-4 sm:px-6 py-14">
@@ -186,10 +186,10 @@
                 <span class="status-badge-success">Pembayaran Berhasil</span>
             </div>
 
-            <h1 class="font-montserrat font-bold text-[#1a1a1a] text-3xl tracking-tight mb-2">
+            <h1 class="font-montserrat font-bold text-ink text-3xl tracking-tight mb-2">
                 Pesanan Dikonfirmasi!
             </h1>
-            <p class="text-sm leading-relaxed" style="color:#6b7280; max-width:320px; margin:0 auto;">
+            <p class="text-sm leading-relaxed" style="color:var(--color-muted); max-width:320px; margin:0 auto;">
                 @if($tipe === 'digital')
                     Setelah pembayaran diverifikasi admin, file PDF bisa kamu download dari Riwayat Pesanan.
                 @elseif($metode === 'cod')
@@ -207,73 +207,73 @@
 
             {{-- No Order --}}
             <div class="text-center mb-6">
-                <div class="text-xs mb-2" style="color:#6b7280; letter-spacing:0.05em; text-transform:uppercase;">
+                <div class="text-xs mb-2" style="color:var(--color-muted); letter-spacing:0.05em; text-transform:uppercase;">
                     Nomor Pesanan Kamu
                 </div>
                 <div class="order-no-badge">
                     <i class="fas fa-receipt" style="font-size:12px; opacity:0.7;"></i>
                     {{ $noOrder }}
                 </div>
-                <div class="text-xs mt-2" style="color:#6b7280;">{{ $tglOrder }}</div>
+                <div class="text-xs mt-2" style="color:var(--color-muted);">{{ $tglOrder }}</div>
             </div>
 
             {{-- Detail baris --}}
             <div class="info-card mb-5">
                 <div class="order-detail-row">
-                    <span style="color:#6b7280;">Status Pembayaran</span>
+                    <span style="color:var(--color-muted);">Status Pembayaran</span>
                     @if($metode === 'cod')
                         <span class="status-badge-success" style="font-size:10px;">Diproses</span>
                     @elseif($statusBayar === 'berhasil')
                         <span class="status-badge-success" style="font-size:10px;">Lunas</span>
                     @else
-                        <span style="display:inline-flex; align-items:center; gap:6px; padding:4px 12px; border-radius:20px; background:rgba(234,179,8,0.1); border:1px solid rgba(234,179,8,0.3); color:#d97706; font-size:11px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase;">
-                            <span style="width:6px; height:6px; border-radius:50%; background:#d97706; display:inline-block;"></span>
+                        <span style="display:inline-flex; align-items:center; gap:6px; padding:4px 12px; border-radius:20px; background:rgba(234,179,8,0.1); border:1px solid rgba(234,179,8,0.3); color:var(--color-warning); font-size:11px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase;">
+                            <span style="width:6px; height:6px; border-radius:50%; background:var(--color-warning); display:inline-block;"></span>
                             Menunggu Verifikasi
                         </span>
                     @endif
                 </div>
                 <div class="order-detail-row">
-                    <span style="color:#6b7280;">Metode Bayar</span>
-                    <span class="font-medium text-sm" style="color:#1a1a1a;">
+                    <span style="color:var(--color-muted);">Metode Bayar</span>
+                    <span class="font-medium text-sm" style="color:var(--color-ink);">
                         @if($metode === 'transfer')
-                            <i class="fas fa-university mr-1.5" style="color:#333333; font-size:11px;"></i>Transfer Bank (SeaBank)
+                            <i class="fas fa-university mr-1.5" style="color:var(--color-ink-soft); font-size:11px;"></i>Transfer Bank (SeaBank)
                         @elseif($metode === 'cod')
-                            <i class="fas fa-money-bill-wave mr-1.5" style="color:#d97706; font-size:11px;"></i>COD (Bayar di Tempat)
+                            <i class="fas fa-money-bill-wave mr-1.5" style="color:var(--color-warning); font-size:11px;"></i>COD (Bayar di Tempat)
                         @else
-                            <i class="fas fa-qrcode mr-1.5" style="color:#333333; font-size:11px;"></i>QRIS (DANA)
+                            <i class="fas fa-qrcode mr-1.5" style="color:var(--color-ink-soft); font-size:11px;"></i>QRIS (DANA)
                         @endif
                     </span>
                 </div>
                 <div class="order-detail-row">
-                    <span style="color:#6b7280;">Tipe Produk</span>
-                    <span class="text-sm font-semibold" style="color:#1a1a1a;">
+                    <span style="color:var(--color-muted);">Tipe Produk</span>
+                    <span class="text-sm font-semibold" style="color:var(--color-ink);">
                         {{ $tipe === 'digital' ? '⬡ Digital PDF' : '📦 Fisik (Hard Tube)' }}
                     </span>
                 </div>
                 @if($tipe === 'fisik')
                 <div class="order-detail-row">
-                    <span style="color:#6b7280;">Kurir</span>
-                    <span class="text-sm" style="color:#1a1a1a;">{{ $kurir ? strtoupper($kurir) : '-' }}@if($estimasi) · Est. {{ $estimasi }}@endif</span>
+                    <span style="color:var(--color-muted);">Kurir</span>
+                    <span class="text-sm" style="color:var(--color-ink);">{{ $kurir ? strtoupper($kurir) : '-' }}@if($estimasi) · Est. {{ $estimasi }}@endif</span>
                 </div>
                 <div class="order-detail-row">
-                    <span style="color:#6b7280;">No. Resi</span>
-                    <span class="text-sm" style="color:#6b7280;">Muncul di Riwayat Pesanan setelah dikirim</span>
+                    <span style="color:var(--color-muted);">No. Resi</span>
+                    <span class="text-sm" style="color:var(--color-muted);">Muncul di Riwayat Pesanan setelah dikirim</span>
                 </div>
                 @else
                 <div class="order-detail-row">
-                    <span style="color:#6b7280;">File Download</span>
-                    <span class="text-sm font-semibold" style="color:#16a34a;">
+                    <span style="color:var(--color-muted);">File Download</span>
+                    <span class="text-sm font-semibold" style="color:var(--color-success);">
                         <i class="fas fa-check-circle mr-1"></i>Tersedia Sekarang
                     </span>
                 </div>
                 <div class="order-detail-row">
-                    <span style="color:#6b7280;">Link Dikirim ke</span>
-                    <span class="text-sm" style="color:#1a1a1a;">{{ Auth::user()->email }}</span>
+                    <span style="color:var(--color-muted);">Link Dikirim ke</span>
+                    <span class="text-sm" style="color:var(--color-ink);">{{ Auth::user()->email }}</span>
                 </div>
                 @endif
                 <div class="order-detail-row">
-                    <span style="color:#6b7280;">Total Dibayar</span>
-                    <span class="font-montserrat font-bold" style="color:#1a1a1a; font-size:16px;">
+                    <span style="color:var(--color-muted);">Total Dibayar</span>
+                    <span class="font-montserrat font-bold" style="color:var(--color-ink); font-size:16px;">
                         Rp {{ number_format($total, 0, ',', '.') }}
                     </span>
                 </div>
@@ -282,7 +282,7 @@
             {{-- ── Info Pembayaran berdasarkan metode ── --}}
             @if($metode === 'qris')
             <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:12px; padding:18px 20px; margin-bottom:20px; display:flex; align-items:flex-start; gap:12px;">
-                <i class="fas fa-clock" style="color:#16a34a; font-size:14px; margin-top:2px; flex-shrink:0;"></i>
+                <i class="fas fa-clock" style="color:var(--color-success); font-size:14px; margin-top:2px; flex-shrink:0;"></i>
                 <div>
                     <p style="font-size:13px; font-weight:600; color:#166534; margin-bottom:4px;">Menunggu Verifikasi Admin</p>
                     <p style="font-size:12px; color:#166534; line-height:1.6;">
@@ -294,22 +294,22 @@
             @elseif($metode === 'transfer')
             <div style="background:#fffbeb; border:1px solid rgba(234,179,8,0.3); border-radius:12px; padding:20px; margin-bottom:20px;">
                 <div class="flex items-center gap-2 mb-4">
-                    <i class="fas fa-clock" style="color:#d97706; font-size:14px;"></i>
-                    <span style="font-size:13px; font-weight:700; color:#1a1a1a;">Menunggu Verifikasi Transfer</span>
+                    <i class="fas fa-clock" style="color:var(--color-warning); font-size:14px;"></i>
+                    <span style="font-size:13px; font-weight:700; color:var(--color-ink);">Menunggu Verifikasi Transfer</span>
                 </div>
                 <p style="font-size:12px; color:#92400e; line-height:1.6; margin-bottom:12px;">
-                    Bukti transfer berhasil diupload. Admin akan memverifikasi ke rekening SeaBank <strong style="color:#1a1a1a;">901339829925</strong> a/n <strong style="color:#1a1a1a;">Saepudin</strong> dalam <strong>1×24 jam</strong>.
+                    Bukti transfer berhasil diupload. Admin akan memverifikasi ke rekening SeaBank <strong style="color:var(--color-ink);">901339829925</strong> a/n <strong style="color:var(--color-ink);">Saepudin</strong> dalam <strong>1×24 jam</strong>.
                 </p>
                 <p style="font-size:12px; color:#92400e; line-height:1.6;">
                     Ada pertanyaan? Chat kami di WhatsApp
                     <a href="https://wa.me/6288296783577" target="_blank" rel="noopener noreferrer"
-                       style="font-weight:700; color:#1a1a1a;">+62 882-9678-3577</a>.
+                       style="font-weight:700; color:var(--color-ink);">+62 882-9678-3577</a>.
                 </p>
             </div>
 
             @elseif($metode === 'cod')
             <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:12px; padding:18px 20px; margin-bottom:20px; display:flex; align-items:flex-start; gap:12px;">
-                <i class="fas fa-truck" style="color:#16a34a; font-size:14px; margin-top:2px; flex-shrink:0;"></i>
+                <i class="fas fa-truck" style="color:var(--color-success); font-size:14px; margin-top:2px; flex-shrink:0;"></i>
                 <div>
                     <p style="font-size:13px; font-weight:600; color:#166534; margin-bottom:4px;">Pesanan COD Sedang Diproses</p>
                     <p style="font-size:12px; color:#166534; line-height:1.6;">
@@ -321,7 +321,7 @@
 
             {{-- ── Langkah Selanjutnya ── --}}
             <div class="mb-5">
-                <div class="text-xs font-semibold mb-3 uppercase tracking-widest" style="color:#6b7280;">
+                <div class="text-xs font-semibold mb-3 uppercase tracking-widest" style="color:var(--color-muted);">
                     Langkah Selanjutnya
                 </div>
 
@@ -329,8 +329,8 @@
                 <div class="step-next">
                     <div class="step-next-num">1</div>
                     <div>
-                        <p class="text-sm font-semibold text-[#1a1a1a]">Tunggu verifikasi pembayaran</p>
-                        <p class="text-xs mt-0.5 leading-relaxed" style="color:#6b7280;">
+                        <p class="text-sm font-semibold text-ink">Tunggu verifikasi pembayaran</p>
+                        <p class="text-xs mt-0.5 leading-relaxed" style="color:var(--color-muted);">
                             Admin mengecek bukti pembayaran kamu. Status bisa dipantau di Riwayat Pesanan.
                         </p>
                     </div>
@@ -338,8 +338,8 @@
                 <div class="step-next">
                     <div class="step-next-num">2</div>
                     <div>
-                        <p class="text-sm font-semibold text-[#1a1a1a]">Download file PDF / CAD</p>
-                        <p class="text-xs mt-0.5 leading-relaxed" style="color:#6b7280;">
+                        <p class="text-sm font-semibold text-ink">Download file PDF / CAD</p>
+                        <p class="text-xs mt-0.5 leading-relaxed" style="color:var(--color-muted);">
                             Klik Download di Riwayat Pesanan · bisa diunduh berulang kali.
                         </p>
                     </div>
@@ -347,8 +347,8 @@
                 <div class="step-next">
                     <div class="step-next-num">3</div>
                     <div>
-                        <p class="text-sm font-semibold text-[#1a1a1a]">Cetak &amp; mulai produksi</p>
-                        <p class="text-xs mt-0.5 leading-relaxed" style="color:#6b7280;">
+                        <p class="text-sm font-semibold text-ink">Cetak &amp; mulai produksi</p>
+                        <p class="text-xs mt-0.5 leading-relaxed" style="color:var(--color-muted);">
                             Cetak di plotter A0 atau A4 multi-sheet. Butuh bantuan? Chat support kami.
                         </p>
                     </div>
@@ -357,8 +357,8 @@
                 <div class="step-next">
                     <div class="step-next-num">1</div>
                     <div>
-                        <p class="text-sm font-semibold text-[#1a1a1a]">Pesanan sedang dikemas</p>
-                        <p class="text-xs mt-0.5 leading-relaxed" style="color:#6b7280;">
+                        <p class="text-sm font-semibold text-ink">Pesanan sedang dikemas</p>
+                        <p class="text-xs mt-0.5 leading-relaxed" style="color:var(--color-muted);">
                             Tim kami akan mengemas pola dalam hard tube silinder 2mm yang tahan air.
                         </p>
                     </div>
@@ -366,8 +366,8 @@
                 <div class="step-next">
                     <div class="step-next-num">2</div>
                     <div>
-                        <p class="text-sm font-semibold text-[#1a1a1a]">Nomor resi dikirim ke kamu</p>
-                        <p class="text-xs mt-0.5 leading-relaxed" style="color:#6b7280;">
+                        <p class="text-sm font-semibold text-ink">Nomor resi dikirim ke kamu</p>
+                        <p class="text-xs mt-0.5 leading-relaxed" style="color:var(--color-muted);">
                             No. resi muncul di Riwayat Pesanan setelah paket dikirim.
                         </p>
                     </div>
@@ -375,8 +375,8 @@
                 <div class="step-next">
                     <div class="step-next-num">3</div>
                     <div>
-                        <p class="text-sm font-semibold text-[#1a1a1a]">Terima &amp; cek pesanan</p>
-                        <p class="text-xs mt-0.5 leading-relaxed" style="color:#6b7280;">
+                        <p class="text-sm font-semibold text-ink">Terima &amp; cek pesanan</p>
+                        <p class="text-xs mt-0.5 leading-relaxed" style="color:var(--color-muted);">
                             Pastikan pola diterima dalam kondisi baik. Ada masalah? Foto &amp; kirim ke WA kami dalam 2×24 jam.
                         </p>
                     </div>
@@ -407,18 +407,18 @@
         </div>{{-- end order-card --}}
 
         {{-- ── Support ── --}}
-        <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-4 text-xs" style="color:#6b7280;">
-            <a href="https://wa.me/6288296783577" target="_blank" rel="noopener noreferrer" class="hover:text-[#1a1a1a] transition-colors flex items-center gap-1.5">
+        <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-4 text-xs" style="color:var(--color-muted);">
+            <a href="https://wa.me/6288296783577" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors flex items-center gap-1.5">
                 <i class="fab fa-whatsapp" style="color:#22c55e;"></i>
                 Chat via WhatsApp
             </a>
-            <span class="hidden sm:inline" style="color:#d1d5db;">·</span>
-            <a href="mailto:hello@patternshop.id" class="hover:text-[#1a1a1a] transition-colors flex items-center gap-1.5">
+            <span class="hidden sm:inline" style="color:var(--color-line-strong);">·</span>
+            <a href="mailto:hello@patternshop.id" class="hover:text-ink transition-colors flex items-center gap-1.5">
                 <i class="fas fa-envelope"></i>
                 hello@patternshop.id
             </a>
-            <span class="hidden sm:inline" style="color:#d1d5db;">·</span>
-            <a href="{{ route('katalog') }}" class="hover:text-[#1a1a1a] transition-colors">
+            <span class="hidden sm:inline" style="color:var(--color-line-strong);">·</span>
+            <a href="{{ route('katalog') }}" class="hover:text-ink transition-colors">
                 Katalog Pola
             </a>
         </div>

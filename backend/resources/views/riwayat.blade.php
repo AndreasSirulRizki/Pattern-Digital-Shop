@@ -306,28 +306,28 @@ $counts = [
 $isEmpty = $counts['semua'] === 0;
 @endphp
 
-<div class="min-h-screen" style="background:#faf8f5;"
+<div class="min-h-screen" style="background:var(--color-canvas);"
      x-data="{ activeTab: 'semua', q: '' }">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
 
         {{-- ── Breadcrumb ── --}}
-        <div class="flex items-center text-xs mb-5" style="color:#6b7280;">
-            <a href="{{ route('home') }}" style="color:#6b7280;" class="hover:text-[#1a1a1a] transition-colors">Beranda</a>
+        <div class="flex items-center text-xs mb-5" style="color:var(--color-muted);">
+            <a href="{{ route('home') }}" style="color:var(--color-muted);" class="hover:text-ink transition-colors">Beranda</a>
             <span class="bc-sep"><i class="fas fa-chevron-right" style="font-size:8px;"></i></span>
-            <span style="color:#1a1a1a;">Pesanan Saya</span>
+            <span style="color:var(--color-ink);">Pesanan Saya</span>
         </div>
 
         {{-- ── Header ── --}}
         <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
             <div>
-                <h1 class="font-montserrat font-bold text-[#1a1a1a] text-3xl tracking-tight">Pesanan Saya</h1>
-                <p class="mt-1.5 text-sm" style="color:#6b7280;">
+                <h1 class="font-montserrat font-bold text-ink text-3xl tracking-tight">Pesanan Saya</h1>
+                <p class="mt-1.5 text-sm" style="color:var(--color-muted);">
                     Kelola dan pantau semua transaksi pola jahit kamu di sini. Total
-                    <span style="color:#1a1a1a; font-weight:600;">{{ $counts['semua'] }}</span> pesanan.
+                    <span style="color:var(--color-ink); font-weight:600;">{{ $counts['semua'] }}</span> pesanan.
                 </p>
             </div>
             <div class="relative shrink-0">
-                <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2" style="color:#6b7280; font-size:11px;"></i>
+                <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2" style="color:var(--color-muted); font-size:11px;"></i>
                 <input type="search" x-model="q" placeholder="Cari no. order / produk..." class="search-order" aria-label="Cari pesanan">
             </div>
         </div>
@@ -337,31 +337,31 @@ $isEmpty = $counts['semua'] === 0;
             <div class="stat-pill">
                 <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
                      style="background:rgba(234,179,8,0.1); border:1px solid rgba(234,179,8,0.2);">
-                    <i class="fas fa-clock" style="color:#d97706; font-size:12px;"></i>
+                    <i class="fas fa-clock" style="color:var(--color-warning); font-size:12px;"></i>
                 </div>
                 <div>
-                    <div class="font-montserrat font-bold text-[#1a1a1a] text-lg leading-none">{{ $counts['diproses'] }}</div>
-                    <div class="text-xs mt-0.5" style="color:#6b7280;">Diproses</div>
+                    <div class="font-montserrat font-bold text-ink text-lg leading-none">{{ $counts['diproses'] }}</div>
+                    <div class="text-xs mt-0.5" style="color:var(--color-muted);">Diproses</div>
                 </div>
             </div>
             <div class="stat-pill">
                 <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
                      style="background:rgba(59,130,246,0.1); border:1px solid rgba(59,130,246,0.2);">
-                    <i class="fas fa-truck" style="color:#3b82f6; font-size:12px;"></i>
+                    <i class="fas fa-truck" style="color:var(--color-info); font-size:12px;"></i>
                 </div>
                 <div>
-                    <div class="font-montserrat font-bold text-[#1a1a1a] text-lg leading-none">{{ $counts['dikirim'] }}</div>
-                    <div class="text-xs mt-0.5" style="color:#6b7280;">Dikirim</div>
+                    <div class="font-montserrat font-bold text-ink text-lg leading-none">{{ $counts['dikirim'] }}</div>
+                    <div class="text-xs mt-0.5" style="color:var(--color-muted);">Dikirim</div>
                 </div>
             </div>
             <div class="stat-pill">
                 <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
                      style="background:rgba(22,163,74,0.1); border:1px solid rgba(22,163,74,0.2);">
-                    <i class="fas fa-check-circle" style="color:#16a34a; font-size:12px;"></i>
+                    <i class="fas fa-check-circle" style="color:var(--color-success); font-size:12px;"></i>
                 </div>
                 <div>
-                    <div class="font-montserrat font-bold text-[#1a1a1a] text-lg leading-none">{{ $counts['selesai'] }}</div>
-                    <div class="text-xs mt-0.5" style="color:#6b7280;">Selesai</div>
+                    <div class="font-montserrat font-bold text-ink text-lg leading-none">{{ $counts['selesai'] }}</div>
+                    <div class="text-xs mt-0.5" style="color:var(--color-muted);">Selesai</div>
                 </div>
             </div>
             <div class="stat-pill">
@@ -370,8 +370,8 @@ $isEmpty = $counts['semua'] === 0;
                     <i class="fas fa-times-circle" style="color:#ef4444; font-size:12px;"></i>
                 </div>
                 <div>
-                    <div class="font-montserrat font-bold text-[#1a1a1a] text-lg leading-none">{{ $counts['dibatalkan'] }}</div>
-                    <div class="text-xs mt-0.5" style="color:#6b7280;">Dibatalkan</div>
+                    <div class="font-montserrat font-bold text-ink text-lg leading-none">{{ $counts['dibatalkan'] }}</div>
+                    <div class="text-xs mt-0.5" style="color:var(--color-muted);">Dibatalkan</div>
                 </div>
             </div>
         </div>
@@ -404,12 +404,12 @@ $isEmpty = $counts['semua'] === 0;
 
                 @if($isEmpty)
                 <div class="flex flex-col items-center justify-center py-20 text-center"
-                     style="background:#ffffff; border:1px solid #e5e7eb; border-radius:12px;">
+                     style="background:#ffffff; border:1px solid var(--color-line); border-radius:12px;">
                     <div class="empty-icon-wrap">
-                        <i class="fas fa-box-open" style="font-size:32px; color:#6b7280;"></i>
+                        <i class="fas fa-box-open" style="font-size:32px; color:var(--color-muted);"></i>
                     </div>
-                    <h3 class="font-montserrat font-bold text-[#1a1a1a] text-xl mb-2">Belum ada pesanan</h3>
-                    <p class="text-sm max-w-xs leading-relaxed mb-6" style="color:#6b7280;">
+                    <h3 class="font-montserrat font-bold text-ink text-xl mb-2">Belum ada pesanan</h3>
+                    <p class="text-sm max-w-xs leading-relaxed mb-6" style="color:var(--color-muted);">
                         Yuk, mulai belanja pola jahit berkualitas dan temukan koleksi favoritmu.
                     </p>
                     <a href="{{ route('katalog') }}" class="btn-sm-primary px-6 py-2.5 text-sm gap-2">
@@ -432,7 +432,7 @@ $isEmpty = $counts['semua'] === 0;
                     <div class="order-card-header">
                         <div>
                             <div class="flex items-center gap-3 flex-wrap">
-                                <span class="font-montserrat font-bold text-[#1a1a1a] text-sm tracking-wide">
+                                <span class="font-montserrat font-bold text-ink text-sm tracking-wide">
                                     #{{ $p['no_order'] }}
                                 </span>
                                 @if($p['tipe'] === 'digital')
@@ -441,7 +441,7 @@ $isEmpty = $counts['semua'] === 0;
                                     <span class="badge-fisik"><i class="fas fa-box" style="font-size:8px; margin-right:3px;"></i>Fisik</span>
                                 @endif
                             </div>
-                            <div class="text-xs mt-1" style="color:#6b7280;">
+                            <div class="text-xs mt-1" style="color:var(--color-muted);">
                                 <i class="fas fa-calendar-alt mr-1.5" style="font-size:9px;"></i>{{ $p['tanggal'] }}
                             </div>
                         </div>
@@ -464,10 +464,10 @@ $isEmpty = $counts['semua'] === 0;
                         @if($p['status'] === 'dikirim' && $p['no_resi'])
                         <div class="mb-3 p-3 rounded-lg flex items-start gap-2.5"
                              style="background:rgba(59,130,246,0.05); border:1px solid rgba(59,130,246,0.15);">
-                            <i class="fas fa-truck mt-0.5 shrink-0" style="color:#3b82f6; font-size:11px;"></i>
+                            <i class="fas fa-truck mt-0.5 shrink-0" style="color:var(--color-info); font-size:11px;"></i>
                             <div>
                                 <p class="text-xs font-semibold" style="color:#1d4ed8;">Paket sedang dalam perjalanan</p>
-                                <p class="text-xs mt-0.5" style="color:#6b7280;">
+                                <p class="text-xs mt-0.5" style="color:var(--color-muted);">
                                     {{ $p['kurir'] }} · No. Resi: <span style="color:#2563eb; font-weight:600;">{{ $p['no_resi'] }}</span>
                                 </p>
                             </div>
@@ -477,15 +477,15 @@ $isEmpty = $counts['semua'] === 0;
                         @if($p['tipe'] === 'digital' && $p['bisa_download'])
                         <div class="mb-3 p-3 rounded-lg flex items-start gap-2.5"
                              style="background:rgba(22,163,74,0.05); border:1px solid rgba(22,163,74,0.15);">
-                            <i class="fas fa-check-circle mt-0.5 shrink-0" style="color:#16a34a; font-size:11px;"></i>
+                            <i class="fas fa-check-circle mt-0.5 shrink-0" style="color:var(--color-success); font-size:11px;"></i>
                             <p class="text-xs" style="color:#15803d;">
                                 Pembayaran terverifikasi. File PDF bisa didownload kapan saja dari halaman ini.
                             </p>
                         </div>
                         @elseif($p['status'] === 'pending')
                         <div class="mb-3 p-3 rounded-lg flex items-start gap-2.5"
-                             style="background:#f5f5f5; border:1px solid #e5e7eb;">
-                            <i class="fas fa-hourglass-half mt-0.5 shrink-0" style="color:#6b7280; font-size:11px;"></i>
+                             style="background:var(--color-surface-muted); border:1px solid var(--color-line);">
+                            <i class="fas fa-hourglass-half mt-0.5 shrink-0" style="color:var(--color-muted); font-size:11px;"></i>
                             <p class="text-xs" style="color:#4b5563;">
                                 Bukti pembayaran sedang diperiksa admin.
                             </p>
@@ -500,10 +500,10 @@ $isEmpty = $counts['semua'] === 0;
                                      onerror="this.src='https://placehold.co/52x52/f5f5f5/6b7280?text=P'">
                             </div>
                             <div class="flex-1 min-w-0">
-                                <p class="text-sm font-semibold text-[#1a1a1a] leading-snug truncate">{{ $item['nama'] }}</p>
+                                <p class="text-sm font-semibold text-ink leading-snug truncate">{{ $item['nama'] }}</p>
                                 <div class="flex items-center gap-2 mt-1">
-                                    <span class="text-xs" style="color:#6b7280;">Qty: {{ $item['qty'] }}</span>
-                                    <span style="color:#d1d5db;">·</span>
+                                    <span class="text-xs" style="color:var(--color-muted);">Qty: {{ $item['qty'] }}</span>
+                                    <span style="color:var(--color-line-strong);">·</span>
                                     <span class="{{ $item['tipe'] === 'digital' ? 'badge-digital' : 'badge-fisik' }}" style="font-size:8px;">
                                         {{ $item['tipe'] === 'digital' ? 'PDF' : 'Fisik' }}
                                     </span>
@@ -516,10 +516,10 @@ $isEmpty = $counts['semua'] === 0;
                                 @endif
                             </div>
                             <div class="shrink-0 text-right">
-                                <div class="text-sm font-semibold" style="color:#1a1a1a;">
+                                <div class="text-sm font-semibold" style="color:var(--color-ink);">
                                     Rp {{ number_format($item['harga'] * $item['qty'], 0, ',', '.') }}
                                 </div>
-                                <div class="text-xs mt-0.5" style="color:#6b7280;">
+                                <div class="text-xs mt-0.5" style="color:var(--color-muted);">
                                     @if($item['qty'] > 1) Rp {{ number_format($item['harga'], 0, ',', '.') }}/pcs @endif
                                 </div>
                             </div>
@@ -527,15 +527,15 @@ $isEmpty = $counts['semua'] === 0;
                         @endforeach
 
                         @if($p['tipe'] === 'fisik' && $p['kurir'])
-                        <div class="mt-3 flex items-center gap-2 text-xs" style="color:#6b7280;">
-                            <i class="fas fa-shipping-fast" style="color:#6b7280; font-size:11px;"></i>
-                            <span>Kurir: <span style="color:#1a1a1a;">{{ $p['kurir'] }}</span></span>
+                        <div class="mt-3 flex items-center gap-2 text-xs" style="color:var(--color-muted);">
+                            <i class="fas fa-shipping-fast" style="color:var(--color-muted); font-size:11px;"></i>
+                            <span>Kurir: <span style="color:var(--color-ink);">{{ $p['kurir'] }}</span></span>
                             @if($p['no_resi'])
-                            <span style="color:#d1d5db;">·</span>
+                            <span style="color:var(--color-line-strong);">·</span>
                             <span>Resi: <span style="color:#2563eb;">{{ $p['no_resi'] }}</span></span>
                             @else
-                            <span style="color:#d1d5db;">·</span>
-                            <span style="color:#9ca3af;">Resi belum tersedia</span>
+                            <span style="color:var(--color-line-strong);">·</span>
+                            <span style="color:var(--color-subtle);">Resi belum tersedia</span>
                             @endif
                         </div>
                         @endif
@@ -544,11 +544,11 @@ $isEmpty = $counts['semua'] === 0;
                     {{-- Footer --}}
                     <div class="order-card-footer">
                         <div>
-                            <div class="text-xs mb-0.5" style="color:#6b7280;">Total Pembayaran</div>
-                            <div class="font-montserrat font-bold" style="color:#1a1a1a; font-size:18px;">
+                            <div class="text-xs mb-0.5" style="color:var(--color-muted);">Total Pembayaran</div>
+                            <div class="font-montserrat font-bold" style="color:var(--color-ink); font-size:18px;">
                                 Rp {{ number_format($p['total'], 0, ',', '.') }}
                             </div>
-                            <div class="text-xs mt-0.5" style="color:#6b7280;">
+                            <div class="text-xs mt-0.5" style="color:var(--color-muted);">
                                 via {{ $p['metode'] }}
                                 @if($p['ongkir'] > 0) · Ongkir Rp {{ number_format($p['ongkir'], 0, ',', '.') }} @endif
                             </div>
@@ -578,22 +578,22 @@ $isEmpty = $counts['semua'] === 0;
                              && ![...$root.querySelectorAll('[data-cari]')].some(el => (activeTab === 'semua' || activeTab === el.dataset.status) && el.dataset.cari.includes(q.trim().toLowerCase()))"
                      x-cloak
                      class="flex flex-col items-center justify-center py-16 text-center"
-                     style="background:#ffffff; border:1px solid #e5e7eb; border-radius:12px;">
+                     style="background:#ffffff; border:1px solid var(--color-line); border-radius:12px;">
                     <div class="empty-icon-wrap">
-                        <i class="fas fa-search" style="font-size:24px; color:#6b7280;"></i>
+                        <i class="fas fa-search" style="font-size:24px; color:var(--color-muted);"></i>
                     </div>
-                    <p class="font-montserrat font-semibold text-[#1a1a1a] text-base mb-1">Pesanan tidak ditemukan</p>
-                    <p class="text-xs" style="color:#6b7280;">Tidak ada pesanan yang cocok dengan "<span x-text="q.trim()"></span>".</p>
+                    <p class="font-montserrat font-semibold text-ink text-base mb-1">Pesanan tidak ditemukan</p>
+                    <p class="text-xs" style="color:var(--color-muted);">Tidak ada pesanan yang cocok dengan "<span x-text="q.trim()"></span>".</p>
                 </div>
 
                 <div x-show="activeTab !== 'semua' && {{ json_encode($counts) }}[activeTab] === 0"
                      class="flex flex-col items-center justify-center py-16 text-center"
-                     style="background:#ffffff; border:1px solid #e5e7eb; border-radius:12px;">
+                     style="background:#ffffff; border:1px solid var(--color-line); border-radius:12px;">
                     <div class="empty-icon-wrap">
-                        <i class="fas fa-inbox" style="font-size:28px; color:#6b7280;"></i>
+                        <i class="fas fa-inbox" style="font-size:28px; color:var(--color-muted);"></i>
                     </div>
-                    <p class="font-montserrat font-semibold text-[#1a1a1a] text-base mb-1">Tidak ada pesanan</p>
-                    <p class="text-xs" style="color:#6b7280;">Belum ada pesanan dengan status ini.</p>
+                    <p class="font-montserrat font-semibold text-ink text-base mb-1">Tidak ada pesanan</p>
+                    <p class="text-xs" style="color:var(--color-muted);">Belum ada pesanan dengan status ini.</p>
                 </div>
 
                 @endif
@@ -606,9 +606,9 @@ $isEmpty = $counts['semua'] === 0;
                 <div style="position: sticky; top: 80px;">
 
                     {{-- Panduan Status --}}
-                    <div style="background:#ffffff; border:1px solid #e5e7eb; border-radius:12px; padding:20px; margin-bottom:14px; box-shadow:0 1px 3px rgba(0,0,0,0.05);">
-                        <h3 class="font-montserrat font-semibold text-[#1a1a1a] text-sm uppercase tracking-wide mb-4">
-                            <i class="fas fa-info-circle mr-2" style="color:#6b7280; font-size:11px;"></i>
+                    <div style="background:#ffffff; border:1px solid var(--color-line); border-radius:12px; padding:20px; margin-bottom:14px; box-shadow:0 1px 3px rgba(0,0,0,0.05);">
+                        <h3 class="font-montserrat font-semibold text-ink text-sm uppercase tracking-wide mb-4">
+                            <i class="fas fa-info-circle mr-2" style="color:var(--color-muted); font-size:11px;"></i>
                             Panduan Status Pesanan
                         </h3>
                         @foreach([
@@ -624,23 +624,23 @@ $isEmpty = $counts['semua'] === 0;
                             </div>
                             <div>
                                 <p class="text-xs font-semibold" style="color:{{ $s['color'] }};">{{ $s['status'] }}</p>
-                                <p class="text-xs leading-relaxed mt-0.5" style="color:#6b7280;">{{ $s['desc'] }}</p>
+                                <p class="text-xs leading-relaxed mt-0.5" style="color:var(--color-muted);">{{ $s['desc'] }}</p>
                             </div>
                         </div>
                         @endforeach
                     </div>
 
                     {{-- Butuh Bantuan --}}
-                    <div style="background:#ffffff; border:1px solid #e5e7eb; border-radius:12px; padding:20px; margin-bottom:14px; box-shadow:0 1px 3px rgba(0,0,0,0.05);">
-                        <h3 class="font-montserrat font-semibold text-[#1a1a1a] text-sm uppercase tracking-wide mb-3">
-                            <i class="fas fa-headset mr-2" style="color:#6b7280; font-size:11px;"></i>
+                    <div style="background:#ffffff; border:1px solid var(--color-line); border-radius:12px; padding:20px; margin-bottom:14px; box-shadow:0 1px 3px rgba(0,0,0,0.05);">
+                        <h3 class="font-montserrat font-semibold text-ink text-sm uppercase tracking-wide mb-3">
+                            <i class="fas fa-headset mr-2" style="color:var(--color-muted); font-size:11px;"></i>
                             Butuh Bantuan?
                         </h3>
-                        <p class="text-xs leading-relaxed mb-4" style="color:#6b7280;">
+                        <p class="text-xs leading-relaxed mb-4" style="color:var(--color-muted);">
                             Tim support kami siap membantu kamu setiap hari Senin–Sabtu, pukul 08.00–20.00 WIB.
                         </p>
                         <div class="flex flex-col gap-2">
-                            <a href="https://wa.me/6288296783577" target="_blank" rel="noopener noreferrer" class="btn-sm-outline w-full justify-center gap-2" style="border-color:rgba(34,197,94,0.3); color:#16a34a; background:#f0fdf4;">
+                            <a href="https://wa.me/6288296783577" target="_blank" rel="noopener noreferrer" class="btn-sm-outline w-full justify-center gap-2" style="border-color:rgba(34,197,94,0.3); color:var(--color-success); background:#f0fdf4;">
                                 <i class="fab fa-whatsapp" style="color:#22c55e; font-size:13px;"></i>
                                 Chat via WhatsApp
                             </a>
@@ -654,14 +654,14 @@ $isEmpty = $counts['semua'] === 0;
                     {{-- Promo --}}
                     <div style="background:#fffbeb; border:1px solid rgba(234,179,8,0.25); border-radius:12px; padding:20px;">
                         <div class="flex items-center gap-2 mb-2">
-                            <i class="fas fa-star" style="color:#d97706; font-size:12px;"></i>
-                            <span class="text-xs font-bold uppercase tracking-wide" style="color:#d97706;">Seminar Pola Garment CAD</span>
+                            <i class="fas fa-star" style="color:var(--color-warning); font-size:12px;"></i>
+                            <span class="text-xs font-bold uppercase tracking-wide" style="color:var(--color-warning);">Seminar Pola Garment CAD</span>
                         </div>
-                        <p class="text-xs leading-relaxed mb-3" style="color:#6b7280;">
+                        <p class="text-xs leading-relaxed mb-3" style="color:var(--color-muted);">
                             Pelajari teknik pola profesional berbasis software CAD. Cocok untuk penjahit studio dan fashion designer.
                         </p>
                         <a href="{{ route('katalog') }}" class="btn-sm-outline w-full justify-center gap-2"
-                           style="border-color:rgba(234,179,8,0.3); color:#d97706; background:#fef9c3;">
+                           style="border-color:rgba(234,179,8,0.3); color:var(--color-warning); background:#fef9c3;">
                             <i class="fas fa-external-link-alt" style="font-size:10px;"></i>
                             Info Selengkapnya
                         </a>

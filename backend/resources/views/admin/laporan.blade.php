@@ -214,12 +214,12 @@
 {{-- ════════════════════════════════════════ --}}
 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
     <div>
-        <h1 class="font-montserrat font-bold text-[#1a1a1a] text-2xl leading-tight">Laporan &amp; Analitik</h1>
-        <p class="text-xs mt-1" style="color:#6b7280;">
+        <h1 class="font-montserrat font-bold text-ink text-2xl leading-tight">Laporan &amp; Analitik</h1>
+        <p class="text-xs mt-1" style="color:var(--color-muted);">
             <i class="fas fa-chart-line mr-1"></i>
             Penjualan dihitung dari pesanan terverifikasi &amp; COD (status diproses, dikirim, selesai)
         </p>
-        <p class="print-only text-xs mt-1" style="color:#1a1a1a;">
+        <p class="print-only text-xs mt-1" style="color:var(--color-ink);">
             Periode: <strong>{{ $labelPeriode }}</strong> · dicetak {{ now('Asia/Jakarta')->locale('id')->translatedFormat('d M Y H:i') }} WIB
         </p>
     </div>
@@ -240,11 +240,11 @@
 {{-- ════════════════════════════════════════ --}}
 <form method="GET" action="{{ route('admin.laporan') }}" class="no-print"
       x-data="{ showCustom: {{ $periode === 'custom' ? 'true' : 'false' }} }"
-      style="background:#f5f5f5;border:1px solid #e5e7eb;border-radius:12px;padding:14px 18px;margin-bottom:20px;">
+      style="background:var(--color-surface-muted);border:1px solid var(--color-line);border-radius:12px;padding:14px 18px;margin-bottom:20px;">
     <div class="flex flex-wrap gap-3 items-end">
 
         <div>
-            <label for="periode" style="display:block;font-size:10px;font-weight:700;color:#6b7280;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:5px;">Periode</label>
+            <label for="periode" style="display:block;font-size:10px;font-weight:700;color:var(--color-muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:5px;">Periode</label>
             <select id="periode" name="periode" class="filter-select" style="min-width:170px;"
                     @change="showCustom = ($event.target.value === 'custom')">
                 @foreach(\App\Http\Controllers\Admin\LaporanController::PERIODE as $val => $label)
@@ -255,11 +255,11 @@
 
         <div x-show="showCustom" x-transition class="flex gap-2 items-end flex-wrap">
             <div>
-                <label for="dari" style="display:block;font-size:10px;font-weight:700;color:#6b7280;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:5px;">Dari</label>
+                <label for="dari" style="display:block;font-size:10px;font-weight:700;color:var(--color-muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:5px;">Dari</label>
                 <input id="dari" type="date" name="dari" value="{{ request('dari') }}" class="filter-date-input" x-bind:disabled="!showCustom">
             </div>
             <div>
-                <label for="sampai" style="display:block;font-size:10px;font-weight:700;color:#6b7280;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:5px;">Sampai</label>
+                <label for="sampai" style="display:block;font-size:10px;font-weight:700;color:var(--color-muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:5px;">Sampai</label>
                 <input id="sampai" type="date" name="sampai" value="{{ request('sampai') }}" class="filter-date-input" x-bind:disabled="!showCustom">
             </div>
         </div>
@@ -270,13 +270,13 @@
         </button>
 
         @if($errors->any())
-        <span style="font-size:11px;color:#dc2626;">{{ $errors->first() }}</span>
+        <span style="font-size:11px;color:var(--color-danger);">{{ $errors->first() }}</span>
         @endif
 
         {{-- Active filter tag --}}
         <div style="margin-left:auto;display:flex;align-items:center;gap:6px;">
-            <span style="font-size:11px;color:#6b7280;">Menampilkan:</span>
-            <span style="font-size:11px;font-weight:600;color:#333333;background:rgba(51,51,51,0.06);border:1px solid rgba(51,51,51,0.1);padding:3px 10px;border-radius:10px;">
+            <span style="font-size:11px;color:var(--color-muted);">Menampilkan:</span>
+            <span style="font-size:11px;font-weight:600;color:var(--color-ink-soft);background:rgba(51,51,51,0.06);border:1px solid rgba(51,51,51,0.1);padding:3px 10px;border-radius:10px;">
                 <i class="fas fa-calendar-alt mr-1" style="font-size:9px;"></i>
                 {{ $labelPeriode }}
             </span>
@@ -301,7 +301,7 @@
             </span>
             @endif
         </div>
-        <div class="stat-num text-[#1a1a1a]" style="font-size:{{ $k['uang'] ? '1.3rem' : '1.6rem' }};">
+        <div class="stat-num text-ink" style="font-size:{{ $k['uang'] ? '1.3rem' : '1.6rem' }};">
             {{ $k['uang'] ? $rp($ringkas[$k['key']]) : number_format($ringkas[$k['key']], 0, ',', '.') }}
         </div>
         <div style="font-size:11px;color:#555;margin-top:4px;">{{ $k['label'] }}</div>
@@ -319,11 +319,11 @@
     <div class="section-card-header">
         <div class="flex items-center gap-2">
             <div style="width:28px;height:28px;border-radius:7px;background:rgba(192,192,192,0.06);border:1px solid rgba(192,192,192,0.1);display:flex;align-items:center;justify-content:center;">
-                <i class="fas fa-chart-line" style="color:#6b7280;font-size:11px;"></i>
+                <i class="fas fa-chart-line" style="color:var(--color-muted);font-size:11px;"></i>
             </div>
             <div>
-                <div class="section-card-title" style="color:#1a1a1a;">Tren Penjualan</div>
-                <div style="font-size:10px;color:#9ca3af;margin-top:1px;">{{ $labelPeriode }} · per hari, dalam Rupiah</div>
+                <div class="section-card-title" style="color:var(--color-ink);">Tren Penjualan</div>
+                <div style="font-size:10px;color:var(--color-subtle);margin-top:1px;">{{ $labelPeriode }} · per hari, dalam Rupiah</div>
             </div>
         </div>
     </div>
@@ -344,14 +344,14 @@
         <div class="section-card-header">
             <div class="flex items-center gap-2">
                 <div style="width:28px;height:28px;border-radius:7px;background:rgba(192,192,192,0.06);border:1px solid rgba(192,192,192,0.1);display:flex;align-items:center;justify-content:center;">
-                    <i class="fas fa-chart-pie" style="color:#6b7280;font-size:11px;"></i>
+                    <i class="fas fa-chart-pie" style="color:var(--color-muted);font-size:11px;"></i>
                 </div>
                 <div class="section-card-title">Penjualan per Kategori</div>
             </div>
         </div>
         <div class="section-card-body">
             @if($kategori->isEmpty())
-            <p style="font-size:12px;color:#6b7280;">Belum ada penjualan di periode ini.</p>
+            <p style="font-size:12px;color:var(--color-muted);">Belum ada penjualan di periode ini.</p>
             @else
             <div class="flex flex-col sm:flex-row gap-6 items-center">
                 <div style="width:160px;height:160px;flex-shrink:0;">
@@ -361,8 +361,8 @@
                     @foreach($kategori as $i => $k)
                     <div class="donut-legend-item">
                         <div class="donut-legend-dot" style="background:{{ $palet[$i % count($palet)] }};"></div>
-                        <span style="flex:1;font-size:12px;color:#6b7280;">{{ $k['label'] }}</span>
-                        <span style="font-size:12px;font-weight:700;color:#1a1a1a;">{{ $k['pct'] }}%</span>
+                        <span style="flex:1;font-size:12px;color:var(--color-muted);">{{ $k['label'] }}</span>
+                        <span style="font-size:12px;font-weight:700;color:var(--color-ink);">{{ $k['pct'] }}%</span>
                     </div>
                     @endforeach
                 </div>
@@ -376,14 +376,14 @@
         <div class="section-card-header">
             <div class="flex items-center gap-2">
                 <div style="width:28px;height:28px;border-radius:7px;background:rgba(192,192,192,0.06);border:1px solid rgba(192,192,192,0.1);display:flex;align-items:center;justify-content:center;">
-                    <i class="fas fa-trophy" style="color:#6b7280;font-size:11px;"></i>
+                    <i class="fas fa-trophy" style="color:var(--color-muted);font-size:11px;"></i>
                 </div>
                 <div class="section-card-title">Top 5 Produk Terlaris</div>
             </div>
         </div>
         <div class="section-card-body">
             @if($topProduk->isEmpty())
-            <p style="font-size:12px;color:#6b7280;">Belum ada penjualan di periode ini.</p>
+            <p style="font-size:12px;color:var(--color-muted);">Belum ada penjualan di periode ini.</p>
             @else
             <div class="chart-container" style="height:190px;">
                 <canvas id="chartTopProduk"></canvas>
@@ -401,40 +401,40 @@
     <div class="section-card-header">
         <div class="flex items-center gap-2">
             <div style="width:28px;height:28px;border-radius:7px;background:rgba(192,192,192,0.06);border:1px solid rgba(192,192,192,0.1);display:flex;align-items:center;justify-content:center;">
-                <i class="fas fa-balance-scale" style="color:#6b7280;font-size:11px;"></i>
+                <i class="fas fa-balance-scale" style="color:var(--color-muted);font-size:11px;"></i>
             </div>
             <div>
                 <div class="section-card-title">Perbandingan Fisik vs Digital</div>
-                <div style="font-size:10px;color:#9ca3af;margin-top:1px;">Unit terjual · ringkasan {{ $labelPeriode }}, grafik 6 bulan terakhir</div>
+                <div style="font-size:10px;color:var(--color-subtle);margin-top:1px;">Unit terjual · ringkasan {{ $labelPeriode }}, grafik 6 bulan terakhir</div>
             </div>
         </div>
         <div class="flex items-center gap-4">
-            <span style="display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#6b7280;">
+            <span style="display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--color-muted);">
                 <span style="width:10px;height:10px;border-radius:3px;background:#a855f7;display:inline-block;"></span> Fisik ({{ $pctFisik }}%)
             </span>
-            <span style="display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#6b7280;">
+            <span style="display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--color-muted);">
                 <span style="width:10px;height:10px;border-radius:3px;background:#c0c0c0;display:inline-block;"></span> Digital ({{ $pctDigital }}%)
             </span>
         </div>
     </div>
     <div class="section-card-body">
         <div class="grid grid-cols-2 gap-4 mb-5">
-            <div style="background:#f5f5f5;border:1px solid #e5e7eb;border-radius:10px;padding:14px 16px;">
-                <div style="font-size:10px;color:#6b7280;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;">
+            <div style="background:var(--color-surface-muted);border:1px solid var(--color-line);border-radius:10px;padding:14px 16px;">
+                <div style="font-size:10px;color:var(--color-muted);font-weight:600;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;">
                     <i class="fas fa-box mr-1" style="color:#a855f7;"></i>Pola Fisik
                 </div>
                 <div style="font-family:'Montserrat',sans-serif;font-weight:800;font-size:1.4rem;color:#a855f7;">{{ number_format($unit['fisik'], 0, ',', '.') }}</div>
-                <div style="font-size:11px;color:#6b7280;margin-top:2px;">unit terjual · {{ $pctFisik }}%</div>
+                <div style="font-size:11px;color:var(--color-muted);margin-top:2px;">unit terjual · {{ $pctFisik }}%</div>
                 <div class="prog-bar-wrap" style="margin-top:8px;">
                     <div class="prog-bar-fill" style="width:{{ $pctFisik }}%;background:linear-gradient(90deg,#a855f7,#7c3aed);"></div>
                 </div>
             </div>
-            <div style="background:#f5f5f5;border:1px solid #e5e7eb;border-radius:10px;padding:14px 16px;">
-                <div style="font-size:10px;color:#6b7280;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;">
+            <div style="background:var(--color-surface-muted);border:1px solid var(--color-line);border-radius:10px;padding:14px 16px;">
+                <div style="font-size:10px;color:var(--color-muted);font-weight:600;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;">
                     <i class="fas fa-file-pdf mr-1" style="color:#c0c0c0;"></i>Pola Digital
                 </div>
                 <div style="font-family:'Montserrat',sans-serif;font-weight:800;font-size:1.4rem;color:#c0c0c0;">{{ number_format($unit['digital'], 0, ',', '.') }}</div>
-                <div style="font-size:11px;color:#6b7280;margin-top:2px;">unit terjual · {{ $pctDigital }}%</div>
+                <div style="font-size:11px;color:var(--color-muted);margin-top:2px;">unit terjual · {{ $pctDigital }}%</div>
                 <div class="prog-bar-wrap" style="margin-top:8px;">
                     <div class="prog-bar-fill" style="width:{{ $pctDigital }}%;background:linear-gradient(90deg,#c0c0c0,#888);"></div>
                 </div>
@@ -453,7 +453,7 @@
     <div class="section-card-header">
         <div class="flex items-center gap-2">
             <div style="width:28px;height:28px;border-radius:7px;background:rgba(192,192,192,0.06);border:1px solid rgba(192,192,192,0.1);display:flex;align-items:center;justify-content:center;">
-                <i class="fas fa-medal" style="color:#6b7280;font-size:11px;"></i>
+                <i class="fas fa-medal" style="color:var(--color-muted);font-size:11px;"></i>
             </div>
             <div class="section-card-title">Top 10 Produk Terlaris</div>
         </div>
@@ -485,13 +485,13 @@
                     <div class="rank-badge" style="background:{{ $rankBg }};color:{{ $rankColor }};margin:0 auto;">{{ $i + 1 }}</div>
                 </td>
                 <td>
-                    <div style="font-size:12px;font-weight:600;color:#1a1a1a;max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ $p['nama'] }}</div>
+                    <div style="font-size:12px;font-weight:600;color:var(--color-ink);max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ $p['nama'] }}</div>
                     <div class="prog-bar-wrap" style="max-width:200px;margin-top:5px;">
                         <div class="prog-bar-fill" style="width:{{ round($p['terjual'] / $maxTerjual * 100) }}%;background:linear-gradient(90deg,{{ $rankColor }},{{ $rankColor }}88);"></div>
                     </div>
                 </td>
                 <td class="hidden md:table-cell">
-                    <span style="font-size:11px;color:#6b7280;">{{ $p['kat'] }}</span>
+                    <span style="font-size:11px;color:var(--color-muted);">{{ $p['kat'] }}</span>
                 </td>
                 <td class="hidden sm:table-cell">
                     @if($p['tipe'] === 'digital')
@@ -501,14 +501,14 @@
                     @endif
                 </td>
                 <td style="text-align:center;">
-                    <span style="font-size:13px;font-weight:700;color:#1a1a1a;">{{ $p['terjual'] }}</span>
+                    <span style="font-size:13px;font-weight:700;color:var(--color-ink);">{{ $p['terjual'] }}</span>
                 </td>
                 <td style="text-align:right;">
-                    <span style="font-size:11px;font-weight:600;color:#6b7280;">{{ $rp($p['pendapatan']) }}</span>
+                    <span style="font-size:11px;font-weight:600;color:var(--color-muted);">{{ $rp($p['pendapatan']) }}</span>
                 </td>
             </tr>
             @empty
-            <tr><td colspan="6" style="text-align:center;font-size:12px;color:#6b7280;padding:20px;">Belum ada penjualan di periode ini.</td></tr>
+            <tr><td colspan="6" style="text-align:center;font-size:12px;color:var(--color-muted);padding:20px;">Belum ada penjualan di periode ini.</td></tr>
             @endforelse
         </tbody>
     </table>
@@ -522,7 +522,7 @@
     <div class="section-card-header">
         <div class="flex items-center gap-2">
             <div style="width:28px;height:28px;border-radius:7px;background:rgba(192,192,192,0.06);border:1px solid rgba(192,192,192,0.1);display:flex;align-items:center;justify-content:center;">
-                <i class="fas fa-receipt" style="color:#6b7280;font-size:11px;"></i>
+                <i class="fas fa-receipt" style="color:var(--color-muted);font-size:11px;"></i>
             </div>
             <div class="section-card-title">Pesanan Terbaru</div>
         </div>
@@ -552,10 +552,10 @@
             @endphp
             <tr>
                 <td>
-                    <span style="font-size:11px;font-weight:600;color:#6b7280;font-family:'Montserrat',sans-serif;">{{ $o->no_order }}</span>
+                    <span style="font-size:11px;font-weight:600;color:var(--color-muted);font-family:'Montserrat',sans-serif;">{{ $o->no_order }}</span>
                 </td>
                 <td>
-                    <span style="font-size:12px;color:#1a1a1a;font-weight:500;">{{ $o->user?->name ?? '-' }}</span>
+                    <span style="font-size:12px;color:var(--color-ink);font-weight:500;">{{ $o->user?->name ?? '-' }}</span>
                 </td>
                 <td class="hidden md:table-cell">
                     <span style="font-size:11px;color:#555;max-width:180px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
@@ -563,17 +563,17 @@
                     </span>
                 </td>
                 <td style="text-align:right;">
-                    <span style="font-size:12px;font-weight:600;color:#1a1a1a;">{{ $rp($o->total) }}</span>
+                    <span style="font-size:12px;font-weight:600;color:var(--color-ink);">{{ $rp($o->total) }}</span>
                 </td>
                 <td>
                     <span class="badge {{ $cls }}"><i class="fas {{ $ico }}" style="font-size:7px;"></i>{{ $lbl }}</span>
                 </td>
                 <td class="hidden sm:table-cell">
-                    <span style="font-size:11px;color:#6b7280;">{{ $o->tgl_order->timezone('Asia/Jakarta')->locale('id')->translatedFormat('d M Y') }}</span>
+                    <span style="font-size:11px;color:var(--color-muted);">{{ $o->tgl_order->timezone('Asia/Jakarta')->locale('id')->translatedFormat('d M Y') }}</span>
                 </td>
             </tr>
             @empty
-            <tr><td colspan="6" style="text-align:center;font-size:12px;color:#6b7280;padding:20px;">Belum ada pesanan di periode ini.</td></tr>
+            <tr><td colspan="6" style="text-align:center;font-size:12px;color:var(--color-muted);padding:20px;">Belum ada pesanan di periode ini.</td></tr>
             @endforelse
         </tbody>
     </table>

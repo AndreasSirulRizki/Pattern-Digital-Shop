@@ -88,7 +88,7 @@
 @endsection
 
 @section('content')
-<div class="min-h-screen" style="background: #faf8f5;">
+<div class="min-h-screen" style="background: var(--color-canvas);">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
 
         {{-- Flash messages --}}
@@ -107,17 +107,17 @@
 
         {{-- Header --}}
         <div class="mb-8">
-            <div class="flex items-center text-xs mb-4" style="color:#6b7280;">
-                <a href="{{ route('home') }}" class="hover:text-[#1a1a1a] transition-colors">Beranda</a>
-                <span class="mx-2" style="color:#d1d5db;"><i class="fas fa-chevron-right" style="font-size:9px;"></i></span>
-                <span style="color:#1a1a1a;">Keranjang</span>
+            <div class="flex items-center text-xs mb-4" style="color:var(--color-muted);">
+                <a href="{{ route('home') }}" class="hover:text-ink transition-colors">Beranda</a>
+                <span class="mx-2" style="color:var(--color-line-strong);"><i class="fas fa-chevron-right" style="font-size:9px;"></i></span>
+                <span style="color:var(--color-ink);">Keranjang</span>
             </div>
             <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
                 <div>
-                    <h1 class="font-montserrat font-bold text-[#1a1a1a] text-3xl tracking-tight">Keranjang Belanja</h1>
+                    <h1 class="font-montserrat font-bold text-ink text-3xl tracking-tight">Keranjang Belanja</h1>
                     @if($keranjang->count() > 0)
-                    <p class="mt-1.5 text-sm" style="color:#6b7280;">
-                        <i class="fas fa-shopping-cart mr-1.5" style="color:#333333;"></i>
+                    <p class="mt-1.5 text-sm" style="color:var(--color-muted);">
+                        <i class="fas fa-shopping-cart mr-1.5" style="color:var(--color-ink-soft);"></i>
                         {{ $keranjang->count() }} item di keranjang
                     </p>
                     @endif
@@ -134,11 +134,11 @@
         @if($keranjang->isEmpty())
         <div class="flex flex-col items-center justify-center py-24 text-center">
             <div class="w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6"
-                 style="background:#f5f5f5; border:1px solid #e5e7eb;">
-                <i class="fas fa-shopping-cart" style="font-size:36px; color:#6b7280;"></i>
+                 style="background:var(--color-surface-muted); border:1px solid var(--color-line);">
+                <i class="fas fa-shopping-cart" style="font-size:36px; color:var(--color-muted);"></i>
             </div>
-            <h2 class="font-montserrat font-bold text-[#1a1a1a] text-2xl mb-3">Keranjang kamu kosong</h2>
-            <p class="text-sm max-w-xs leading-relaxed mb-8" style="color:#6b7280;">
+            <h2 class="font-montserrat font-bold text-ink text-2xl mb-3">Keranjang kamu kosong</h2>
+            <p class="text-sm max-w-xs leading-relaxed mb-8" style="color:var(--color-muted);">
                 Yuk, mulai belanja pola jahit berkualitas dan temukan koleksi favoritmu.
             </p>
             <a href="{{ route('katalog') }}" class="btn-primary px-8 py-3 text-sm gap-2">
@@ -155,10 +155,10 @@
                 <div class="cart-card-silver overflow-hidden">
 
                     {{-- Header kolom --}}
-                    <div class="px-6 py-4 flex items-center justify-between" style="border-bottom:1px solid #e5e7eb;">
-                        <span class="font-montserrat font-semibold text-[#1a1a1a] text-sm tracking-wide uppercase">Produk</span>
+                    <div class="px-6 py-4 flex items-center justify-between" style="border-bottom:1px solid var(--color-line);">
+                        <span class="font-montserrat font-semibold text-ink text-sm tracking-wide uppercase">Produk</span>
                         <div class="hidden sm:grid grid-cols-3 gap-4 text-xs font-medium uppercase tracking-wide"
-                             style="color:#6b7280; width:260px;">
+                             style="color:var(--color-muted); width:260px;">
                             <span class="text-center">Harga</span>
                             <span class="text-center">Jumlah</span>
                             <span class="text-right">Subtotal</span>
@@ -187,26 +187,26 @@
                             <div class="flex items-center gap-4 flex-1 min-w-0">
                                 <a href="{{ route('produk.detail', $produk->slug) }}"
                                    class="shrink-0 rounded-lg overflow-hidden block"
-                                   style="width:80px; height:80px; border:1px solid #e5e7eb; background:#f5f5f5;">
+                                   style="width:80px; height:80px; border:1px solid var(--color-line); background:var(--color-surface-muted);">
                                     <img src="{{ $imgSrc }}" alt="{{ $produk->nama_produk }}"
                                          class="w-full h-full object-cover"
                                          onerror="this.src='https://via.placeholder.com/80x80/f5f5f5/6b7280?text=?'">
                                 </a>
                                 <div class="min-w-0">
                                     <a href="{{ route('produk.detail', $produk->slug) }}"
-                                       class="font-montserrat font-semibold text-[#1a1a1a] text-sm leading-snug hover:underline block truncate pr-2">
+                                       class="font-montserrat font-semibold text-ink text-sm leading-snug hover:underline block truncate pr-2">
                                         {{ $produk->nama_produk }}
                                     </a>
-                                    <p class="text-xs mt-0.5" style="color:#6b7280;">
+                                    <p class="text-xs mt-0.5" style="color:var(--color-muted);">
                                         {{ $produk->kategori->nama_kategori ?? '—' }}
                                     </p>
                                     <span class="mt-1.5 inline-block {{ $produk->tipe === 'digital' ? 'badge-digital' : 'badge-fisik' }}">
                                         {{ $produk->tipe === 'digital' ? 'Digital PDF' : 'Fisik' }}
                                     </span>
                                     @if($produk->tipe === 'fisik')
-                                    <p class="text-xs mt-1" style="color:#6b7280;">Stok: {{ $produk->stok }} pcs</p>
+                                    <p class="text-xs mt-1" style="color:var(--color-muted);">Stok: {{ $produk->stok }} pcs</p>
                                     @endif
-                                    <p class="sm:hidden mt-2 text-sm font-semibold" style="color:#1a1a1a;">
+                                    <p class="sm:hidden mt-2 text-sm font-semibold" style="color:var(--color-ink);">
                                         Rp {{ number_format($produk->harga, 0, ',', '.') }}
                                     </p>
                                 </div>
@@ -216,7 +216,7 @@
                             <div class="hidden sm:grid grid-cols-3 gap-4 items-center shrink-0" style="width:260px;">
 
                                 <div class="text-center">
-                                    <span class="text-sm font-semibold" style="color:#1a1a1a;">
+                                    <span class="text-sm font-semibold" style="color:var(--color-ink);">
                                         Rp {{ number_format($produk->harga, 0, ',', '.') }}
                                     </span>
                                 </div>
@@ -245,7 +245,7 @@
 
                                 {{-- Subtotal + delete --}}
                                 <div class="flex items-center justify-end gap-2">
-                                    <span class="text-sm font-bold" style="color:#1a1a1a;" x-text="formatRp(subtotal)"></span>
+                                    <span class="text-sm font-bold" style="color:var(--color-ink);" x-text="formatRp(subtotal)"></span>
                                     <form action="{{ route('keranjang.destroy', $item->id) }}" method="POST"
                                           onsubmit="return confirm('Hapus produk ini dari keranjang?')">
                                         @csrf
@@ -277,7 +277,7 @@
                                     </div>
                                 </form>
                                 <div class="flex items-center gap-2">
-                                    <span class="text-sm font-bold" style="color:#1a1a1a;" x-text="formatRp(subtotal)"></span>
+                                    <span class="text-sm font-bold" style="color:var(--color-ink);" x-text="formatRp(subtotal)"></span>
                                     <form action="{{ route('keranjang.destroy', $item->id) }}" method="POST"
                                           onsubmit="return confirm('Hapus produk ini?')">
                                         @csrf
@@ -305,32 +305,32 @@
             {{-- KANAN (30%) — Ringkasan --}}
             <div class="w-full lg:w-[32%]">
                 <div class="summary-sticky cart-card-silver p-6">
-                    <h2 class="font-montserrat font-bold text-[#1a1a1a] text-base tracking-wide uppercase mb-5">
+                    <h2 class="font-montserrat font-bold text-ink text-base tracking-wide uppercase mb-5">
                         Ringkasan Pesanan
                     </h2>
 
-                    <div style="border-top:1px solid #e5e7eb;">
+                    <div style="border-top:1px solid var(--color-line);">
                         <div class="summary-row">
-                            <span style="color:#6b7280;">Subtotal ({{ $keranjang->count() }} item)</span>
-                            <span class="font-medium" style="color:#1a1a1a;">
+                            <span style="color:var(--color-muted);">Subtotal ({{ $keranjang->count() }} item)</span>
+                            <span class="font-medium" style="color:var(--color-ink);">
                                 Rp {{ number_format($subtotal, 0, ',', '.') }}
                             </span>
                         </div>
                         <div class="summary-row">
-                            <span style="color:#6b7280;">Ongkos Kirim</span>
+                            <span style="color:var(--color-muted);">Ongkos Kirim</span>
                             @if($ongkir === 0)
-                                <span style="color:#16a34a; font-weight:600; font-size:0.8125rem;">Gratis</span>
+                                <span style="color:var(--color-success); font-weight:600; font-size:0.8125rem;">Gratis</span>
                             @else
-                                <span class="font-medium" style="color:#1a1a1a;">
+                                <span class="font-medium" style="color:var(--color-ink);">
                                     Rp {{ number_format($ongkir, 0, ',', '.') }}
                                 </span>
                             @endif
                         </div>
                     </div>
 
-                    <div class="total-row" style="border-top:1px solid #e5e7eb; margin-top:6px;">
-                        <span class="font-montserrat font-bold text-[#1a1a1a] text-base">Total</span>
-                        <span class="font-montserrat font-bold" style="font-size:1.375rem; color:#1a1a1a;">
+                    <div class="total-row" style="border-top:1px solid var(--color-line); margin-top:6px;">
+                        <span class="font-montserrat font-bold text-ink text-base">Total</span>
+                        <span class="font-montserrat font-bold" style="font-size:1.375rem; color:var(--color-ink);">
                             Rp {{ number_format($total, 0, ',', '.') }}
                         </span>
                     </div>
@@ -341,7 +341,7 @@
                             Lanjut ke Checkout
                             <i class="fas fa-arrow-right" style="font-size:11px; opacity:0.7;"></i>
                         </a>
-                        <p class="text-center text-xs mt-2" style="color:#6b7280;">
+                        <p class="text-center text-xs mt-2" style="color:var(--color-muted);">
                             @if($adaFisik)
                                 <i class="fas fa-box mr-1" style="font-size:9px;"></i>Ada produk fisik — checkout dengan pengiriman
                             @else
@@ -351,10 +351,10 @@
                     </div>
 
                     <div class="mt-4 flex items-center justify-center gap-2 py-3 rounded-lg"
-                         style="background:#f5f5f5; border:1px solid #e5e7eb;">
-                        <i class="fas fa-shield-alt" style="color:#333333; font-size:12px;"></i>
-                        <span class="text-xs" style="color:#6b7280;">Bayar via</span>
-                        <span class="text-xs font-semibold" style="color:#1a1a1a;">QRIS, Transfer Bank, atau COD</span>
+                         style="background:var(--color-surface-muted); border:1px solid var(--color-line);">
+                        <i class="fas fa-shield-alt" style="color:var(--color-ink-soft); font-size:12px;"></i>
+                        <span class="text-xs" style="color:var(--color-muted);">Bayar via</span>
+                        <span class="text-xs font-semibold" style="color:var(--color-ink);">QRIS, Transfer Bank, atau COD</span>
                     </div>
 
                 </div>
