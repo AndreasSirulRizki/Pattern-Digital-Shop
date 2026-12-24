@@ -422,6 +422,7 @@ $isEmpty = $counts['semua'] === 0;
                 @foreach($pesanan as $p)
                 <div x-show="(activeTab === 'semua' || activeTab === '{{ $p['status'] }}') && $el.dataset.cari.includes(q.trim().toLowerCase())"
                      data-cari="{{ Str::lower($p['no_order'] . ' ' . collect($p['items'])->pluck('nama')->join(' ')) }}"
+                     data-status="{{ $p['status'] }}"
                      x-transition:enter="transition ease-out duration-150"
                      x-transition:enter-start="opacity-0 translate-y-1"
                      x-transition:enter-end="opacity-100 translate-y-0"
@@ -571,6 +572,19 @@ $isEmpty = $counts['semua'] === 0;
 
                 </div>
                 @endforeach
+
+                {{-- Search tanpa hasil (tab-nya sendiri punya pesanan) --}}
+                <div x-show="q.trim() && (activeTab === 'semua' || {{ json_encode($counts) }}[activeTab] > 0)
+                             && ![...$root.querySelectorAll('[data-cari]')].some(el => (activeTab === 'semua' || activeTab === el.dataset.status) && el.dataset.cari.includes(q.trim().toLowerCase()))"
+                     x-cloak
+                     class="flex flex-col items-center justify-center py-16 text-center"
+                     style="background:#ffffff; border:1px solid #e5e7eb; border-radius:12px;">
+                    <div class="empty-icon-wrap">
+                        <i class="fas fa-search" style="font-size:24px; color:#6b7280;"></i>
+                    </div>
+                    <p class="font-montserrat font-semibold text-[#1a1a1a] text-base mb-1">Pesanan tidak ditemukan</p>
+                    <p class="text-xs" style="color:#6b7280;">Tidak ada pesanan yang cocok dengan "<span x-text="q.trim()"></span>".</p>
+                </div>
 
                 <div x-show="activeTab !== 'semua' && {{ json_encode($counts) }}[activeTab] === 0"
                      class="flex flex-col items-center justify-center py-16 text-center"
