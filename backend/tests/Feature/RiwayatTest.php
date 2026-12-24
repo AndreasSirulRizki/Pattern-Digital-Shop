@@ -88,7 +88,8 @@ class RiwayatTest extends TestCase
         $this->actingAs($user)->get('/riwayat/' . $p->id)->assertOk()
             ->assertSee('Siti Aminah')
             ->assertSee('Jl. Melati 5')
-            ->assertSee('JNE');
+            ->assertSee('JNE')
+            ->assertSee(\App\Models\Pesanan::ESTIMASI['jne']);
     }
 
     public function test_invoice_hanya_untuk_pemilik(): void

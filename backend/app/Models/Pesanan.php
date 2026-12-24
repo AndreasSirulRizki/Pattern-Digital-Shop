@@ -13,6 +13,8 @@ class Pesanan extends Model
 
     // Tarif flat per kurir (Rp). shortcut: belum per berat/kota, ganti ke API ongkir (RajaOngkir dll) kalau kirim ke luar Jawa makin banyak
     public const ONGKIR = ['jne' => 24000, 'sicepat' => 28000, 'jt' => 22000, 'pos' => 19000];
+    // Estimasi tiba, sama dengan yang tampil di pilihan kurir checkout
+    public const ESTIMASI = ['jne' => '2–3 hari', 'sicepat' => '1–2 hari', 'jt' => '2–3 hari', 'pos' => '2–4 hari'];
 
     protected $fillable = [
         'user_id',

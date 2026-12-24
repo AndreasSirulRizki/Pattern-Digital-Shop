@@ -401,7 +401,7 @@
                         </div>
                         <div class="info-row">
                             <span style="color:#6b7280;">Estimasi</span>
-                            <span class="text-sm" style="color:#1a1a1a;">2–3 hari kerja</span>
+                            <span class="text-sm" style="color:#1a1a1a;">{{ $pesanan['estimasi'] ?? '-' }}</span>
                         </div>
                         <div class="info-row">
                             <span style="color:#6b7280;">No. Resi</span>

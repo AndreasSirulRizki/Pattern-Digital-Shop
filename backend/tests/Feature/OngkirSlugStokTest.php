@@ -38,6 +38,9 @@ class OngkirSlugStokTest extends TestCase
         $pesanan = Pesanan::first();
         $this->assertSame(Pesanan::ONGKIR['pos'], (int) $pesanan->ongkir);
         $this->assertSame(50000 + Pesanan::ONGKIR['pos'], (int) $pesanan->total);
+
+        $this->actingAs($user)->get('/sukses?order=' . $pesanan->no_order)->assertOk()
+            ->assertSee('Est. ' . Pesanan::ESTIMASI['pos']);
     }
 
     public function test_kurir_tidak_dikenal_ditolak(): void

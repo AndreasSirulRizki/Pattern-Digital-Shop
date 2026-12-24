@@ -81,6 +81,7 @@ class RiwayatController extends Controller
             'kurir'         => self::KURIR[$p->kurir] ?? $p->kurir,
             'no_resi'       => $p->no_resi,
             'lacak_url'     => $p->no_resi ? (self::LACAK[$p->kurir] ?? null) : null,
+            'estimasi'      => Pesanan::ESTIMASI[$p->kurir] ?? null,
             'metode'        => self::METODE[$bayar?->metode] ?? '-',
             'status_bayar'  => $bayar?->status,
             'bisa_download' => $bayar?->status === 'berhasil' && $p->status !== 'dibatalkan',

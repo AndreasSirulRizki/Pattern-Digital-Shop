@@ -166,6 +166,7 @@
     $tipe     = $pesanan->tipe_pesanan;
     $total    = $pesanan->total;
     $kurir    = $pesanan->kurir;
+    $estimasi = \App\Models\Pesanan::ESTIMASI[$kurir] ?? null;
     $metode   = $pesanan->pembayaran?->metode ?? 'qris';
     $statusBayar = $pesanan->pembayaran?->status ?? 'pending';
 @endphp
@@ -252,7 +253,7 @@
                 @if($tipe === 'fisik')
                 <div class="order-detail-row">
                     <span style="color:#6b7280;">Kurir</span>
-                    <span class="text-sm" style="color:#1a1a1a;">{{ $kurir ? strtoupper($kurir) : 'JNE' }} · Est. 2–3 hari</span>
+                    <span class="text-sm" style="color:#1a1a1a;">{{ $kurir ? strtoupper($kurir) : '-' }}@if($estimasi) · Est. {{ $estimasi }}@endif</span>
                 </div>
                 <div class="order-detail-row">
                     <span style="color:#6b7280;">No. Resi</span>
