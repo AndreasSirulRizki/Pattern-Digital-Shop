@@ -9,9 +9,10 @@
     --color-subtle: #9ca3af;       /* placeholder, hint */
     --color-line: #e5e7eb;         /* border default */
     --color-line-strong: #d1d5db;  /* border hover / separator */
-    --color-canvas: #faf8f5;       /* latar halaman */
+    --color-canvas: #eeeae3;       /* latar halaman: warna kertas pola, diredam supaya panel & kartu putih terbaca */
     --color-surface: #ffffff;      /* kartu */
     --color-surface-muted: #f5f5f5;/* kartu sekunder, input */
+    --color-edge: #d8d2c7;         /* border panel & kartu yang duduk di atas canvas */
     --color-success: #16a34a;
     --color-warning: #d97706;
     --color-danger: #dc2626;

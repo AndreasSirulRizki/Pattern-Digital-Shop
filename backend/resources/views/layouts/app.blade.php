@@ -19,8 +19,7 @@
         * { box-sizing: border-box; }
         body {
             font-family: 'Inter', sans-serif;
-            background: linear-gradient(180deg, #faf8f5 0%, #ffffff 100%);
-            background-color: #faf8f5;
+            background-color: var(--color-canvas);
             color: #1a1a1a;
             -webkit-font-smoothing: antialiased;
         }

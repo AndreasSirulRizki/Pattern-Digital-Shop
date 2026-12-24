@@ -7,9 +7,47 @@
     /* ── Sidebar Filter ── */
     .filter-card {
         background: #ffffff;
-        border: 1px solid #e5e7eb;
+        border: 1px solid var(--color-edge);
         border-radius: 12px;
+        box-shadow: 0 1px 2px rgba(26,26,26,0.04);
     }
+    /* Satu grup filter: judul jelas + isi */
+    .filter-title {
+        font-size: 14px; font-weight: 600; color: var(--color-ink);
+        margin-bottom: 8px;
+    }
+    /* Baris opsi: 32px, latar tipis saat dipilih */
+    .filter-opt {
+        display: flex; align-items: center; gap: 10px;
+        min-height: 32px; padding: 0 8px; margin: 0 -8px;
+        border-radius: 8px; cursor: pointer;
+        color: var(--color-ink-soft); font-size: 14px;
+        transition: background-color .15s ease, color .15s ease;
+    }
+    .filter-opt:hover { background: var(--color-surface-muted); }
+    .filter-opt:has(input:checked) { background: #f3f0ea; color: var(--color-ink); font-weight: 500; }
+    .filter-opt:has(input:focus-visible) { outline: 2px solid var(--color-ink); outline-offset: 1px; }
+    .filter-count { margin-left: auto; font-size: 12px; color: var(--color-subtle); font-variant-numeric: tabular-nums; }
+    /* Pemisah ala penggaris: garis + tick tiap 8px (ciri khas meja potong) */
+    .ruler-divider {
+        height: 6px; margin: 16px 0;
+        background:
+            linear-gradient(var(--color-edge), var(--color-edge)) bottom / 100% 1px no-repeat,
+            repeating-linear-gradient(90deg, var(--color-edge) 0 1px, transparent 1px 8px) bottom / 100% 5px no-repeat;
+    }
+    /* Chip filter aktif di atas grid */
+    .filter-chip {
+        display: inline-flex; align-items: center; gap: 6px;
+        height: 28px; padding: 0 6px 0 10px;
+        background: #ffffff; border: 1px solid var(--color-edge); border-radius: 8px;
+        font-size: 13px; color: var(--color-ink);
+    }
+    .filter-chip a {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 20px; height: 20px; border-radius: 6px; color: var(--color-muted);
+        transition: background-color .15s ease, color .15s ease;
+    }
+    .filter-chip a:hover { background: var(--color-surface-muted); color: var(--color-ink); }
 
     /* ── Custom checkbox ── */
     .filter-checkbox {
@@ -20,8 +58,8 @@
 
     /* ── Search / Input katalog ── */
     .katalog-input {
-        background: #f5f5f5;
-        border: 1px solid #e5e7eb;
+        background: #ffffff;
+        border: 1px solid var(--color-edge);
         color: #1a1a1a;
         transition: all 0.2s ease;
         border-radius: 8px;
@@ -31,13 +69,13 @@
         border-color: #333333;
         box-shadow: 0 0 0 2px rgba(51,51,51,0.08);
     }
-    .katalog-input::placeholder { color: #6b7280; }
+    .katalog-input::placeholder { color: var(--color-subtle); }
 
     /* ── Select dropdown ── */
     .katalog-select {
-        background: #f5f5f5;
-        border: 1px solid #e5e7eb;
-        color: #6b7280;
+        background: #ffffff;
+        border: 1px solid var(--color-edge);
+        color: var(--color-ink-soft);
         transition: border-color 0.2s;
         border-radius: 8px;
         cursor: pointer;
@@ -54,18 +92,17 @@
     /* ── Product Card ── */
     .produk-card {
         background: #ffffff;
-        border: 1px solid #e5e7eb;
+        border: 1px solid var(--color-edge);
         border-radius: 12px;
         overflow: hidden;
-        transition: all 0.3s ease;
+        transition: border-color .2s ease, box-shadow .2s ease;
         display: flex;
         flex-direction: column;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+        box-shadow: 0 1px 2px rgba(26,26,26,0.04);
     }
     .produk-card:hover {
-        border-color: #333333;
-        box-shadow: 0 8px 32px rgba(0,0,0,0.12), 0 0 20px rgba(51,51,51,0.06);
-        transform: translateY(-4px);
+        border-color: var(--color-ink-soft);
+        box-shadow: 0 4px 16px rgba(26,26,26,0.08);
     }
 
     /* Gambar produk */
@@ -86,10 +123,11 @@
     }
 
     /* Badge tipe */
+    /* Badge duduk di atas gambar pola yang gelap: latar terang supaya terbaca */
     .badge-fisik {
-        background: rgba(51,51,51,0.08);
-        border: 1px solid rgba(51,51,51,0.2);
-        color: #333333;
+        background: rgba(255,255,255,0.92);
+        border: 1px solid rgba(255,255,255,0.6);
+        color: var(--color-ink);
         font-size: 10px;
         font-weight: 600;
         letter-spacing: 0.05em;
@@ -98,9 +136,9 @@
         text-transform: uppercase;
     }
     .badge-digital {
-        background: rgba(26,26,26,0.07);
-        border: 1px solid rgba(26,26,26,0.15);
-        color: #1a1a1a;
+        background: rgba(255,255,255,0.92);
+        border: 1px solid rgba(255,255,255,0.6);
+        color: var(--color-ink);
         font-size: 10px;
         font-weight: 600;
         letter-spacing: 0.05em;
@@ -157,7 +195,7 @@
     input[type="range"] {
         -webkit-appearance: none;
         appearance: none;
-        background: #e5e7eb;
+        background: var(--color-edge);
         height: 4px;
         border-radius: 2px;
         width: 100%;
@@ -168,23 +206,23 @@
         appearance: none;
         width: 16px; height: 16px;
         border-radius: 50%;
-        background: #333333;
+        background: var(--color-ink);
         border: 2px solid #ffffff;
         cursor: pointer;
-        box-shadow: 0 0 6px rgba(51,51,51,0.3);
+        box-shadow: 0 0 0 1px var(--color-ink);
     }
 
     /* ── Glossy divider ── */
     .glossy-divider {
         height: 1px;
-        background: linear-gradient(90deg, transparent, #e5e7eb, transparent);
+        background: var(--color-line);
         margin: 16px 0;
     }
 
     /* ── Empty state ── */
     .empty-state {
         background: #ffffff;
-        border: 1px dashed #e5e7eb;
+        border: 1px dashed var(--color-edge);
         border-radius: 12px;
     }
 </style>
@@ -241,11 +279,11 @@
 
                     {{-- Judul Filter --}}
                     <div class="flex items-center justify-between mb-4">
-                        <h3 class="font-semibold text-ink font-montserrat tracking-wide text-sm uppercase flex items-center gap-2">
-                            <i class="fas fa-sliders-h" style="color:var(--color-ink-soft); font-size:12px;"></i>
+                        <h3 class="font-semibold text-ink font-montserrat text-base flex items-center gap-2">
+                            <i class="fas fa-sliders-h" style="color:var(--color-muted); font-size:13px;"></i>
                             Filter
                         </h3>
-                        <span class="text-xs px-2 py-0.5 rounded" style="background:var(--color-surface-muted); border:1px solid var(--color-line); color:var(--color-muted);">
+                        <span x-show="activeFiltersCount() > 0" x-cloak class="text-xs font-medium" style="color:var(--color-ink);">
                             <span x-text="activeFiltersCount()"></span> aktif
                         </span>
                     </div>
@@ -253,22 +291,18 @@
                     <form method="GET" action="{{ route('katalog') }}" x-ref="filterForm">
 
                         {{-- ── Filter Kategori ── --}}
-                        <div class="mb-5">
-                            <h4 class="text-xs font-semibold uppercase tracking-widest mb-3" style="color:var(--color-muted);">Kategori</h4>
-                            <div class="space-y-2">
+                        <div>
+                            <h4 class="filter-title">Kategori</h4>
+                            <div>
                                 @foreach($kategori as $kat)
-                                <label class="flex items-center gap-2.5 cursor-pointer group">
+                                <label class="filter-opt">
                                     <input type="checkbox"
                                            name="kategori[]"
                                            value="{{ $kat->id }}"
                                            class="filter-checkbox"
-                                           {{ in_array($kat->id, request()->input('kategori', [])) ? 'checked' : '' }}>
-                                    <span class="text-sm transition-colors group-hover:text-ink" style="color:var(--color-muted);">
-                                        {{ $kat->nama_kategori }}
-                                    </span>
-                                    <span class="ml-auto text-xs rounded px-1.5 py-0.5" style="background:var(--color-surface-muted); color:var(--color-muted); border:1px solid var(--color-line);">
-                                        {{ $kat->produks_count ?? $kat->produks()->count() }}
-                                    </span>
+                                           {{ in_array($kat->id, (array) request()->input('kategori', [])) ? 'checked' : '' }}>
+                                    <span>{{ $kat->nama_kategori }}</span>
+                                    <span class="filter-count">{{ $kat->produks_count ?? $kat->produks()->count() }}</span>
                                 </label>
                                 @endforeach
 
@@ -278,50 +312,50 @@
                             </div>
                         </div>
 
-                        <div class="glossy-divider"></div>
+                        <div class="ruler-divider"></div>
 
                         {{-- ── Filter Tipe ── --}}
-                        <div class="mb-5">
-                            <h4 class="text-xs font-semibold uppercase tracking-widest mb-3" style="color:var(--color-muted);">Tipe Produk</h4>
-                            <div class="space-y-2">
-                                @foreach([''=>'Semua Tipe', 'fisik'=>'Fisik (Cetak)', 'digital'=>'Digital (PDF)'] as $val => $label)
-                                <label class="flex items-center gap-2.5 cursor-pointer group">
+                        <div>
+                            <h4 class="filter-title">Tipe produk</h4>
+                            <div>
+                                @foreach([''=>'Semua tipe', 'fisik'=>'Fisik (cetak)', 'digital'=>'Digital (PDF)'] as $val => $label)
+                                <label class="filter-opt">
                                     <input type="radio"
                                            name="tipe"
                                            value="{{ $val }}"
                                            class="filter-checkbox"
                                            {{ request('tipe', '') === $val ? 'checked' : '' }}>
-                                    <span class="text-sm transition-colors group-hover:text-ink" style="color:var(--color-muted);">
-                                        {{ $label }}
-                                    </span>
+                                    <span>{{ $label }}</span>
                                 </label>
                                 @endforeach
                             </div>
                         </div>
 
-                        <div class="glossy-divider"></div>
+                        <div class="ruler-divider"></div>
 
                         {{-- ── Filter Harga ── --}}
                         <div class="mb-5">
-                            <h4 class="text-xs font-semibold uppercase tracking-widest mb-3" style="color:var(--color-muted);">Rentang Harga</h4>
+                            <h4 class="filter-title">Rentang harga</h4>
 
                             {{-- Input min-max --}}
                             <div class="flex items-center gap-2 mb-3">
                                 <div class="flex-1">
                                     <input type="number"
                                            name="harga_min"
-                                           placeholder="Min"
+                                           placeholder="Rp min"
+                                           aria-label="Harga minimum"
                                            value="{{ request('harga_min') }}"
-                                           class="katalog-input w-full px-3 py-1.5 text-sm"
+                                           class="katalog-input w-full px-3 py-2 text-sm"
                                            min="0" step="5000">
                                 </div>
                                 <span style="color:var(--color-muted); font-size:12px;">—</span>
                                 <div class="flex-1">
                                     <input type="number"
                                            name="harga_max"
-                                           placeholder="Max"
+                                           placeholder="Rp maks"
+                                           aria-label="Harga maksimum"
                                            value="{{ request('harga_max') }}"
-                                           class="katalog-input w-full px-3 py-1.5 text-sm"
+                                           class="katalog-input w-full px-3 py-2 text-sm"
                                            min="0" step="5000">
                                 </div>
                             </div>
@@ -331,6 +365,7 @@
                                 <input type="range" min="0" max="500000" step="5000"
                                        x-model="hargaMax"
                                        @input="updateHargaMax($event.target.value)"
+                                       aria-label="Geser harga maksimum"
                                        class="w-full">
                                 <div class="flex justify-between text-xs mt-1.5" style="color:var(--color-muted);">
                                     <span>Rp 0</span>
@@ -339,8 +374,6 @@
                             </div>
                         </div>
 
-                        <div class="glossy-divider"></div>
-
                         {{-- ── Tombol Filter ── --}}
                         <div class="space-y-2">
                             <button type="submit"
@@ -348,10 +381,9 @@
                                 <i class="fas fa-filter" style="font-size:11px;"></i>
                                 Terapkan Filter
                             </button>
-                            <a href="{{ route('katalog') }}"
-                               class="btn-outline w-full px-4 py-2.5 text-sm font-semibold text-center gap-2">
-                                <i class="fas fa-times" style="font-size:11px;"></i>
-                                Reset Filter
+                            <a href="{{ route('katalog') }}" x-show="activeFiltersCount() > 0" x-cloak
+                               class="block w-full py-2 text-sm text-center transition-colors hover:text-ink" style="color:var(--color-muted);">
+                                Reset filter
                             </a>
                         </div>
 
@@ -420,6 +452,32 @@
 
                 </div>
                 {{-- ── END TOOLBAR ── --}}
+
+                {{-- ── Chip filter aktif: tiap chip bisa dihapus sendiri ── --}}
+                @php
+                    $tanpa = fn (array $buang, array $ganti = []) => route('katalog', array_merge(request()->except(array_merge($buang, ['page'])), $ganti));
+                    $katDipilih = array_map('intval', (array) request()->input('kategori', []));
+                    $chips = [];
+                    if (request('q')) $chips[] = ['"' . request('q') . '"', $tanpa(['q'])];
+                    foreach ($kategori->whereIn('id', $katDipilih) as $k) {
+                        $chips[] = [$k->nama_kategori, $tanpa(['kategori'], ['kategori' => array_values(array_diff($katDipilih, [$k->id]))])];
+                    }
+                    if (in_array(request('tipe'), ['fisik', 'digital'], true)) $chips[] = [request('tipe') === 'fisik' ? 'Fisik' : 'Digital (PDF)', $tanpa(['tipe'])];
+                    if (request('harga_min') || request('harga_max')) {
+                        $chips[] = ['Rp ' . number_format((int) request('harga_min', 0), 0, ',', '.') . ' – ' . (request('harga_max') ? 'Rp ' . number_format((int) request('harga_max'), 0, ',', '.') : 'berapa pun'), $tanpa(['harga_min', 'harga_max'])];
+                    }
+                @endphp
+                @if($chips)
+                <div class="flex flex-wrap items-center gap-2 mb-5" aria-label="Filter aktif">
+                    @foreach($chips as [$label, $url])
+                    <span class="filter-chip">
+                        {{ $label }}
+                        <a href="{{ $url }}" aria-label="Hapus filter {{ $label }}"><i class="fas fa-times" style="font-size:10px;"></i></a>
+                    </span>
+                    @endforeach
+                    <a href="{{ route('katalog') }}" class="text-sm ml-1 transition-colors hover:text-ink" style="color:var(--color-muted);">Hapus semua</a>
+                </div>
+                @endif
 
 
                 {{-- ── GRID PRODUK ── --}}
@@ -604,7 +662,7 @@
 <script>
 function katalogApp() {
     return {
-        hargaMax: {{ request('harga_max', 500000) }},
+        hargaMax: {{ (int) request('harga_max', 500000) }}, // (int): nilai URL dicetak di JS tanpa kutip
 
         updateHargaMax(val) {
             this.hargaMax = parseInt(val);
@@ -616,8 +674,8 @@ function katalogApp() {
         activeFiltersCount() {
             let count = 0;
             if ({{ request('q') ? 1 : 0 }}) count++;
-            if ({{ count(request()->input('kategori', [])) > 0 ? 1 : 0 }}) count++;
-            if ('{{ request('tipe', '') }}' !== '') count++;
+            if ({{ count((array) request()->input('kategori', [])) > 0 ? 1 : 0 }}) count++;
+            if (@js(is_string(request('tipe')) ? request('tipe') : '') !== '') count++;
             if ({{ request('harga_min') ? 1 : 0 }} || {{ request('harga_max') ? 1 : 0 }}) count++;
             return count;
         }
