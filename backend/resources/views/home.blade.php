@@ -76,15 +76,15 @@
         background: #1a1a1a; color: #ffffff;
     }
     .filter-tab:not(.active) {
-        background: transparent; color: #6b7280;
-        border: 1px solid #e5e7eb;
+        background: #ffffff; color: var(--color-ink-soft);
+        border: 1px solid var(--color-edge);
     }
-    .filter-tab:not(.active):hover { color: #1a1a1a; border-color: #9ca3af; background: #f5f5f5; }
+    .filter-tab:not(.active):hover { color: #1a1a1a; border-color: var(--color-ink-soft); }
 
     /* Product Card */
     .product-card {
         background: #ffffff;
-        border: 1px solid #e5e7eb;
+        border: 1px solid var(--color-edge);
         border-radius: 12px;
         overflow: hidden;
         transition: all 0.3s ease;
@@ -92,7 +92,7 @@
         box-shadow: 0 2px 8px rgba(0,0,0,0.04);
     }
     .product-card:hover {
-        border-color: #d1d5db;
+        border-color: var(--color-ink-soft);
         box-shadow: 0 12px 32px rgba(0,0,0,0.10), 0 0 0 1px rgba(0,0,0,0.03);
         transform: translateY(-4px);
     }
@@ -297,7 +297,7 @@
 {{-- ═══════════════════════════════════════════════
      PRODUK TERBARU
 ═══════════════════════════════════════════════ --}}
-<section id="katalog" class="py-20 px-4 sm:px-6 lg:px-8" style="background: #ffffff;"
+<section id="katalog" class="py-20 px-4 sm:px-6 lg:px-8" style="background: #e6e1d8; border-block: 1px solid var(--color-edge);"
          x-data="{ activeFilter: 'semua' }">
     <div class="max-w-7xl mx-auto">
 
