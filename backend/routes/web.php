@@ -39,7 +39,13 @@ Route::middleware('auth')->group(function () {
 
 
 Route::get('/sukses', function () {
-    return view('sukses');
+    // no_order dari flash session CheckoutController@store, atau ?order= kalau halaman di-refresh
+    $pesanan = \App\Models\Pesanan::with(['detailPesanans.produk', 'pembayaran'])
+        ->where('no_order', session('no_order', request('order')))
+        ->where('user_id', Auth::id())
+        ->first();
+
+    return $pesanan ? view('sukses', compact('pesanan')) : redirect()->route('riwayat');
 })->name('sukses')->middleware('auth');
 
 Route::get('/riwayat', [\App\Http\Controllers\RiwayatController::class, 'index'])->name('riwayat')->middleware('auth');

@@ -160,21 +160,14 @@
 
 @section('content')
 @php
-    // Ambil dari session (set oleh CheckoutController@store)
-    $noOrder  = session('no_order', request('order', 'ORD-' . strtoupper(substr(md5(time()), 0, 8))));
-    $tglOrder = now()->locale('id')->isoFormat('dddd, D MMMM Y · HH:mm') . ' WIB';
-
-    // Ambil data pesanan dari DB untuk info lengkap
-    $pesanan  = \App\Models\Pesanan::with(['detailPesanans.produk', 'pembayaran'])
-                    ->where('no_order', $noOrder)
-                    ->where('user_id', Auth::id())
-                    ->first();
-
-    $tipe     = $pesanan?->tipe_pesanan ?? 'fisik';
-    $total    = $pesanan?->total ?? 0;
-    $kurir    = $pesanan?->kurir ?? null;
-    $metode   = $pesanan?->pembayaran?->metode ?? 'qris';
-    $statusBayar = $pesanan?->pembayaran?->status ?? 'pending';
+    // $pesanan dari route /sukses (sudah dipastikan milik user login)
+    $noOrder  = $pesanan->no_order;
+    $tglOrder = $pesanan->tgl_order->timezone('Asia/Jakarta')->locale('id')->isoFormat('dddd, D MMMM Y · HH:mm') . ' WIB';
+    $tipe     = $pesanan->tipe_pesanan;
+    $total    = $pesanan->total;
+    $kurir    = $pesanan->kurir;
+    $metode   = $pesanan->pembayaran?->metode ?? 'qris';
+    $statusBayar = $pesanan->pembayaran?->status ?? 'pending';
 @endphp
 
 <div class="min-h-screen" style="background:#faf8f5;">
