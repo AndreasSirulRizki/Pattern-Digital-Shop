@@ -16,7 +16,7 @@
 
         body {
             font-family: 'Inter', sans-serif;
-            background: #faf8f5;
+            background: var(--color-canvas);
             color: #1a1a1a;
             min-height: 100vh;
             -webkit-font-smoothing: antialiased;
@@ -36,9 +36,9 @@
             justify-content: center;
             align-items: center;
             padding: 48px 40px;
-            background: #f5f5f5;
+            background: #e6e1d8; /* satu tingkat di bawah canvas supaya sisi branding terpisah dari form */
             overflow: hidden;
-            border-right: 1px solid #e5e7eb;
+            border-right: 1px solid var(--color-edge);
         }
 
         .auth-left::before {
@@ -136,7 +136,7 @@
             align-items: center;
             justify-content: center;
             padding: 32px 40px;
-            background: #ffffff;
+            background: var(--color-canvas);
             position: relative;
             overflow-y: auto;
         }
@@ -145,7 +145,7 @@
             width: 100%;
             max-width: 420px;
             background: #ffffff;
-            border: 1px solid #e5e7eb;
+            border: 1px solid var(--color-edge);
             border-radius: 16px;
             padding: 32px 28px;
             position: relative;

@@ -6,7 +6,7 @@
 <style>
     /* ── Hero ── */
     .hero-section {
-        background: linear-gradient(180deg, #faf8f5 0%, #ffffff 100%);
+        background: var(--color-canvas);
         min-height: calc(100vh - 64px);
         display: flex; align-items: center;
     }
@@ -149,8 +149,8 @@
 
     /* ── CTA Banner ── */
     .cta-banner {
-        background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 50%, #f5f5f5 100%);
-        border: 1px solid #e5e7eb;
+        background: #ffffff;
+        border: 1px solid var(--color-edge);
         border-radius: 12px;
         position: relative; overflow: hidden;
         box-shadow: 0 4px 16px rgba(0,0,0,0.05);
@@ -163,11 +163,11 @@
 
     /* ── Why Section ── */
     .why-section {
-        background: #faf8f5;
+        background: var(--color-canvas);
     }
     .why-card {
         background: #ffffff;
-        border: 1px solid #e5e7eb;
+        border: 1px solid var(--color-edge);
         border-radius: 12px;
         padding: 32px 24px;
         transition: all 0.3s ease;
