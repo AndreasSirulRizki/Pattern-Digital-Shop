@@ -385,7 +385,7 @@
                         <div class="product-price">
                             Rp {{ number_format($item->harga, 0, ',', '.') }}
                         </div>
-                        <a href="#" class="btn-beli">
+                        <a href="{{ route('produk.detail', $item->slug) }}" class="btn-beli">
                             <i class="fas fa-shopping-cart" style="font-size: 10px;"></i>
                             Beli
                         </a>

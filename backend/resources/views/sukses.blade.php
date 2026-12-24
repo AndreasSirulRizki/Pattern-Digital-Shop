@@ -412,7 +412,7 @@
                 Chat via WhatsApp
             </a>
             <span class="hidden sm:inline" style="color:#d1d5db;">·</span>
-            <a href="#" class="hover:text-[#1a1a1a] transition-colors flex items-center gap-1.5">
+            <a href="mailto:hello@patternshop.id" class="hover:text-[#1a1a1a] transition-colors flex items-center gap-1.5">
                 <i class="fas fa-envelope"></i>
                 hello@patternshop.id
             </a>

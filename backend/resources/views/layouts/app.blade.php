@@ -354,7 +354,6 @@
                 <div class="flex gap-2">
                     <a href="https://www.instagram.com/patterndigitalshop?stkn=MXJhdXJodHhpNGR2dg==" target="_blank" rel="noopener noreferrer" class="social-icon"><i class="fab fa-instagram"></i></a>
                     <a href="https://wa.me/6288296783577" target="_blank" rel="noopener noreferrer" class="social-icon"><i class="fab fa-whatsapp"></i></a>
-                    <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
                     <a href="https://www.facebook.com/share/1VBZ4F3PvX/" target="_blank" rel="noopener noreferrer" class="social-icon"><i class="fab fa-facebook-f"></i></a>
                 </div>
             </div>
@@ -363,9 +362,19 @@
             <div>
                 <h4 class="font-semibold text-[#1a1a1a] text-sm font-montserrat mb-4 tracking-wide">Katalog Pola</h4>
                 <ul class="space-y-2.5">
-                    @foreach(['Pola Kemeja Pria','Pola Kemeja Wanita','Pola Gaun & Dress','Pola Celana & Rok','Pola Digital (PDF)','Promo Hari Ini'] as $item)
+                    @php
+                        $katId = \App\Models\Kategori::pluck('id', 'slug');
+                        $linkKatalog = [
+                            'Pola Kemeja Pria'   => ['kategori' => [$katId['kemeja-pria'] ?? null]],
+                            'Pola Kemeja Wanita' => ['kategori' => [$katId['kemeja-wanita'] ?? null]],
+                            'Pola Gaun & Dress'  => ['kategori' => [$katId['gaun-dress'] ?? null]],
+                            'Pola Celana & Rok'  => ['kategori' => [$katId['celana-rok'] ?? null]],
+                            'Pola Digital (PDF)' => ['tipe' => 'digital'],
+                        ];
+                    @endphp
+                    @foreach($linkKatalog as $item => $query)
                     <li>
-                        <a href="#" class="footer-link flex items-center gap-2">
+                        <a href="{{ route('katalog', array_filter($query, fn ($v) => $v !== [null])) }}" class="footer-link flex items-center gap-2">
                             <i class="fas fa-chevron-right" style="color: #d1d5db; font-size: 10px;"></i>
                             {{ $item }}
                         </a>
@@ -446,8 +455,7 @@
             </p>
             <div class="flex gap-5">
                 <a href="{{ route('cara-pesan') }}" class="text-xs transition-colors hover:text-[#1a1a1a]" style="color:#9ca3af;">Cara Pesan</a>
-                <a href="#" class="text-xs transition-colors hover:text-[#1a1a1a]" style="color:#9ca3af;">Kebijakan Pengiriman</a>
-                <a href="#" class="text-xs transition-colors hover:text-[#1a1a1a]" style="color:#9ca3af;">Syarat & Ketentuan</a>
+                <a href="{{ route('cara-pesan') }}#faq" class="text-xs transition-colors hover:text-[#1a1a1a]" style="color:#9ca3af;">FAQ &amp; Pengiriman</a>
             </div>
         </div>
     </div>

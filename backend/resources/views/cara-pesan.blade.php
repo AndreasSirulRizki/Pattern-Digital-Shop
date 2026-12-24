@@ -498,7 +498,7 @@
 {{-- ══════════════════════════════════════════ --}}
 {{-- FAQ                                        --}}
 {{-- ══════════════════════════════════════════ --}}
-<section class="py-16" style="background:#faf8f5;">
+<section id="faq" class="py-16" style="background:#faf8f5; scroll-margin-top:72px;">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
