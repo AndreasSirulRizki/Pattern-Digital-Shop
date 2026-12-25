@@ -66,7 +66,7 @@ class QaBugfixTest extends TestCase
         $produk->update(['status' => 'nonaktif']);
 
         $this->actingAs($user)->post('/checkout', [
-            'nama_penerima' => 'Budi', 'no_hp' => '0812', 'alamat' => 'Jl. Melati', 'kurir' => 'jne', 'metode_pembayaran' => 'cod',
+            'nama_penerima' => 'Budi', 'no_hp' => '0812', 'alamat' => 'Jl. Melati', 'kota' => 'Bandung', 'kurir' => 'jne', 'metode_pembayaran' => 'cod',
         ])->assertSessionHas('error');
 
         $this->assertSame(0, Pesanan::count());
@@ -201,6 +201,21 @@ class QaBugfixTest extends TestCase
         $this->assertSame(1, Kategori::count());
     }
 
+    public function test_kota_checkout_disimpan_di_alamat(): void
+    {
+        $user = User::factory()->create();
+        Keranjang::create(['user_id' => $user->id, 'produk_id' => $this->produk()->id, 'jumlah' => 1]);
+
+        $this->actingAs($user)->post('/checkout', [
+            'nama_penerima' => 'Budi', 'no_hp' => '0812', 'alamat' => 'Jl. Melati 5', 'kurir' => 'jne', 'metode_pembayaran' => 'cod',
+        ])->assertSessionHasErrors('kota');
+
+        $this->actingAs($user)->post('/checkout', [
+            'nama_penerima' => 'Budi', 'no_hp' => '0812', 'alamat' => 'Jl. Melati 5', 'kota' => 'Garut', 'kurir' => 'jne', 'metode_pembayaran' => 'cod',
+        ])->assertRedirect(route('sukses'));
+        $this->assertSame('Jl. Melati 5, Garut', Pesanan::first()->alamat);
+    }
+
     public function test_no_hp_saat_register_disimpan(): void
     {
         $this->post('/register', [
@@ -209,6 +224,21 @@ class QaBugfixTest extends TestCase
         ])->assertSessionHasNoErrors();
 
         $this->assertSame('0812-3456-789', User::where('email', 'sari@contoh.id')->value('no_hp'));
+    }
+
+    public function test_kirim_pesanan_fisik_wajib_no_resi(): void
+    {
+        $pesanan = $this->pesanan(User::factory()->create(), $this->produk(['tipe' => 'fisik']), 'diproses');
+        $admin = $this->admin();
+
+        $this->actingAs($admin)->put("/admin/pesanan/{$pesanan->id}/status", ['status' => 'dikirim', 'no_resi' => ''])
+            ->assertSessionHasErrors('no_resi');
+        $this->assertSame('diproses', $pesanan->fresh()->status);
+
+        $this->actingAs($admin)->put("/admin/pesanan/{$pesanan->id}/status", ['status' => 'dikirim', 'no_resi' => 'SCP123'])
+            ->assertSessionHasNoErrors();
+        $this->assertSame('dikirim', $pesanan->fresh()->status);
+        $this->assertSame('SCP123', $pesanan->fresh()->no_resi);
     }
 
     public function test_katalog_q_array_tidak_error(): void

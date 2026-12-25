@@ -157,8 +157,8 @@
                     {{-- Header kolom --}}
                     <div class="px-6 py-4 flex items-center justify-between" style="border-bottom:1px solid var(--color-line);">
                         <span class="font-montserrat font-semibold text-ink text-sm tracking-wide uppercase">Produk</span>
-                        <div class="hidden sm:grid grid-cols-3 gap-4 text-xs font-medium uppercase tracking-wide"
-                             style="color:var(--color-muted); width:260px;">
+                        <div class="hidden sm:grid gap-4 text-xs font-medium uppercase tracking-wide"
+                             style="color:var(--color-muted); grid-template-columns: 96px 124px 140px;">
                             <span class="text-center">Harga</span>
                             <span class="text-center">Jumlah</span>
                             <span class="text-right">Subtotal</span>
@@ -213,7 +213,8 @@
                             </div>
 
                             {{-- Desktop: Harga | Qty | Subtotal --}}
-                            <div class="hidden sm:grid grid-cols-3 gap-4 items-center shrink-0" style="width:260px;">
+                            {{-- Dulu 3 kolom sama rata di 260px: harga & subtotal turun baris, subtotal menutupi tombol + --}}
+                            <div class="hidden sm:grid gap-4 items-center shrink-0 whitespace-nowrap" style="grid-template-columns: 96px 124px 140px;">
 
                                 <div class="text-center">
                                     <span class="text-sm font-semibold" style="color:var(--color-ink);">

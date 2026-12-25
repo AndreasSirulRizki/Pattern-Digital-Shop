@@ -138,7 +138,10 @@
         background: #ffffff;
         box-shadow: 0 0 0 1px #1a1a1a;
     }
-    .kurir-option input[type="radio"] { display: none; }
+    /* Disembunyikan visual saja (bukan display:none) supaya tetap bisa dipilih pakai keyboard */
+    .kurir-option { position: relative; }
+    .kurir-option input[type="radio"] { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+    .kurir-option:has(input:focus-visible) { outline: 2px solid var(--color-ink); outline-offset: 2px; }
 
     .kurir-badge {
         font-size: 9px; font-weight: 700;
@@ -166,7 +169,10 @@
         background: #ffffff;
         box-shadow: 0 0 0 1px #1a1a1a;
     }
-    .payment-option input[type="radio"] { display: none; }
+    /* Disembunyikan visual saja (bukan display:none) supaya tetap bisa dipilih pakai keyboard */
+    .payment-option { position: relative; }
+    .payment-option input[type="radio"] { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+    .payment-option:has(input:focus-visible) { outline: 2px solid var(--color-ink); outline-offset: 2px; }
 
     .pay-badge-instant { background: rgba(22,163,74,0.08); color: #16a34a; border: 1px solid rgba(22,163,74,0.2); font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 4px; letter-spacing: 0.05em; text-transform: uppercase; }
 
@@ -287,7 +293,6 @@
         nama: @js($namaKurir),
         rp(n) { return 'Rp ' + n.toLocaleString('id-ID'); },
         payment: 'qris',
-        simpanAlamat: false,
      }">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
 
@@ -380,35 +385,19 @@
                             {{-- Kota --}}
                             <div>
                                 <label class="form-label">Kota / Kecamatan <span>*</span></label>
-                                <select class="form-input">
-                                    <option value="">Pilih kota...</option>
-                                    <option>Jakarta Pusat</option>
-                                    <option>Jakarta Selatan</option>
-                                    <option>Jakarta Barat</option>
-                                    <option>Jakarta Timur</option>
-                                    <option>Jakarta Utara</option>
-                                    <option>Bandung</option>
-                                    <option>Surabaya</option>
-                                    <option>Yogyakarta</option>
-                                    <option>Semarang</option>
-                                    <option>Medan</option>
-                                    <option>Makassar</option>
-                                </select>
+                                {{-- Dulu <select> tanpa name: kota tidak pernah terkirim. Sekarang teks bebas + saran --}}
+                                <input type="text" name="kota" list="daftar-kota" class="form-input" placeholder="Contoh: Bandung" value="{{ old('kota') }}" maxlength="100" required>
+                                <datalist id="daftar-kota">
+                                    @foreach(['Jakarta Pusat','Jakarta Selatan','Jakarta Barat','Jakarta Timur','Jakarta Utara','Bandung','Surabaya','Yogyakarta','Semarang','Medan','Makassar'] as $kota)
+                                    <option value="{{ $kota }}">
+                                    @endforeach
+                                </datalist>
                             </div>
                             {{-- Kode pos --}}
                             <div>
-                                <label class="form-label">Kode Pos <span>*</span></label>
+                                <label class="form-label">Kode Pos</label>
                                 <input type="text" name="kode_pos" class="form-input" placeholder="Contoh: 10110" maxlength="5" value="{{ old('kode_pos') }}">
                             </div>
-                        </div>
-
-                        {{-- Checkbox simpan alamat --}}
-                        <div class="mt-4">
-                            <label class="custom-checkbox">
-                                <input type="checkbox" x-model="simpanAlamat">
-                                <div class="checkbox-box"></div>
-                                <span class="text-sm" style="color:var(--color-muted);">Simpan sebagai alamat utama workshop</span>
-                            </label>
                         </div>
 
                         {{-- Note packaging --}}
@@ -435,7 +424,7 @@
 
                             {{-- JNE --}}
                             <label class="kurir-option" :class="kurir === 'jne' ? 'selected' : ''" @click="kurir='jne'">
-                                <input type="radio" name="kurir" value="jne" x-bind:checked="kurir === 'jne'">
+                                <input type="radio" name="kurir" value="jne" x-model="kurir">
                                 <div class="flex items-start justify-between gap-2">
                                     <div>
                                         <div class="flex items-center gap-2 mb-1">
@@ -455,7 +444,7 @@
 
                             {{-- SiCepat --}}
                             <label class="kurir-option" :class="kurir === 'sicepat' ? 'selected' : ''" @click="kurir='sicepat'">
-                                <input type="radio" name="kurir" value="sicepat" x-bind:checked="kurir === 'sicepat'">
+                                <input type="radio" name="kurir" value="sicepat" x-model="kurir">
                                 <div class="flex items-start justify-between gap-2">
                                     <div>
                                         <div class="flex items-center gap-2 mb-1">
@@ -475,7 +464,7 @@
 
                             {{-- J&T --}}
                             <label class="kurir-option" :class="kurir === 'jt' ? 'selected' : ''" @click="kurir='jt'">
-                                <input type="radio" name="kurir" value="jt" x-bind:checked="kurir === 'jt'">
+                                <input type="radio" name="kurir" value="jt" x-model="kurir">
                                 <div class="flex items-start justify-between gap-2">
                                     <div>
                                         <div class="flex items-center gap-2 mb-1">
@@ -494,7 +483,7 @@
 
                             {{-- POS --}}
                             <label class="kurir-option" :class="kurir === 'pos' ? 'selected' : ''" @click="kurir='pos'">
-                                <input type="radio" name="kurir" value="pos" x-bind:checked="kurir === 'pos'">
+                                <input type="radio" name="kurir" value="pos" x-model="kurir">
                                 <div class="flex items-start justify-between gap-2">
                                     <div>
                                         <div class="flex items-center gap-2 mb-1">
@@ -537,7 +526,7 @@
 
                         {{-- QRIS DANA --}}
                         <label class="payment-option" :class="payment === 'qris' ? 'selected' : ''" @click="payment='qris'">
-                            <input type="radio" name="metode_pembayaran" value="qris" x-bind:checked="payment === 'qris'">
+                            <input type="radio" name="metode_pembayaran" value="qris" x-model="payment">
                             <div class="flex items-center justify-between">
                                 <div class="flex items-center gap-3">
                                     <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
@@ -596,7 +585,7 @@
 
                         {{-- Transfer Bank --}}
                         <label class="payment-option" :class="payment === 'transfer' ? 'selected' : ''" @click="payment='transfer'">
-                            <input type="radio" name="metode_pembayaran" value="transfer" x-bind:checked="payment === 'transfer'">
+                            <input type="radio" name="metode_pembayaran" value="transfer" x-model="payment">
                             <div class="flex items-center justify-between">
                                 <div class="flex items-center gap-3">
                                     <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
@@ -664,7 +653,7 @@
 
                         {{-- COD --}}
                         <label class="payment-option" :class="payment === 'cod' ? 'selected' : ''" @click="payment='cod'">
-                            <input type="radio" name="metode_pembayaran" value="cod" x-bind:checked="payment === 'cod'">
+                            <input type="radio" name="metode_pembayaran" value="cod" x-model="payment">
                             <div class="flex items-center justify-between">
                                 <div class="flex items-center gap-3">
                                     <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"

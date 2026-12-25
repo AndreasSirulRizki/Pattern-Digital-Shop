@@ -140,7 +140,10 @@
         background: #ffffff;
         box-shadow: 0 0 0 1px #1a1a1a;
     }
-    .payment-opt input[type="radio"] { display: none; }
+    /* Disembunyikan visual saja (bukan display:none) supaya tetap bisa dipilih pakai keyboard */
+    .payment-opt { position: relative; }
+    .payment-opt input[type="radio"] { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+    .payment-opt:has(input:focus-visible) { outline: 2px solid var(--color-ink); outline-offset: 2px; }
 
     /* Total card */
     .total-card {
@@ -376,7 +379,7 @@
             <div class="co-card-body">
 
                 <label class="payment-opt" :class="payment === 'qris' ? 'selected' : ''" @click="payment='qris'">
-                    <input type="radio" name="metode_pembayaran" value="qris" x-bind:checked="payment === 'qris'">
+                    <input type="radio" name="metode_pembayaran" value="qris" x-model="payment">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center gap-3">
                             <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
@@ -397,7 +400,7 @@
                 </label>
 
                 <label class="payment-opt" :class="payment === 'transfer' ? 'selected' : ''" @click="payment='transfer'">
-                    <input type="radio" name="metode_pembayaran" value="transfer" x-bind:checked="payment === 'transfer'">
+                    <input type="radio" name="metode_pembayaran" value="transfer" x-model="payment">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center gap-3">
                             <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"

@@ -397,7 +397,7 @@
                     <div class="text-xs font-semibold uppercase tracking-widest mb-2" style="color:var(--color-muted);">Alamat Workshop</div>
                     <div class="font-montserrat font-bold text-ink text-base mb-1">Jl. Merdeka No. 10</div>
                     <div class="text-xs mb-4" style="color:var(--color-muted);">Bandung, Jawa Barat 40111</div>
-                    <a href="https://maps.google.com" target="_blank"
+                    <a href="https://www.google.com/maps/search/?api=1&query=Jl.+Merdeka+No.+10+Bandung" target="_blank" rel="noopener noreferrer"
                        class="btn-outline px-5 py-2 text-sm gap-2 w-full justify-center">
                         <i class="fas fa-directions" style="font-size:11px;"></i>
                         Lihat Maps
@@ -490,25 +490,26 @@
                             </div>
                         </div>
                         <div class="section-card-body">
-                            <form>
-                                @csrf
+                            {{-- Dulu form tanpa action/name: pesan hilang saat dikirim. Sekarang diteruskan ke WhatsApp toko. --}}
+                            <form x-data="{ nama: '', email: '', wa: '', subjek: '', pesan: '' }"
+                                  @submit.prevent="window.open('https://wa.me/6288296783577?text=' + encodeURIComponent('Halo Pattern Digital Shop, saya ' + nama + (email ? ' (' + email + ')' : '') + (wa ? ', WA ' + wa : '') + '.\nTopik: ' + subjek + '\n\n' + pesan), '_blank', 'noopener')">
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                                     <div>
                                         <label class="form-label-kontak">Nama Lengkap <span style="color:#ef4444;">*</span></label>
-                                        <input type="text" class="form-input-kontak" placeholder="Nama kamu atau workshop...">
+                                        <input type="text" class="form-input-kontak" x-model="nama" required maxlength="100" autocomplete="name" placeholder="Nama kamu atau workshop...">
                                     </div>
                                     <div>
                                         <label class="form-label-kontak">Email <span style="color:#ef4444;">*</span></label>
-                                        <input type="email" class="form-input-kontak" placeholder="email@kamu.com">
+                                        <input type="email" class="form-input-kontak" x-model="email" required autocomplete="email" placeholder="email@kamu.com">
                                     </div>
                                 </div>
                                 <div class="mb-4">
                                     <label class="form-label-kontak">No. WhatsApp</label>
-                                    <input type="tel" class="form-input-kontak" placeholder="08xx-xxxx-xxxx">
+                                    <input type="tel" class="form-input-kontak" x-model="wa" maxlength="20" autocomplete="tel" placeholder="08xx-xxxx-xxxx">
                                 </div>
                                 <div class="mb-4">
                                     <label class="form-label-kontak">Subjek Pesan <span style="color:#ef4444;">*</span></label>
-                                    <select class="form-input-kontak">
+                                    <select class="form-input-kontak" x-model="subjek" required>
                                         <option value="">Pilih topik...</option>
                                         <option>Pertanyaan tentang produk</option>
                                         <option>Pemesanan custom pola</option>
@@ -519,17 +520,17 @@
                                 </div>
                                 <div class="mb-5">
                                     <label class="form-label-kontak">Pesan <span style="color:#ef4444;">*</span></label>
-                                    <textarea class="form-input-kontak"
+                                    <textarea class="form-input-kontak" x-model="pesan" required maxlength="2000"
                                               placeholder="Tuliskan pesan, pertanyaan, atau kebutuhan custom pola kamu di sini..."></textarea>
                                 </div>
                                 <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3">
                                     <button type="submit" class="btn-primary px-8 py-3 text-sm gap-2">
                                         <i class="fas fa-paper-plane" style="font-size:11px;"></i>
-                                        Kirim Pesan Sekarang
+                                        Kirim via WhatsApp
                                     </button>
                                     <span class="text-xs" style="color:var(--color-muted);">
-                                        <i class="fas fa-shield-alt mr-1" style="color:var(--color-muted);"></i>
-                                        Data kamu aman &amp; tidak disebarkan
+                                        <i class="fab fa-whatsapp mr-1" style="color:var(--color-muted);"></i>
+                                        Pesan dibuka di WhatsApp, tinggal tekan kirim
                                     </span>
                                 </div>
                             </form>
@@ -603,7 +604,7 @@
                             @endforeach
 
                             <div class="mt-4 flex flex-col gap-2">
-                                <a href="https://maps.google.com" target="_blank" class="btn-primary px-4 py-2 text-xs gap-2 w-full justify-center">
+                                <a href="https://www.google.com/maps/search/?api=1&query=Jl.+Merdeka+No.+10+Bandung" target="_blank" rel="noopener noreferrer" class="btn-primary px-4 py-2 text-xs gap-2 w-full justify-center">
                                     <i class="fas fa-directions" style="font-size:10px;"></i>
                                     Petunjuk Arah
                                 </a>

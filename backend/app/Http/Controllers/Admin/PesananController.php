@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Pesanan;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\DB;
 
 class PesananController extends Controller
@@ -56,21 +57,16 @@ class PesananController extends Controller
 
         $validated = $request->validate([
             'status'  => 'required|in:pending,diproses,dikirim,selesai,dibatalkan',
+            // Wajib isi no_resi jika tipe fisik dan status dikirim.
+            // Pakai requiredIf: closure rule tidak dijalankan Laravel saat nilainya kosong.
             'no_resi' => [
+                Rule::requiredIf($pesanan->tipe_pesanan === 'fisik' && $request->status === 'dikirim'),
                 'nullable',
                 'string',
                 'max:50',
-                // Wajib isi no_resi jika tipe fisik dan status dikirim
-                function ($attribute, $value, $fail) use ($request, $pesanan) {
-                    if (
-                        $pesanan->tipe_pesanan === 'fisik'
-                        && $request->status === 'dikirim'
-                        && empty($value)
-                    ) {
-                        $fail('No. Resi wajib diisi untuk pesanan fisik yang dikirim.');
-                    }
-                },
             ],
+        ], [
+            'no_resi.required' => 'No. Resi wajib diisi untuk pesanan fisik yang dikirim.',
         ]);
 
         try {

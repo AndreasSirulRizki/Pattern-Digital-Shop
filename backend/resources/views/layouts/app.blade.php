@@ -196,8 +196,13 @@
             <div class="flex items-center gap-2 shrink-0">
                 <a href="{{ route('keranjang') }}" class="relative p-2 rounded-lg hover:bg-surface-muted transition-colors {{ request()->routeIs('keranjang') ? 'bg-surface-muted' : '' }}">
                     <i class="fas fa-shopping-cart" style="color: {{ request()->routeIs('keranjang') ? 'var(--color-ink)' : 'var(--color-muted)' }}; font-size: 14px;"></i>
-                    <span class="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full flex items-center justify-center font-bold text-white"
-                          style="background: var(--color-ink); font-size: 9px;">0</span>
+                    <span class="sr-only">Keranjang</span>
+                    {{-- Dulu hardcode "0" --}}
+                    @php $jumlahKeranjang = auth()->check() ? (int) \App\Models\Keranjang::where('user_id', auth()->id())->sum('jumlah') : 0; @endphp
+                    @if($jumlahKeranjang > 0)
+                    <span class="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 rounded-full flex items-center justify-center font-bold text-white"
+                          style="background: var(--color-ink); font-size: 9px;" aria-label="{{ $jumlahKeranjang }} barang di keranjang">{{ $jumlahKeranjang > 99 ? '99+' : $jumlahKeranjang }}</span>
+                    @endif
                 </a>
 
                 @auth
@@ -278,7 +283,7 @@
                 @endauth
 
                 {{-- Mobile toggle --}}
-                <button @click="mobileMenuOpen = !mobileMenuOpen"
+                <button @click="mobileMenuOpen = !mobileMenuOpen" aria-label="Menu" :aria-expanded="mobileMenuOpen.toString()"
                         class="md:hidden p-2 rounded-lg hover:bg-surface-muted transition-colors">
                     <i class="fas" :class="mobileMenuOpen ? 'fa-times' : 'fa-bars'" style="color: var(--color-muted); font-size: 14px;"></i>
                 </button>

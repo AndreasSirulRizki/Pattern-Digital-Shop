@@ -52,7 +52,8 @@ class CheckoutController extends Controller
         $request->validate([
             'nama_penerima'     => $adaFisik ? 'required|string|max:100' : 'nullable',
             'no_hp'             => $adaFisik ? 'required|string|max:20' : 'nullable',
-            'alamat'            => $adaFisik ? 'required|string' : 'nullable',
+            'alamat'            => $adaFisik ? 'required|string|max:500' : 'nullable',
+            'kota'              => $adaFisik ? 'required|string|max:100' : 'nullable',
             'kurir'             => $adaFisik ? 'required|in:' . implode(',', array_keys(Pesanan::ONGKIR)) : 'nullable',
             'kode_pos'          => 'nullable|string|max:10',
             'metode_pembayaran' => 'required|in:qris,transfer,cod',
@@ -99,7 +100,8 @@ class CheckoutController extends Controller
                 'tipe_pesanan'  => $adaFisik ? 'fisik' : 'digital',
                 'nama_penerima' => $request->nama_penerima,
                 'no_hp'         => $request->no_hp,
-                'alamat'        => $request->alamat,
+                // Tidak ada kolom kota: digabung ke alamat supaya ikut tampil di admin & invoice
+                'alamat'        => $adaFisik ? trim($request->alamat) . ', ' . trim($request->kota) : null,
                 'kode_pos'      => $request->kode_pos,
                 'kurir'         => $request->kurir,
                 'ongkir'        => $ongkir,

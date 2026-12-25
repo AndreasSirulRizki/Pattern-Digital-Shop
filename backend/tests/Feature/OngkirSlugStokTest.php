@@ -32,7 +32,7 @@ class OngkirSlugStokTest extends TestCase
 
         $this->actingAs($user)->post('/checkout', [
             'tipe_pesanan' => 'fisik', 'nama_penerima' => 'Budi', 'no_hp' => '0812',
-            'alamat' => 'Jl. Melati 5', 'kurir' => 'pos', 'metode_pembayaran' => 'cod',
+            'alamat' => 'Jl. Melati 5', 'kota' => 'Bandung', 'kurir' => 'pos', 'metode_pembayaran' => 'cod',
         ])->assertRedirect(route('sukses'));
 
         $pesanan = Pesanan::first();
@@ -50,7 +50,7 @@ class OngkirSlugStokTest extends TestCase
 
         $this->actingAs($user)->post('/checkout', [
             'tipe_pesanan' => 'fisik', 'nama_penerima' => 'Budi', 'no_hp' => '0812',
-            'alamat' => 'Jl. Melati 5', 'kurir' => 'gratisan', 'metode_pembayaran' => 'cod',
+            'alamat' => 'Jl. Melati 5', 'kota' => 'Bandung', 'kurir' => 'gratisan', 'metode_pembayaran' => 'cod',
         ])->assertSessionHasErrors('kurir');
 
         $this->assertSame(0, Pesanan::count());

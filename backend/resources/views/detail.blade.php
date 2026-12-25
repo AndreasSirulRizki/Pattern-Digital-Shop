@@ -672,7 +672,7 @@
                             <div>
                                 <span class="text-xs" style="color:var(--color-muted);">Free Konsultasi</span>
                                 <p class="text-sm font-medium">
-                                    <a href="https://wa.me/6282100000000?text={{ urlencode('Halo, saya mau tanya tentang produk: '.$produk->nama_produk) }}"
+                                    <a href="https://wa.me/6288296783577?text={{ urlencode('Halo, saya mau tanya tentang produk: '.$produk->nama_produk) }}"
                                        target="_blank"
                                        class="transition-colors hover:text-ink"
                                        style="color:var(--color-ink-soft);">
@@ -691,11 +691,11 @@
                                 <span class="text-xs block mb-1.5" style="color:var(--color-muted);">Bagikan Produk</span>
                                 <div class="flex gap-2">
                                     @foreach([
-                                        ['fab fa-whatsapp',   '#22c55e', 'https://wa.me/?text='.urlencode($produk->nama_produk.' - '.url()->current())],
-                                        ['fab fa-facebook-f', '#3b82f6', 'https://facebook.com/sharer/sharer.php?u='.url()->current()],
-                                        ['fab fa-twitter',    '#1d9bf0', 'https://twitter.com/intent/tweet?text='.urlencode($produk->nama_produk).'&url='.url()->current()],
-                                    ] as [$ic, $clr, $href])
-                                    <a href="{{ $href }}" target="_blank"
+                                        ['fab fa-whatsapp',   '#22c55e', 'https://wa.me/?text='.urlencode($produk->nama_produk.' - '.url()->current()), 'Bagikan ke WhatsApp'],
+                                        ['fab fa-facebook-f', '#3b82f6', 'https://facebook.com/sharer/sharer.php?u='.urlencode(url()->current()), 'Bagikan ke Facebook'],
+                                        ['fab fa-twitter',    '#1d9bf0', 'https://twitter.com/intent/tweet?text='.urlencode($produk->nama_produk).'&url='.urlencode(url()->current()), 'Bagikan ke X/Twitter'],
+                                    ] as [$ic, $clr, $href, $lbl])
+                                    <a href="{{ $href }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $lbl }}"
                                        class="w-7 h-7 rounded-lg flex items-center justify-center text-xs transition-all hover:scale-110"
                                        style="background:#ffffff; border:1px solid var(--color-line); color:{{ $clr }};">
                                         <i class="{{ $ic }}"></i>

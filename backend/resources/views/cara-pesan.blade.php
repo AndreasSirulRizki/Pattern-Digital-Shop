@@ -6,7 +6,7 @@
 <style>
     /* ── Hero ── */
     .hero-cara-pesan {
-        background-color: #faf8f5;
+        background-color: var(--color-canvas);
         background-image:
             linear-gradient(rgba(26,26,26,0.04) 1px, transparent 1px),
             linear-gradient(90deg, rgba(26,26,26,0.04) 1px, transparent 1px);
@@ -14,17 +14,11 @@
         position: relative;
         overflow: hidden;
     }
-    .hero-cara-pesan::before {
-        content: '';
-        position: absolute; inset: 0;
-        background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(255,255,255,0.85) 0%, transparent 100%);
-        pointer-events: none;
-    }
 
     /* ── Step card ── */
     .step-card {
         background: #ffffff;
-        border: 1px solid #e5e7eb;
+        border: 1px solid var(--color-edge);
         border-radius: 14px;
         padding: 28px 24px;
         position: relative;
@@ -133,8 +127,8 @@
         text-align: left;
         transition: background 0.2s ease;
     }
-    .faq-trigger:hover { background: #faf8f5; }
-    .faq-item.open .faq-trigger { background: #faf8f5; }
+    .faq-trigger:hover { background: #f3f0ea; }
+    .faq-item.open .faq-trigger { background: #f3f0ea; }
 
     .faq-icon {
         width: 24px; height: 24px;
@@ -252,7 +246,7 @@
 {{-- ══════════════════════════════════════════ --}}
 {{-- STEP-BY-STEP                               --}}
 {{-- ══════════════════════════════════════════ --}}
-<section id="langkah" class="py-16" style="background:var(--color-canvas);">
+<section id="langkah" class="py-16" style="background:#e6e1d8; border-block:1px solid var(--color-edge);">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {{-- Section header --}}
@@ -333,7 +327,7 @@
                     </h3>
                 </div>
                 <p class="text-sm leading-relaxed" style="color:var(--color-muted);">
-                    Pilih metode pembayaran: QRIS, Transfer Bank, atau COD (khusus pola fisik). Pembayaran aman & terenkripsi.
+                    Pilih metode pembayaran: QRIS, Transfer Bank, atau COD (khusus pola fisik). Bukti bayar dicek manual oleh admin.
                 </p>
             </div>
 
@@ -355,22 +349,13 @@
 
         </div>
 
-        {{-- Progress bar visual --}}
-        <div class="hidden md:flex items-center justify-center mt-6 gap-2">
-            @foreach([1,2,3,4,5] as $n)
-            <div style="width:32px; height:4px; border-radius:2px; background:{{ $n <= 5 ? 'var(--color-ink)' : 'var(--color-line)' }};"></div>
-            @if($n < 5)
-            <div style="width:64px; height:1px; background:var(--color-line);"></div>
-            @endif
-            @endforeach
-        </div>
     </div>
 </section>
 
 {{-- ══════════════════════════════════════════ --}}
 {{-- PERBEDAAN FISIK vs DIGITAL                 --}}
 {{-- ══════════════════════════════════════════ --}}
-<section class="py-16" style="background:#ffffff;">
+<section class="py-16" style="background:var(--color-canvas);">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {{-- Section header --}}
@@ -498,7 +483,7 @@
 {{-- ══════════════════════════════════════════ --}}
 {{-- FAQ                                        --}}
 {{-- ══════════════════════════════════════════ --}}
-<section id="faq" class="py-16" style="background:var(--color-canvas); scroll-margin-top:72px;">
+<section id="faq" class="py-16" style="background:#e6e1d8; border-block:1px solid var(--color-edge); scroll-margin-top:72px;">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
@@ -604,7 +589,7 @@
 {{-- ══════════════════════════════════════════ --}}
 {{-- CTA                                        --}}
 {{-- ══════════════════════════════════════════ --}}
-<section class="py-16" style="background:#ffffff;">
+<section class="py-16" style="background:var(--color-canvas);">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="cta-section px-8 py-14 md:py-16 text-center">
 

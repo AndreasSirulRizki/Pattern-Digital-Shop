@@ -155,6 +155,8 @@
         background: #16a34a;
         box-shadow: 0 0 6px rgba(22,163,74,0.5);
     }
+    .status-badge-success.is-warning { background: rgba(217,119,6,0.1); border-color: rgba(217,119,6,0.3); color: var(--color-warning); }
+    .status-badge-success.is-warning::before { background: var(--color-warning); box-shadow: none; }
 </style>
 @endsection
 
@@ -182,12 +184,19 @@
                 <i class="fas fa-check success-icon"></i>
             </div>
 
+            {{-- Dulu selalu "Pembayaran Berhasil", padahal COD belum dibayar & transfer belum diverifikasi --}}
             <div class="mb-3">
-                <span class="status-badge-success">Pembayaran Berhasil</span>
+                @if($statusBayar === 'berhasil')
+                    <span class="status-badge-success">Pembayaran berhasil</span>
+                @elseif($metode === 'cod')
+                    <span class="status-badge-success">Bayar di tempat</span>
+                @else
+                    <span class="status-badge-success is-warning">Menunggu verifikasi</span>
+                @endif
             </div>
 
             <h1 class="font-montserrat font-bold text-ink text-3xl tracking-tight mb-2">
-                Pesanan Dikonfirmasi!
+                Pesanan berhasil dibuat
             </h1>
             <p class="text-sm leading-relaxed" style="color:var(--color-muted); max-width:320px; margin:0 auto;">
                 @if($tipe === 'digital')
@@ -272,7 +281,7 @@
                 </div>
                 @endif
                 <div class="order-detail-row">
-                    <span style="color:var(--color-muted);">Total Dibayar</span>
+                    <span style="color:var(--color-muted);">{{ $statusBayar === 'berhasil' ? 'Total dibayar' : 'Total tagihan' }}</span>
                     <span class="font-montserrat font-bold" style="color:var(--color-ink); font-size:16px;">
                         Rp {{ number_format($total, 0, ',', '.') }}
                     </span>
