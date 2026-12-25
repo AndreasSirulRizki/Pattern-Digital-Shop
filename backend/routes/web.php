@@ -28,10 +28,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/checkout-fisik',    [\App\Http\Controllers\CheckoutController::class, 'index'])->name('checkout.fisik');
     Route::get('/checkout-digital',  [\App\Http\Controllers\CheckoutController::class, 'index'])->name('checkout.digital');
 
-    // Pembayaran manual
-    Route::post('/payment/upload-bukti/{pesananId}', [\App\Http\Controllers\PaymentController::class, 'uploadBukti'])->name('payment.uploadBukti');
-    Route::post('/payment/cod/{pesananId}',          [\App\Http\Controllers\PaymentController::class, 'konfirmasiCOD'])->name('payment.cod');
-
     // Download PDF produk digital (cek pembelian di DownloadController)
     Route::get('/download/{produk:slug}', [\App\Http\Controllers\DownloadController::class, 'show'])->name('download');
 });

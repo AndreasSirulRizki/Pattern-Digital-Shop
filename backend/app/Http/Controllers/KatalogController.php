@@ -10,6 +10,13 @@ class KatalogController extends Controller
 {
     public function index(Request $request)
     {
+        // Parameter yang harusnya teks (?q[]=x dst.) dibuang: dicetak mentah di view -> error 500
+        foreach (['q', 'tipe', 'harga_min', 'harga_max', 'sort'] as $key) {
+            if (is_array($request->query($key))) {
+                $request->query->remove($key);
+            }
+        }
+
         $query = Produk::with('kategori')->where('status', 'aktif');
 
         if ($request->filled('q')) {
@@ -43,7 +50,8 @@ class KatalogController extends Controller
         };
 
         $produk   = $query->paginate(12)->withQueryString();
-        $kategori = Kategori::withCount('produks')->get();
+        // Hitung yang tampil saja, supaya angka di filter sama dengan hasilnya
+        $kategori = Kategori::withCount(['produks' => fn ($q) => $q->where('status', 'aktif')])->get();
 
         return view('katalog', compact('produk', 'kategori'));
     }

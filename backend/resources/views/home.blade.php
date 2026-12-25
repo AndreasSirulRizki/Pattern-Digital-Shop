@@ -369,7 +369,7 @@
                     <div class="flex items-center gap-1.5">
                         <i class="fas fa-box-open" style="color: var(--color-subtle); font-size: 10px;"></i>
                         <span style="color: var(--color-subtle); font-size: 12px; font-family: 'Inter', sans-serif;">
-                            Stok: {{ $item->stok }} pcs
+                            {{ $item->stok > 0 ? 'Stok: ' . $item->stok . ' pcs' : 'Stok habis' }}
                         </span>
                     </div>
                     @else
@@ -385,10 +385,16 @@
                         <div class="product-price">
                             Rp {{ number_format($item->harga, 0, ',', '.') }}
                         </div>
+                        @if($item->tipe === 'fisik' && $item->stok <= 0)
+                        <a href="{{ route('produk.detail', $item->slug) }}" class="btn-beli" style="background:var(--color-surface-muted); color:var(--color-muted);">
+                            Lihat
+                        </a>
+                        @else
                         <a href="{{ route('produk.detail', $item->slug) }}" class="btn-beli">
                             <i class="fas fa-shopping-cart" style="font-size: 10px;"></i>
                             Beli
                         </a>
+                        @endif
                     </div>
                 </div>
             </div>

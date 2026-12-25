@@ -15,9 +15,11 @@ class CustomerController extends Controller
     {
         $customer = User::where('role', 'customer')
             ->when(request('search'), function ($q) {
-                $q->where('name', 'like', '%' . request('search') . '%')
-                  ->orWhere('email', 'like', '%' . request('search') . '%')
-                  ->orWhere('no_hp', 'like', '%' . request('search') . '%');
+                // Dibungkus where(): tanpa ini orWhere lolos dari role=customer dan admin ikut tampil
+                $q->where(fn ($w) => $w
+                    ->where('name', 'like', '%' . request('search') . '%')
+                    ->orWhere('email', 'like', '%' . request('search') . '%')
+                    ->orWhere('no_hp', 'like', '%' . request('search') . '%'));
             })
             ->when(request('status'), function ($q) {
                 $q->where('status', request('status'));
@@ -97,6 +99,12 @@ class CustomerController extends Controller
     {
         $customer = User::where('role', 'customer')->findOrFail($id);
         $nama     = $customer->name;
+
+        // FK pesanan.user_id cascade: menghapus user ikut menghapus riwayat pesanan & laporan
+        if ($customer->pesanan()->exists()) {
+            return redirect()->route('admin.customer')
+                ->withErrors(['hapus' => 'Customer "' . $nama . '" punya riwayat pesanan, jadi tidak bisa dihapus. Nonaktifkan saja akunnya.']);
+        }
 
         // Hapus relasi dulu (keranjang)
         $customer->keranjang()->delete();

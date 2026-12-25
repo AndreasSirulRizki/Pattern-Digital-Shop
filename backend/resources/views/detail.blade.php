@@ -591,6 +591,13 @@
                     @endif
 
                     {{-- ── TOMBOL AKSI ── --}}
+                    @if(session('error') || $errors->any())
+                    <div class="mb-3 flex items-start gap-2 p-3 rounded-lg text-sm" role="alert"
+                         style="background:rgba(220,38,38,0.07); border:1px solid rgba(220,38,38,0.22); color:var(--color-danger);">
+                        <i class="fas fa-exclamation-circle mt-0.5"></i>
+                        <span>{{ session('error') ?? $errors->first() }}</span>
+                    </div>
+                    @endif
                     <div class="space-y-3 mb-6">
                         {{-- Beli Sekarang --}}
                         @if($produk->tipe === 'fisik' && $produk->stok <= 0)
@@ -601,12 +608,24 @@
                             Stok Habis
                         </button>
                         @else
-                        <a href="#"
-                           class="btn-beli"
-                           @click.prevent="beliSekarang()">
+                        @auth
+                        {{-- Tambah ke keranjang lalu langsung ke checkout --}}
+                        <form action="{{ route('keranjang.store') }}" method="POST">
+                            @csrf
+                            <input type="hidden" name="produk_id" value="{{ $produk->id }}">
+                            <input type="hidden" name="jumlah" :value="qty">
+                            <input type="hidden" name="langsung" value="1">
+                            <button type="submit" class="btn-beli w-full">
+                                <i class="fas fa-bolt" style="font-size:14px;"></i>
+                                Beli Sekarang
+                            </button>
+                        </form>
+                        @else
+                        <a href="{{ route('login') }}" class="btn-beli">
                             <i class="fas fa-bolt" style="font-size:14px;"></i>
                             Beli Sekarang
                         </a>
+                        @endauth
                         @endif
 
                         {{-- Tambah ke Keranjang --}}
@@ -1049,15 +1068,6 @@ function detailApp() {
             if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
         },
 
-        beliSekarang() {
-            // Langsung ke keranjang (nanti diganti ke checkout)
-            window.location.href = '{{ route("keranjang") }}';
-        },
-
-        tambahKeranjang() {
-            // Redirect ke halaman keranjang
-            window.location.href = '{{ route("keranjang") }}';
-        },
     }
 }
 </script>

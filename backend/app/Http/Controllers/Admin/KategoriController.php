@@ -30,6 +30,10 @@ class KategoriController extends Controller
             'nama_kategori.unique'   => 'Nama kategori sudah ada.',
         ]);
 
+        if (Kategori::where('slug', Str::slug($request->nama_kategori))->exists()) {
+            return back()->withInput()->withErrors(['nama_kategori' => 'Nama kategori terlalu mirip dengan kategori yang sudah ada.']);
+        }
+
         Kategori::create([
             'nama_kategori' => $request->nama_kategori,
             'slug'          => Str::slug($request->nama_kategori),
@@ -48,6 +52,11 @@ class KategoriController extends Controller
         ]);
 
         $kategori = Kategori::findOrFail($id);
+
+        if (Kategori::where('slug', Str::slug($request->nama_kategori))->where('id', '!=', $id)->exists()) {
+            return back()->withInput()->withErrors(['nama_kategori' => 'Nama kategori terlalu mirip dengan kategori yang sudah ada.']);
+        }
+
         $kategori->update([
             'nama_kategori' => $request->nama_kategori,
             'slug'          => Str::slug($request->nama_kategori),

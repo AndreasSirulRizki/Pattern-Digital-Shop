@@ -161,6 +161,13 @@
         {{ session('success') }}
     </div>
     @endif
+    @if(session('error'))
+    <div class="mb-5 flex items-center gap-3 p-3 rounded-lg text-sm" role="alert"
+         style="background:rgba(220,38,38,0.07); border:1px solid rgba(220,38,38,0.22); color:var(--color-danger);">
+        <i class="fas fa-exclamation-circle"></i>
+        {{ session('error') }}
+    </div>
+    @endif
 
     {{-- ── Stats ── --}}
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">

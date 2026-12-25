@@ -16,11 +16,13 @@ class PesananController extends Controller
     {
         $pesanan = Pesanan::with(['user', 'detailPesanans.produk'])
             ->when(request('search'), function ($q) {
-                $q->where('no_order', 'like', '%' . request('search') . '%')
-                  ->orWhereHas('user', function ($u) {
-                      $u->where('name', 'like', '%' . request('search') . '%')
-                        ->orWhere('email', 'like', '%' . request('search') . '%');
-                  });
+                // Dibungkus where(): tanpa ini orWhereHas lolos dari filter status/tipe
+                $q->where(fn ($w) => $w
+                    ->where('no_order', 'like', '%' . request('search') . '%')
+                    ->orWhereHas('user', function ($u) {
+                        $u->where('name', 'like', '%' . request('search') . '%')
+                          ->orWhere('email', 'like', '%' . request('search') . '%');
+                    }));
             })
             ->when(request('status'), function ($q) {
                 $q->where('status', request('status'));
@@ -109,6 +111,10 @@ class PesananController extends Controller
         $no_order = $pesanan->no_order;
 
         DB::transaction(function () use ($pesanan) {
+            // Barang belum keluar gudang: stoknya balik dulu sebelum pesanan dihapus
+            if (in_array($pesanan->status, ['pending', 'diproses'])) {
+                $pesanan->batalkan();
+            }
             $pesanan->detailPesanans()->delete();
             if ($pesanan->pembayaran) {
                 $pesanan->pembayaran()->delete();

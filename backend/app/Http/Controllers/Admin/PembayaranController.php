@@ -50,17 +50,33 @@ class PembayaranController extends Controller
         ]);
 
         $pembayaran = Pembayaran::with('pesanan.detailPesanans.produk')->findOrFail($id);
+        $pesanan    = $pembayaran->pesanan;
 
-        DB::transaction(function () use ($pembayaran, $request) {
-            $pembayaran->update(['status' => $request->status]);
+        // Pesanan yang sudah dikirim/selesai tidak boleh dibatalkan lewat tolak pembayaran
+        if ($request->status === 'gagal' && in_array($pesanan->status, ['dikirim', 'selesai'])) {
+            return back()->with('error', "Pesanan #{$pesanan->no_order} sudah {$pesanan->status}, pembayarannya tidak bisa ditolak.");
+        }
 
-            // Update status pesanan berdasarkan hasil verifikasi
-            if ($request->status === 'berhasil') {
-                $pembayaran->pesanan->update(['status' => 'diproses']);
-            } else {
-                $pembayaran->pesanan->batalkan(); // + kembalikan stok fisik
-            }
-        });
+        try {
+            DB::transaction(function () use ($pembayaran, $pesanan, $request) {
+                $pembayaran->update(['status' => $request->status]);
+
+                if ($request->status === 'berhasil') {
+                    // Pesanan yang sempat dibatalkan: stoknya sudah dikembalikan, potong lagi
+                    if ($pesanan->status === 'dibatalkan') {
+                        $pesanan->potongStokLagi();
+                    }
+                    // Hanya naikkan pending/dibatalkan; dikirim/selesai jangan mundur ke diproses
+                    if (in_array($pesanan->status, ['pending', 'dibatalkan'])) {
+                        $pesanan->update(['status' => 'diproses']);
+                    }
+                } else {
+                    $pesanan->batalkan(); // + kembalikan stok fisik
+                }
+            });
+        } catch (\RuntimeException $e) {
+            return back()->with('error', $e->getMessage());
+        }
 
         $label = $request->status === 'berhasil' ? 'diverifikasi ✓' : 'ditolak ✗';
 

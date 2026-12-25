@@ -48,6 +48,11 @@ class ProfileController extends Controller
 
         $user = $request->user();
 
+        // FK pesanan.user_id cascade: hapus akun = riwayat pesanan & laporan admin ikut hilang
+        if ($user->pesanan()->exists()) {
+            return back()->withErrors(['password' => 'Akun yang punya riwayat pesanan tidak bisa dihapus. Hubungi admin.'], 'userDeletion');
+        }
+
         Auth::logout();
 
         $user->delete();

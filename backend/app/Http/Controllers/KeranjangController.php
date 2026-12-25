@@ -31,7 +31,7 @@ class KeranjangController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'produk_id' => 'required|exists:produk,id',
+            'produk_id' => ['required', \Illuminate\Validation\Rule::exists('produk', 'id')->where('status', 'aktif')],
             'jumlah'    => 'required|integer|min:1',
         ]);
 
@@ -60,6 +60,11 @@ class KeranjangController extends Controller
                 'produk_id' => $request->produk_id,
                 'jumlah'    => $request->jumlah,
             ]);
+        }
+
+        // "Beli Sekarang" di halaman detail kirim langsung=1: lewati halaman keranjang
+        if ($request->boolean('langsung')) {
+            return redirect()->route('checkout');
         }
 
         return redirect()->route('keranjang')->with('success', 'Produk berhasil ditambahkan ke keranjang!');

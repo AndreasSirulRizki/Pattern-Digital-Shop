@@ -19,8 +19,9 @@ class ProdukController extends Controller
     {
         $produk = Produk::with('kategori')
             ->when(request('search'), function ($q) {
-                $q->where('nama_produk', 'like', '%' . request('search') . '%')
-                  ->orWhere('slug', 'like', '%' . request('search') . '%');
+                $q->where(fn ($w) => $w
+                    ->where('nama_produk', 'like', '%' . request('search') . '%')
+                    ->orWhere('slug', 'like', '%' . request('search') . '%'));
             })
             ->when(request('kategori_id'), function ($q) {
                 $q->where('kategori_id', request('kategori_id'));
@@ -144,6 +145,12 @@ class ProdukController extends Controller
     {
         $produk = Produk::findOrFail($id);
         $nama   = $produk->nama_produk;
+
+        // FK detail_pesanan.produk_id cascade: menghapus produk ikut menghapus isi pesanan lama
+        if (\App\Models\DetailPesanan::where('produk_id', $produk->id)->exists()) {
+            return redirect()->route('admin.produk')
+                ->withErrors(['hapus' => 'Produk "' . $nama . '" sudah pernah dipesan, jadi tidak bisa dihapus. Ubah statusnya ke nonaktif supaya tidak tampil di toko.']);
+        }
 
         DB::transaction(function () use ($produk) {
             if ($produk->gambar && Storage::disk('public')->exists($produk->gambar)) {

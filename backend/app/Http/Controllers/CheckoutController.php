@@ -43,10 +43,13 @@ class CheckoutController extends Controller
      */
     public function store(Request $request)
     {
-        $adaFisik = $request->tipe_pesanan === 'fisik';
+        // Tipe pesanan diambil dari isi keranjang, bukan dari form: kalau dari form,
+        // keranjang berisi produk fisik bisa dikirim sebagai 'digital' (tanpa ongkir & alamat).
+        $adaFisik = Keranjang::where('user_id', Auth::id())
+            ->whereHas('produk', fn ($q) => $q->where('tipe', 'fisik'))
+            ->exists();
 
         $request->validate([
-            'tipe_pesanan'      => 'required|in:fisik,digital',
             'nama_penerima'     => $adaFisik ? 'required|string|max:100' : 'nullable',
             'no_hp'             => $adaFisik ? 'required|string|max:20' : 'nullable',
             'alamat'            => $adaFisik ? 'required|string' : 'nullable',
@@ -72,6 +75,11 @@ class CheckoutController extends Controller
                 throw new \Exception('Keranjang kosong.');
             }
 
+            $tidakTersedia = $keranjang->first(fn ($i) => ! $i->produk || $i->produk->status !== 'aktif');
+            if ($tidakTersedia) {
+                throw new \Exception('Ada produk di keranjang yang sudah tidak dijual. Hapus dulu dari keranjang.');
+            }
+
             $subtotal = $keranjang->sum(fn($i) => ($i->produk->harga ?? 0) * $i->jumlah);
             $ongkir   = $adaFisik ? Pesanan::ONGKIR[$request->kurir] : 0;
             $total    = $subtotal + $ongkir;
@@ -88,7 +96,7 @@ class CheckoutController extends Controller
                 'tgl_order'     => now(),
                 'total'         => $total,
                 'status'        => 'pending',
-                'tipe_pesanan'  => $request->tipe_pesanan,
+                'tipe_pesanan'  => $adaFisik ? 'fisik' : 'digital',
                 'nama_penerima' => $request->nama_penerima,
                 'no_hp'         => $request->no_hp,
                 'alamat'        => $request->alamat,
