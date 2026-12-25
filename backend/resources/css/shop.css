@@ -33,3 +33,12 @@
 
 /* Sembunyikan elemen Alpine sebelum Alpine jalan (cegah kedip) */
 [x-cloak] { display: none !important; }
+
+/* iOS Safari auto-zoom saat fokus input yang font-size < 16px; di mobile paksa 16px */
+@media (max-width: 767px) {
+    input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),
+    select,
+    textarea {
+        font-size: 16px !important;
+    }
+}
