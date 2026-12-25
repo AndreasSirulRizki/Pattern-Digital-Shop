@@ -34,12 +34,17 @@ class RegisteredUserController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
+            'phone' => ['nullable', 'string', 'max:15', 'regex:/^[0-9+\-\s]+$/'], // kolom users.no_hp varchar(15)
+        ], [
+            'phone.regex' => 'No. HP hanya boleh angka, spasi, + dan -.',
+            'phone.max'   => 'No. HP maksimal 15 karakter.',
         ]);
 
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
+            'no_hp' => $request->phone,
             'role' => 'customer',
             'status' => 'aktif',
         ]);

@@ -377,30 +377,7 @@
                     </div>
                 </div>
 
-                {{-- Thumbnails --}}
-                <div class="grid grid-cols-4 gap-2">
-                    @php
-                        // Gambar utama + up to 3 placeholder thumbnails
-                        $imgSrc = $produk->gambar
-                            ? asset('storage/'.$produk->gambar)
-                            : 'https://via.placeholder.com/400x400/f5f5f5/333333?text=' . urlencode(Str::limit($produk->nama_produk, 15));
-
-                        $thumbs = [
-                            $imgSrc,
-                            'https://via.placeholder.com/200x200/f5f5f5/6b7280?text=Detail+1',
-                            'https://via.placeholder.com/200x200/f5f5f5/6b7280?text=Detail+2',
-                            'https://via.placeholder.com/200x200/f5f5f5/6b7280?text=Detail+3',
-                        ];
-                    @endphp
-
-                    @foreach($thumbs as $i => $thumb)
-                    <div class="galeri-thumb {{ $i === 0 ? 'active' : '' }}"
-                         @click="setImg('{{ $thumb }}', $el)"
-                         :class="activeImg === '{{ $thumb }}' ? 'active' : ''">
-                        <img src="{{ $thumb }}" alt="Thumbnail {{ $i+1 }}" loading="lazy">
-                    </div>
-                    @endforeach
-                </div>
+                {{-- Thumbnail dihapus: produk cuma punya satu gambar, 3 sisanya placeholder palsu --}}
 
                 {{-- Garansi strip --}}
                 <div class="mt-4 grid grid-cols-3 gap-2">
@@ -526,13 +503,13 @@
                             <p class="text-xs uppercase tracking-widest mb-2.5" style="color:var(--color-muted);">Jumlah</p>
                             <div class="flex items-center gap-3">
                                 <div class="flex items-center gap-1.5">
-                                    <button type="button" class="qty-btn" @click="qty = Math.max(1, qty - 1)">
+                                    <button type="button" class="qty-btn" aria-label="Kurangi jumlah" @click="qty = Math.max(1, qty - 1)">
                                         <i class="fas fa-minus" style="font-size:11px;"></i>
                                     </button>
                                     <input type="number" class="qty-input" x-model="qty"
                                            min="1" max="{{ $produk->stok }}"
                                            @input="qty = Math.min({{ $produk->stok }}, Math.max(1, parseInt($event.target.value)||1))">
-                                    <button type="button" class="qty-btn"
+                                    <button type="button" class="qty-btn" aria-label="Tambah jumlah"
                                             @click="qty = Math.min({{ $produk->stok }}, qty + 1)">
                                         <i class="fas fa-plus" style="font-size:11px;"></i>
                                     </button>
@@ -724,7 +701,7 @@
                                         <i class="{{ $ic }}"></i>
                                     </a>
                                     @endforeach
-                                    <button type="button"
+                                    <button type="button" aria-label="Salin link produk"
                                             onclick="navigator.clipboard.writeText('{{ url()->current() }}').then(()=>alert('Link disalin!'))"
                                             class="w-7 h-7 rounded-lg flex items-center justify-center text-xs transition-all hover:scale-110"
                                             style="background:#ffffff; border:1px solid var(--color-line); color:var(--color-muted);">
@@ -994,10 +971,10 @@
 
                     {{-- Gambar --}}
                     <div class="terkait-img relative">
-                        <img src="{{ $item->gambar ? asset('storage/'.$item->gambar) : 'https://via.placeholder.com/300x225/f5f5f5/6b7280?text='.urlencode(Str::limit($item->nama_produk, 10)) }}"
+                        <img src="{{ $item->gambar ? asset('storage/'.$item->gambar) : 'https://placehold.co/300x225/f5f5f5/6b7280?text='.urlencode(Str::limit($item->nama_produk, 10)) }}"
                              alt="{{ $item->nama_produk }}"
                              loading="lazy"
-                             onerror="this.onerror=null;this.src='https://via.placeholder.com/300x225/f5f5f5/6b7280?text=Pola+Jahit'">
+                             onerror="this.onerror=null;this.src='https://placehold.co/300x225/f5f5f5/6b7280?text=Pola+Jahit'">
 
                         {{-- Badge --}}
                         <div class="absolute top-2 left-2">
@@ -1043,7 +1020,7 @@
 function detailApp() {
     return {
         // Gambar aktif galeri
-        activeImg: '{{ $produk->gambar ? asset("storage/".$produk->gambar) : "https://via.placeholder.com/400x400/f5f5f5/333333?text=".urlencode(Str::limit($produk->nama_produk, 15)) }}',
+        activeImg: '{{ $produk->gambar ? asset("storage/".$produk->gambar) : "https://placehold.co/400x400/f5f5f5/333333?text=".urlencode(Str::limit($produk->nama_produk, 15)) }}',
 
         // Pilihan ukuran (fisik)
         ukuran: 'M',

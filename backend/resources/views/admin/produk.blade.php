@@ -354,7 +354,7 @@
         <button type="submit" class="btn-admin-outline gap-1.5" style="padding:8px 14px;">
             <i class="fas fa-filter" style="font-size:10px;"></i> Terapkan
         </button>
-        <a href="{{ route('admin.produk') }}" class="btn-admin-outline gap-1.5" style="padding:8px 12px;">
+        <a href="{{ route('admin.produk') }}" class="btn-admin-outline gap-1.5" aria-label="Reset filter" style="padding:8px 12px;">
             <i class="fas fa-times" style="font-size:10px;"></i>
         </a>
     </form>
@@ -482,7 +482,7 @@
                                       onsubmit="return confirm('Hapus produk {{ addslashes($p->nama_produk) }}? Tindakan ini tidak bisa dibatalkan.')">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="tbl-btn tbl-btn-del">
+                                    <button type="submit" class="tbl-btn tbl-btn-del" aria-label="Hapus">
                                         <i class="fas fa-trash" style="font-size:9px;"></i>
                                     </button>
                                 </form>
@@ -546,7 +546,7 @@
                         <p class="text-xs mt-0.5" style="color:var(--color-muted);">Isi data produk dengan lengkap</p>
                     </div>
                 </div>
-                <button @click="closeModal()"
+                <button aria-label="Tutup" @click="closeModal()"
                         style="width:28px; height:28px; border-radius:6px; background:transparent; border:1px solid var(--color-line); color:var(--color-muted); display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all 0.2s;"
                         onmouseover="this.style.borderColor='#333'; this.style.color='#1a1a1a';"
                         onmouseout="this.style.borderColor='#e5e7eb'; this.style.color='#6b7280';">
@@ -720,7 +720,7 @@
                         <p class="text-xs mt-0.5" style="color:var(--color-muted);">Update data produk</p>
                     </div>
                 </div>
-                <button @click="closeModal()"
+                <button aria-label="Tutup" @click="closeModal()"
                         style="width:28px; height:28px; border-radius:6px; background:transparent; border:1px solid var(--color-line); color:var(--color-muted); display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all 0.2s;"
                         onmouseover="this.style.borderColor='#333'; this.style.color='#1a1a1a';"
                         onmouseout="this.style.borderColor='#e5e7eb'; this.style.color='#6b7280';">

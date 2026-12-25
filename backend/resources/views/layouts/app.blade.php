@@ -351,9 +351,9 @@
                     Toko pola jahit terpercaya sejak 2020. Menyediakan pola fisik dan digital berkualitas untuk penjahit profesional maupun pemula.
                 </p>
                 <div class="flex gap-2">
-                    <a href="https://www.instagram.com/patterndigitalshop?stkn=MXJhdXJodHhpNGR2dg==" target="_blank" rel="noopener noreferrer" class="social-icon"><i class="fab fa-instagram"></i></a>
-                    <a href="https://wa.me/6288296783577" target="_blank" rel="noopener noreferrer" class="social-icon"><i class="fab fa-whatsapp"></i></a>
-                    <a href="https://www.facebook.com/share/1VBZ4F3PvX/" target="_blank" rel="noopener noreferrer" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/patterndigitalshop?stkn=MXJhdXJodHhpNGR2dg==" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/6288296783577" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://www.facebook.com/share/1VBZ4F3PvX/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
                 </div>
             </div>
 

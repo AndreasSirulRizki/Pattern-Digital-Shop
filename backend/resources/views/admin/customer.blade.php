@@ -387,7 +387,7 @@
                 <button type="submit" class="btn-admin-outline" style="height:34px; padding:0 16px; white-space:nowrap;">
                     <i class="fas fa-filter" style="font-size:10px;"></i> Terapkan
                 </button>
-                <a href="{{ route('admin.customer') }}" class="btn-admin-outline" style="height:34px; padding:0 12px;">
+                <a href="{{ route('admin.customer') }}" class="btn-admin-outline" aria-label="Reset filter" style="height:34px; padding:0 12px;">
                     <i class="fas fa-times" style="font-size:10px;"></i>
                 </a>
             </div>
@@ -493,7 +493,7 @@
 
                             {{-- Dropdown Aksi --}}
                             <div class="relative" x-data="{ open: false }">
-                                <button class="btn-tbl btn-tbl-primary"
+                                <button aria-label="Aksi lainnya" class="btn-tbl btn-tbl-primary"
                                         @click="open = !open"
                                         @click.outside="open = false">
                                     <i class="fas fa-ellipsis-v" style="font-size:10px;"></i>
@@ -623,7 +623,7 @@
                         </div>
                     </div>
                 </div>
-                <button @click="closeModal()"
+                <button aria-label="Tutup" @click="closeModal()"
                         style="width:28px;height:28px;border-radius:7px;border:1px solid var(--color-line);background:transparent;color:var(--color-muted);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.15s;flex-shrink:0;"
                         onmouseover="this.style.borderColor='#333';this.style.color='#1a1a1a';"
                         onmouseout="this.style.borderColor='#e5e7eb';this.style.color='#6b7280';">

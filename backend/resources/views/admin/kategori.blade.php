@@ -306,7 +306,7 @@
                 </h2>
                 <p style="font-size:12px; color:var(--color-subtle); margin-top:2px;">Isi nama kategori baru</p>
             </div>
-            <button onclick="tutupModal('modal-tambah')"
+            <button aria-label="Tutup" onclick="tutupModal('modal-tambah')"
                     style="width:30px; height:30px; border-radius:8px; border:1px solid var(--color-line); background:transparent; cursor:pointer; color:var(--color-subtle); display:flex; align-items:center; justify-content:center; transition:all 0.15s;"
                     onmouseover="this.style.borderColor='#9ca3af';this.style.color='#1a1a1a';"
                     onmouseout="this.style.borderColor='#e5e7eb';this.style.color='#9ca3af';">
@@ -362,7 +362,7 @@
                 </h2>
                 <p style="font-size:12px; color:var(--color-subtle); margin-top:2px;">Ubah nama kategori</p>
             </div>
-            <button onclick="tutupModal('modal-edit')"
+            <button aria-label="Tutup" onclick="tutupModal('modal-edit')"
                     style="width:30px; height:30px; border-radius:8px; border:1px solid var(--color-line); background:transparent; cursor:pointer; color:var(--color-subtle); display:flex; align-items:center; justify-content:center; transition:all 0.15s;"
                     onmouseover="this.style.borderColor='#9ca3af';this.style.color='#1a1a1a';"
                     onmouseout="this.style.borderColor='#e5e7eb';this.style.color='#9ca3af';">

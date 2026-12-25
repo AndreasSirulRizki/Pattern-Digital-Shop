@@ -372,7 +372,7 @@
         <button type="submit" class="btn-admin-outline gap-1.5" style="padding:8px 14px;">
             <i class="fas fa-filter" style="font-size:10px;"></i> Terapkan
         </button>
-        <a href="{{ route('admin.pesanan') }}" class="btn-admin-outline gap-1" style="padding:8px 11px;">
+        <a href="{{ route('admin.pesanan') }}" class="btn-admin-outline gap-1" aria-label="Reset filter" style="padding:8px 11px;">
             <i class="fas fa-times" style="font-size:11px;"></i>
         </a>
     </form>
@@ -495,7 +495,7 @@
                                       onsubmit="return confirm('Hapus pesanan #{{ $p->no_order }}? Tindakan ini tidak bisa dibatalkan.')">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="tbl-btn tbl-btn-del">
+                                    <button type="submit" class="tbl-btn tbl-btn-del" aria-label="Hapus">
                                         <i class="fas fa-trash" style="font-size:9px;"></i>
                                     </button>
                                 </form>
@@ -565,7 +565,7 @@
                     </div>
                     <div class="text-xs mt-1" style="color:var(--color-muted);" x-text="order.tanggal || ''"></div>
                 </div>
-                <button @click="closeModal()"
+                <button aria-label="Tutup" @click="closeModal()"
                         style="width:28px; height:28px; border-radius:6px; background:transparent; border:1px solid var(--color-line); color:var(--color-muted); display:flex; align-items:center; justify-content:center; cursor:pointer;">
                     <i class="fas fa-times" style="font-size:11px;"></i>
                 </button>
@@ -735,7 +735,7 @@
 
             {{-- Modal Footer --}}
             <div class="modal-footer">
-                <button @click="closeModal()" class="btn-admin-outline gap-2">
+                <button aria-label="Tutup" @click="closeModal()" class="btn-admin-outline gap-2">
                     <i class="fas fa-times" style="font-size:10px;"></i> Tutup
                 </button>
             </div>

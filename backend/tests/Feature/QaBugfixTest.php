@@ -201,6 +201,16 @@ class QaBugfixTest extends TestCase
         $this->assertSame(1, Kategori::count());
     }
 
+    public function test_no_hp_saat_register_disimpan(): void
+    {
+        $this->post('/register', [
+            'name' => 'Sari', 'email' => 'sari@contoh.id', 'phone' => '0812-3456-789',
+            'password' => 'rahasia123', 'password_confirmation' => 'rahasia123',
+        ])->assertSessionHasNoErrors();
+
+        $this->assertSame('0812-3456-789', User::where('email', 'sari@contoh.id')->value('no_hp'));
+    }
+
     public function test_katalog_q_array_tidak_error(): void
     {
         $this->get("/katalog?q[]=x&harga_min[]=1&harga_max[]=2&tipe[]=fisik&sort[]=a")->assertOk();

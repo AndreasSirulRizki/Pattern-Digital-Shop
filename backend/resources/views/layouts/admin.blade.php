@@ -463,12 +463,12 @@
     <header class="admin-topbar">
         <div class="topbar-left">
             {{-- Desktop collapse toggle --}}
-            <button class="sidebar-toggle hidden lg:flex"
+            <button aria-label="Buka/tutup menu" class="sidebar-toggle hidden lg:flex"
                     @click="sidebarOpen = !sidebarOpen">
                 <i class="fas fa-bars" style="font-size:12px;"></i>
             </button>
             {{-- Mobile open toggle --}}
-            <button class="sidebar-toggle lg:hidden"
+            <button aria-label="Buka/tutup menu" class="sidebar-toggle lg:hidden"
                     @click="sidebarMobile = !sidebarMobile">
                 <i class="fas fa-bars" style="font-size:12px;"></i>
             </button>
@@ -493,10 +493,7 @@
             </div>
 
             {{-- Notif --}}
-            <button class="topbar-notif">
-                <i class="fas fa-bell" style="font-size:12px;"></i>
-                <span class="notif-dot"></span>
-            </button>
+            {{-- Tombol notifikasi dihapus: belum ada fitur notifikasi, titik merahnya selalu tampil --}}
 
             {{-- Avatar dropdown --}}
             <div class="relative" x-data="{ open: false }">

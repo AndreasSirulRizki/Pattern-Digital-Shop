@@ -721,14 +721,14 @@
                         @php
                             $imgSrc = $item->produk->gambar
                                 ? asset('storage/' . $item->produk->gambar)
-                                : 'https://via.placeholder.com/40x40/f5f5f5/6b7280?text=P';
+                                : 'https://placehold.co/40x40/f5f5f5/6b7280?text=P';
                         @endphp
                         <div class="summary-item">
                             <div class="w-10 h-10 rounded-lg shrink-0 overflow-hidden"
                                  style="background:var(--color-surface-muted); border:1px solid var(--color-line);">
                                 <img src="{{ $imgSrc }}"
                                      class="w-full h-full object-cover" alt="{{ $item->produk->nama_produk }}"
-                                     onerror="this.src='https://via.placeholder.com/40x40/f5f5f5/6b7280?text=P'">
+                                     onerror="this.src='https://placehold.co/40x40/f5f5f5/6b7280?text=P'">
                             </div>
                             <div class="flex-1 min-w-0">
                                 <p class="text-sm font-medium text-ink leading-snug truncate">{{ $item->produk->nama_produk }}</p>

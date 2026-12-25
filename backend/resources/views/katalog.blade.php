@@ -488,10 +488,10 @@
 
                         {{-- Gambar --}}
                         <div class="produk-img-wrap">
-                            <img src="{{ $item->gambar ? asset('storage/'.$item->gambar) : 'https://via.placeholder.com/400x400/f5f5f5/333333?text='.urlencode($item->nama_produk) }}"
+                            <img src="{{ $item->gambar ? asset('storage/'.$item->gambar) : 'https://placehold.co/400x400/f5f5f5/333333?text='.urlencode($item->nama_produk) }}"
                                  alt="{{ $item->nama_produk }}"
                                  loading="lazy"
-                                 onerror="this.onerror=null;this.src='https://via.placeholder.com/400x400/f5f5f5/333333?text='+encodeURIComponent('{{ addslashes($item->nama_produk) }}')">
+                                 onerror="this.onerror=null;this.src='https://placehold.co/400x400/f5f5f5/333333?text='+encodeURIComponent('{{ addslashes($item->nama_produk) }}')">
 
                             {{-- Badge tipe di pojok --}}
                             <div class="absolute top-2.5 left-2.5">

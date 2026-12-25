@@ -311,10 +311,10 @@
                 {{-- KANAN: Gambar --}}
                 <div class="w-full lg:w-[45%]">
                     <div class="story-img">
-                        <img src="https://via.placeholder.com/600x440/f5f5f5/6b7280?text=Workshop+Pattern+Maker"
+                        <img src="https://placehold.co/600x440/f5f5f5/6b7280?text=Workshop+Pattern+Maker"
                              alt="Workshop Pattern Digital Shop"
                              class="w-full h-auto"
-                             onerror="this.src='https://via.placeholder.com/600x440/f5f5f5/6b7280?text=Workshop'">
+                             onerror="this.src='https://placehold.co/600x440/f5f5f5/6b7280?text=Workshop'">
                     </div>
 
                     <div class="grid grid-cols-2 gap-3 mt-4">
@@ -459,9 +459,7 @@
                                 <div class="flex gap-2 flex-wrap">
                                     @foreach([
                                         ['icon'=>'fa-instagram', 'label'=>'Instagram', 'color'=>'#e1306c', 'href'=>'https://www.instagram.com/patterndigitalshop?stkn=MXJhdXJodHhpNGR2dg=='],
-                                        ['icon'=>'fa-tiktok',    'label'=>'TikTok',    'color'=>'#1a1a1a', 'href'=>'#'],
                                         ['icon'=>'fa-facebook-f','label'=>'Facebook',  'color'=>'#1877f2', 'href'=>'https://www.facebook.com/share/1VBZ4F3PvX/'],
-                                        ['icon'=>'fa-youtube',   'label'=>'YouTube',   'color'=>'#ff0000', 'href'=>'#'],
                                     ] as $sm)
                                     <a href="{{ $sm['href'] }}"
                                        {{ $sm['href'] !== '#' ? 'target="_blank" rel="noopener noreferrer"' : '' }}

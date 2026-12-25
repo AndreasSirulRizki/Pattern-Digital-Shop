@@ -171,7 +171,7 @@
                         $produk   = $item->produk;
                         $imgSrc   = $produk->gambar
                             ? asset('storage/' . $produk->gambar)
-                            : 'https://via.placeholder.com/80x80/f5f5f5/6b7280?text=' . urlencode(\Illuminate\Support\Str::limit($produk->nama_produk, 12));
+                            : 'https://placehold.co/80x80/f5f5f5/6b7280?text=' . urlencode(\Illuminate\Support\Str::limit($produk->nama_produk, 12));
                         $maxStock = $produk->tipe === 'fisik' ? $produk->stok : 99;
                     @endphp
                     <div class="cart-item px-6 py-5"
@@ -190,7 +190,7 @@
                                    style="width:80px; height:80px; border:1px solid var(--color-line); background:var(--color-surface-muted);">
                                     <img src="{{ $imgSrc }}" alt="{{ $produk->nama_produk }}"
                                          class="w-full h-full object-cover"
-                                         onerror="this.src='https://via.placeholder.com/80x80/f5f5f5/6b7280?text=?'">
+                                         onerror="this.src='https://placehold.co/80x80/f5f5f5/6b7280?text=?'">
                                 </a>
                                 <div class="min-w-0">
                                     <a href="{{ route('produk.detail', $produk->slug) }}"
@@ -227,7 +227,7 @@
                                         @csrf
                                         @method('PUT')
                                         <div class="flex items-center gap-1.5">
-                                            <button type="button" class="qty-btn"
+                                            <button type="button" class="qty-btn" aria-label="Kurangi jumlah"
                                                     @click="if(qty>1){ qty--; $el.closest('form').querySelector('input[name=jumlah]').value=qty; $el.closest('form').submit(); }"
                                                     :disabled="qty <= 1">
                                                 <i class="fas fa-minus" style="font-size:10px; pointer-events:none;"></i>
@@ -235,7 +235,7 @@
                                             <input type="number" name="jumlah" class="qty-input"
                                                    x-model.number="qty" min="1" max="{{ $maxStock }}"
                                                    @change="$el.closest('form').submit()" readonly>
-                                            <button type="button" class="qty-btn"
+                                            <button type="button" class="qty-btn" aria-label="Tambah jumlah"
                                                     @click="if(qty < {{ $maxStock }}){ qty++; $el.closest('form').querySelector('input[name=jumlah]').value=qty; $el.closest('form').submit(); }">
                                                 <i class="fas fa-plus" style="font-size:10px; pointer-events:none;"></i>
                                             </button>
@@ -250,7 +250,7 @@
                                           onsubmit="return confirm('Hapus produk ini dari keranjang?')">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="btn-delete" title="Hapus">
+                                        <button type="submit" class="btn-delete" title="Hapus" aria-label="Hapus dari keranjang">
                                             <i class="fas fa-trash-alt" style="pointer-events:none;"></i>
                                         </button>
                                     </form>
@@ -263,14 +263,14 @@
                                     @csrf
                                     @method('PUT')
                                     <div class="flex items-center gap-1.5">
-                                        <button type="button" class="qty-btn"
+                                        <button type="button" class="qty-btn" aria-label="Kurangi jumlah"
                                                 @click="if(qty>1){ qty--; $el.closest('form').querySelector('input[name=jumlah]').value=qty; $el.closest('form').submit(); }"
                                                 :disabled="qty <= 1">
                                             <i class="fas fa-minus" style="font-size:10px;"></i>
                                         </button>
                                         <input type="number" name="jumlah" class="qty-input"
                                                x-model.number="qty" min="1" max="{{ $maxStock }}" readonly>
-                                        <button type="button" class="qty-btn"
+                                        <button type="button" class="qty-btn" aria-label="Tambah jumlah"
                                                 @click="if(qty < {{ $maxStock }}){ qty++; $el.closest('form').querySelector('input[name=jumlah]').value=qty; $el.closest('form').submit(); }">
                                             <i class="fas fa-plus" style="font-size:10px;"></i>
                                         </button>
@@ -282,7 +282,7 @@
                                           onsubmit="return confirm('Hapus produk ini?')">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="btn-delete">
+                                        <button type="submit" class="btn-delete" aria-label="Hapus dari keranjang">
                                             <i class="fas fa-trash-alt"></i>
                                         </button>
                                     </form>
